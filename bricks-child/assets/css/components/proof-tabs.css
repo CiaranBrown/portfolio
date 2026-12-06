@@ -796,6 +796,7 @@
 	transition: color 0.45s ease-out, font-weight 0.45s ease-out;
 }
 
+/* The preview uses the same Automatic.css variables the snippet types out */
 .demo-code__card[data-applied~="flex"] {
 	display: flex;
 	flex-direction: row;
@@ -816,17 +817,17 @@
 	}
 }
 
-.demo-code__card[data-applied~="gap"] { gap: 1rem; }
-.demo-code__card[data-applied~="padding"] { padding: 1rem; }
-.demo-code__card[data-applied~="border"] { border-style: solid; border-color: var(--base-light); }
-.demo-code__card[data-applied~="radius"] { border-radius: 20px; }
+.demo-code__card[data-applied~="gap"] { gap: var(--space-s); }
+.demo-code__card[data-applied~="padding"] { padding: var(--space-m); }
+.demo-code__card[data-applied~="border"] { border: var(--border); }
+.demo-code__card[data-applied~="radius"] { border-radius: var(--radius); }
 .demo-code__card[data-applied~="bg"] { background-color: var(--white); }
-.demo-code__card[data-applied~="shadow"] { box-shadow: 0 18px 36px -22px oklch(from var(--base) l c h / 0.35); }
-.demo-code__card[data-applied~="img"] .demo-code__img { border-radius: 12px; }
+.demo-code__card[data-applied~="shadow"] { box-shadow: var(--box-shadow-1); }
+.demo-code__card[data-applied~="img"] .demo-code__img { border-radius: var(--radius-m); }
 
 .demo-code__card[data-applied~="title"] .demo-code__title {
 	color: var(--base);
-	font-weight: 700;
+	font-size: var(--text-l);
 }
 
 /* A little "pop" when the file is saved */
