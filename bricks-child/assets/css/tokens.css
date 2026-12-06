@@ -16,5 +16,9 @@
 	--base: oklch(0.2 0.01 268.2); /* ink #14161b */
 	--white: oklch(0.994 0.001 286.4); /* surface #fdfdfe */
 	--black: oklch(0.2 0.01 268.2); /* ink #14161b */
+	/* Green for availability. Automatic.css's accent palette is switched off, so the shades are set here. */
+	--accent: oklch(0.596 0.127 163.2);
+	--accent-semi-dark: oklch(0.508 0.105 165.6);
+	--accent-ultra-light: oklch(0.95 0.051 163.1);
 	--btn-border-radius: 999px; /* pill buttons across the site */
 }
