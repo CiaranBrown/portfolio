@@ -136,6 +136,16 @@
 		inline-size: 1.15em;
 	}
 
+	/* copy-email.js swaps the glyph to a tick while "Copied" shows */
+	&[data-glyph="check"] {
+		background: oklch(from var(--accent) l c h / 0.25);
+		color: oklch(0.9 0.1 160);
+
+		&::before {
+			animation: copy-tick 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+		}
+	}
+
 	&:hover,
 	&:focus-visible {
 		background: oklch(1 0 0 / 0.2);
@@ -144,6 +154,16 @@
 	&:focus-visible {
 		outline: 2px solid var(--white);
 		outline-offset: 2px;
+	}
+}
+
+@keyframes copy-tick {
+	from { scale: 0.4; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home-cta .home-cta__copy[data-glyph="check"]::before {
+		animation: none;
 	}
 }
 

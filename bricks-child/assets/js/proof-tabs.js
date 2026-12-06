@@ -9,7 +9,9 @@
  *   that item and the auto-advance carries on from there.
  * - Smaller screens: an accordion; tapping the open item closes it.
  * Counters ([data-count-to]) and speed bars ([data-size]) animate each time
- * their panel opens. Reduced motion: no auto-advance, values shown at once.
+ * their panel opens, and the typed field in tab 01 gets its text width
+ * (--_w) so the CSS can widen it letter by letter with the caret following.
+ * Reduced motion: no auto-advance, values shown at once.
  */
 ( () => {
 	const reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
@@ -18,6 +20,10 @@
 	const format = ( n ) => Math.round( n ).toLocaleString( 'en-GB' );
 
 	function runCounters( panel ) {
+		panel.querySelectorAll( '.demo-acf__input span' ).forEach( ( el ) => {
+			el.style.setProperty( '--_w', `${ el.scrollWidth }px` );
+		} );
+
 		panel.querySelectorAll( '[data-count-to]' ).forEach( ( el ) => {
 			const target = Number( el.dataset.countTo );
 			const suffix = el.dataset.countSuffix || '';
@@ -126,5 +132,12 @@
 
 		// Start with the first item open.
 		items.forEach( ( item, i ) => setOpen( item, i === 0 ) );
+
+		// Web fonts change the typed text's width: measure again once they load.
+		document.fonts?.ready.then( () => {
+			body.querySelectorAll( '.demo-acf__input span' ).forEach( ( el ) => {
+				if ( el.offsetParent ) el.style.setProperty( '--_w', `${ el.scrollWidth }px` );
+			} );
+		} );
 	} );
 } )();

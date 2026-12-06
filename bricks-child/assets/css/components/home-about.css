@@ -77,12 +77,12 @@
 	position: absolute;
 	z-index: 2;
 	margin: 0;
-	animation: about-float 6s ease-in-out infinite;
+	animation: about-float 10s ease-in-out infinite;
 	transition: translate 0.3s ease-out;
 }
 
 @keyframes about-float {
-	50% { translate: 0 -6px; }
+	50% { translate: 0 -8px; }
 }
 
 .about-card {

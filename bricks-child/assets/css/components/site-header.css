@@ -2,10 +2,26 @@
  * Site header: floating pill nav (avatar + name, page links, CV and email).
  * Bricks template "header-main". Below 992px the links and CV button move
  * into the menu panel, opened by the menu button.
+ *
+ * The header is fixed and sits over the page, so the first section's
+ * background runs up behind it. That section adds --header-h to its top
+ * padding (see home-hero.css). The bar uses the same glass treatment as
+ * Polypane's sticky header: translucent white, blur and saturate.
  */
+:root {
+	--header-h: 6.5rem;
+	scroll-padding-block-start: var(--header-h);
+}
+
+#brx-header {
+	position: fixed;
+	inset-block-start: var(--wp-admin--admin-bar--height, 0px);
+	inset-inline: 0;
+	z-index: 50;
+}
+
 .site-header {
-	position: sticky;
-	inset-block-start: 0;
+	position: relative;
 	z-index: 50;
 	padding-block: var(--space-s);
 	padding-inline: var(--gutter);
@@ -23,7 +39,8 @@
 		padding-inline: var(--space-s) var(--space-2xs, 0.625rem);
 		border: 1px solid var(--white);
 		border-radius: 999px;
-		background: oklch(from var(--white) l c h / 0.85);
+		background: oklch(from var(--white) l c h / 0.67);
+		-webkit-backdrop-filter: blur(4px) saturate(200%);
 		backdrop-filter: blur(4px) saturate(200%);
 		box-shadow:
 			0 1px 0 oklch(from var(--base) l c h / 0.02),
@@ -170,6 +187,27 @@
 		.site-header__email {
 			display: none;
 		}
+	}
+}
+
+@media (width < 992px) {
+	:root {
+		--header-h: 6rem;
+	}
+}
+
+/* Without blur support, or when the visitor asks for less transparency,
+   keep the bar nearly opaque so the links stay readable. */
+@supports not (backdrop-filter: blur(1px)) {
+	.site-header .site-header__bar {
+		background: oklch(from var(--white) l c h / 0.97);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.site-header .site-header__bar {
+		background: var(--white);
+		backdrop-filter: none;
 	}
 }
 

@@ -10,7 +10,7 @@
 .home-hero {
 	display: block; /* Bricks sections are flex columns; a block keeps the grid at the viewport width */
 	overflow: clip; /* the tilted layers must not spill into the next section */
-	padding: var(--space-xl) var(--gutter) var(--space-xxl);
+	padding: calc(var(--header-h, 0px) + var(--space-xl)) var(--gutter) var(--space-xxl);
 	background: radial-gradient(circle, oklch(0.87 0.008 260) 1.2px, transparent 1.3px) 0 0 / 22px 22px;
 }
 
