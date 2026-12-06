@@ -107,13 +107,10 @@
 		}
 	}
 
+	/* Small phones: the email button lives in the menu panel instead. */
 	@media (width < 480px) {
-		.site-header__bar {
-			padding-inline: 0.75rem 0.5rem;
-		}
-
-		.site-header__actions {
-			gap: 0.25rem;
+		.site-header__email {
+			display: none;
 		}
 	}
 }
@@ -133,6 +130,23 @@
 
 	&.brx-open {
 		display: flex;
+	}
+
+	/* Close button: Bricks' hamburger drawn permanently as an X. */
+	.site-menu__close {
+		align-self: flex-end;
+
+		& .brxa-inner {
+			background-color: transparent !important; /* Bricks sets this with !important */
+		}
+
+		& .brxa-inner::before {
+			transform: translate3d(0, 10px, 0) rotate(45deg);
+		}
+
+		& .brxa-inner::after {
+			transform: translate3d(0, -10px, 0) rotate(-45deg);
+		}
 	}
 
 	.site-menu__links {
