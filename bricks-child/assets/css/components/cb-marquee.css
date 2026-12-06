@@ -18,6 +18,7 @@
 	.cb-marquee__track {
 		display: flex;
 		flex-direction: row; /* Bricks divs default to a column */
+		gap: 0; /* a gap here would widen the seam and make the loop jump */
 		inline-size: max-content;
 		max-inline-size: none;
 		will-change: transform;
@@ -29,12 +30,12 @@
 		inline-size: auto;
 		max-inline-size: none;
 		margin: 0;
-		padding-inline-end: 0.35em;
+		padding: 0; /* the trailing space in the text sets the gap at the seam, so it matches the gaps inside */
 		font-size: 10rem;
 		font-weight: 900;
 		line-height: 1;
 		letter-spacing: -0.04em;
-		white-space: nowrap;
+		white-space: pre; /* keeps the trailing space */
 	}
 
 	@media (width < 768px) {
