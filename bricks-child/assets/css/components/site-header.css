@@ -211,7 +211,56 @@
 	}
 }
 
-/* Menu panel (mobile). Opened by the Bricks toggle, which adds .brx-open. */
+/* Menu toggles (open and close): Bricks' hamburger drawn smaller and lighter,
+   22px bars at 2px instead of its default 40px at 4px, in a 44px tap target. */
+.site-header__menu-toggle,
+.site-menu__close {
+	--_bar-w: 22px;
+	--_bar-h: 2px;
+	--_bar-gap: 7px;
+
+	align-items: center;
+	justify-content: center;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	padding: 0;
+	border-radius: var(--radius-circle);
+	color: var(--base);
+	cursor: pointer;
+
+	& .brxa-wrap {
+		inline-size: var(--_bar-w);
+		block-size: calc(var(--_bar-gap) * 2 + var(--_bar-h));
+	}
+
+	& .brxa-inner,
+	& .brxa-inner::before,
+	& .brxa-inner::after {
+		inline-size: var(--_bar-w);
+		block-size: var(--_bar-h);
+		border-radius: var(--_bar-h);
+	}
+
+	& .brxa-inner {
+		margin-block-start: calc(var(--_bar-h) / -2);
+	}
+
+	& .brxa-inner::before {
+		inset-block-start: calc(var(--_bar-gap) * -1);
+	}
+
+	& .brxa-inner::after {
+		inset-block-end: calc(var(--_bar-gap) * -1);
+	}
+}
+
+.site-menu__close {
+	display: inline-flex;
+}
+
+/* Menu panel (mobile). Opened by the Bricks toggle, which adds .brx-open.
+   It drops in from the menu button, the X draws itself from the hamburger
+   and the links follow one after another. */
 .site-menu {
 	position: fixed;
 	inset: var(--space-xs);
@@ -220,45 +269,106 @@
 	flex-direction: column;
 	gap: var(--space-m);
 	padding: var(--space-m);
+	border: var(--border);
 	border-radius: var(--radius-l, 1.5rem);
 	background: var(--white);
-	box-shadow: 0 20px 60px oklch(from var(--base) l c h / 0.2);
+	box-shadow: var(--box-shadow-2);
+	transform-origin: top right;
 
 	&.brx-open {
 		display: flex;
+		animation: site-menu-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
-	/* Close button: Bricks' hamburger drawn permanently as an X. */
+	/* Close button: the hamburger bars meet in an X. */
 	.site-menu__close {
 		align-self: flex-end;
+		margin: calc(var(--space-xs) * -1) calc(var(--space-xs) * -1) 0 0;
 
 		& .brxa-inner {
 			background-color: transparent !important; /* Bricks sets this with !important */
 		}
 
 		& .brxa-inner::before {
-			transform: translate3d(0, 10px, 0) rotate(45deg);
+			transform: translate3d(0, var(--_bar-gap), 0) rotate(45deg);
 		}
 
 		& .brxa-inner::after {
-			transform: translate3d(0, -10px, 0) rotate(-45deg);
+			transform: translate3d(0, calc(var(--_bar-gap) * -1), 0) rotate(-45deg);
 		}
+	}
+
+	&.brx-open .site-menu__close .brxa-inner::before {
+		animation: site-menu-x-a 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
+	}
+
+	&.brx-open .site-menu__close .brxa-inner::after {
+		animation: site-menu-x-b 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
 	}
 
 	.site-menu__links {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-2xs, 0.5rem);
+		gap: var(--space-xs);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	.site-menu__links > li {
+		padding-block-end: var(--space-xs);
+		border-block-end: var(--divider);
+	}
+
 	.site-menu__link {
+		display: block;
 		color: var(--base);
-		font-size: var(--h3);
-		font-weight: 700;
-		letter-spacing: -0.02em;
+		font-size: var(--h4);
+		font-weight: 500;
 		text-decoration: none;
+	}
+
+	/* Links, then the buttons, rise in one after another */
+	&.brx-open :is(.site-menu__links > li, nav ~ *) {
+		animation: site-menu-item 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+	}
+
+	&.brx-open .site-menu__links > li:nth-child(1) { animation-delay: 0.08s; }
+	&.brx-open .site-menu__links > li:nth-child(2) { animation-delay: 0.13s; }
+	&.brx-open .site-menu__links > li:nth-child(3) { animation-delay: 0.18s; }
+	&.brx-open .site-menu__links > li:nth-child(4) { animation-delay: 0.23s; }
+	&.brx-open .site-menu__links > li:nth-child(n + 5) { animation-delay: 0.28s; }
+	&.brx-open > nav ~ * { animation-delay: 0.3s; }
+}
+
+@keyframes site-menu-in {
+	from {
+		opacity: 0;
+		scale: 0.96;
+		translate: 0 -0.5rem;
+	}
+}
+
+@keyframes site-menu-item {
+	from {
+		opacity: 0;
+		translate: 0 0.5rem;
+	}
+}
+
+@keyframes site-menu-x-a {
+	from { transform: translate3d(0, 0, 0) rotate(0); }
+}
+
+@keyframes site-menu-x-b {
+	from { transform: translate3d(0, 0, 0) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-menu.brx-open,
+	.site-menu.brx-open *,
+	.site-menu.brx-open .brxa-inner::before,
+	.site-menu.brx-open .brxa-inner::after {
+		animation: none !important;
 	}
 }

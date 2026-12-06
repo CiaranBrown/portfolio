@@ -588,7 +588,7 @@
 
 	.home-hero__graphic {
 		inline-size: min(100%, 22rem);
-		min-block-size: 34rem;
+		min-block-size: 39.5rem; /* the tilted stack and its float fit inside, so nothing is clipped */
 		margin-inline: auto;
 	}
 

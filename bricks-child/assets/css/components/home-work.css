@@ -74,9 +74,10 @@
 .work-card--blue { --_tint: oklch(0.6 0.16 245); }
 .work-card--red { --_tint: oklch(0.55 0.18 25); }
 
+/* A hairline keeps white screenshots from melting into the white card. */
 .work-card__media,
 .ba-compare {
-	box-shadow: inset 0 0 0 1px oklch(from var(--_tint) l c h / 0.2);
+	border: var(--border);
 }
 
 .work-card__metric {
@@ -100,7 +101,7 @@
 	border-radius: 999px;
 	background: oklch(from var(--white) l c h / 0.9);
 	backdrop-filter: blur(6px);
-	box-shadow: 0 8px 20px -10px oklch(from var(--base) l c h / 0.35);
+	box-shadow: var(--box-shadow-1);
 	color: var(--base);
 	font-size: 0.75rem;
 	font-weight: 700;
@@ -208,10 +209,11 @@
 	flex-shrink: 0;
 	align-items: center;
 	justify-content: center;
+	gap: 0; /* the hidden link text is a flex item too; a gap would push the arrow off centre */
 	inline-size: 2.75rem;
 	block-size: 2.75rem;
-	border: 1px solid oklch(0.87 0.008 260);
-	border-radius: 999px;
+	border: var(--border);
+	border-radius: var(--radius-circle);
 	color: var(--base);
 	font-size: 0;
 	text-decoration: none;
@@ -330,7 +332,7 @@
 	block-size: 2.75rem;
 	border-radius: 999px;
 	background: var(--white);
-	box-shadow: 0 6px 16px oklch(from var(--base) l c h / 0.2);
+	box-shadow: var(--box-shadow-1);
 	color: var(--base);
 	translate: -50% -50%;
 	pointer-events: none;
@@ -355,6 +357,7 @@
 	font-size: 0.75rem;
 	font-weight: 700;
 	line-height: 1.33;
+	box-shadow: var(--box-shadow-1);
 	pointer-events: none;
 }
 

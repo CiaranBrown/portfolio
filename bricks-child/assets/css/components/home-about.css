@@ -469,7 +469,7 @@
 }
 
 @keyframes journey-step {
-	from { opacity: 0; translate: 1.5rem 0; }
+	from { opacity: 0; translate: 0 1rem; }
 }
 
 @keyframes journey-dot {
@@ -675,6 +675,12 @@
 
 	.journey__item--now .journey__card {
 		grid-template-columns: 2.25rem minmax(0, 1fr);
+
+		/* Three rows here (label, title, button): centre the icon on the card, like its tile */
+		&::before {
+			grid-row: span 3;
+			align-self: center;
+		}
 	}
 
 	.journey__cta {

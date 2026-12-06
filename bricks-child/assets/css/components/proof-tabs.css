@@ -1656,7 +1656,7 @@
 	font-weight: 700;
 	line-height: 1.25;
 	counter-increment: goal;
-	animation: var(--_kf) var(--_loop) linear infinite;
+	animation: var(--_kf) var(--_loop) ease-in-out infinite;
 
 	&::before {
 		content: counter(goal);
@@ -1669,7 +1669,7 @@
 		box-shadow: 0 0 0 1px var(--base-light);
 		font-family: "JetBrains Mono", monospace;
 		font-size: 0.625rem;
-		animation: var(--_kfn) var(--_loop) linear infinite;
+		animation: var(--_kfn) var(--_loop) cubic-bezier(0.4, 0, 0.2, 1) infinite;
 	}
 }
 
@@ -1823,13 +1823,14 @@
 }
 @keyframes goal-s1 {
 	0%, 3.9% { color: var(--base-semi-dark); --_done: 0; }
-	4%, 99% { color: var(--base); --_done: 1; }
-	99.1%, 100% { color: var(--base-semi-dark); --_done: 0; }
+	7%, 97% { color: var(--base); --_done: 1; }
+	100% { color: var(--base-semi-dark); --_done: 0; }
 }
 @keyframes goal-n1 {
-	0%, 3.9% { background-color: var(--white); color: var(--base-semi-dark); }
-	4%, 99% { background-color: var(--primary); color: var(--white); }
-	99.1%, 100% { background-color: var(--white); color: var(--base-semi-dark); }
+	0%, 3.9% { background-color: var(--white); color: var(--base-semi-dark); scale: 1; }
+	5.5% { scale: 1.18; }
+	7%, 97% { background-color: var(--primary); color: var(--white); scale: 1; }
+	100% { background-color: var(--white); color: var(--base-semi-dark); scale: 1; }
 }
 @keyframes goal-b2 {
 	0%, 23.9% { outline-color: transparent; background-color: transparent; }
@@ -1838,13 +1839,14 @@
 }
 @keyframes goal-s2 {
 	0%, 23.9% { color: var(--base-semi-dark); --_done: 0; }
-	24%, 99% { color: var(--base); --_done: 1; }
-	99.1%, 100% { color: var(--base-semi-dark); --_done: 0; }
+	27%, 97% { color: var(--base); --_done: 1; }
+	100% { color: var(--base-semi-dark); --_done: 0; }
 }
 @keyframes goal-n2 {
-	0%, 23.9% { background-color: var(--white); color: var(--base-semi-dark); }
-	24%, 99% { background-color: var(--primary); color: var(--white); }
-	99.1%, 100% { background-color: var(--white); color: var(--base-semi-dark); }
+	0%, 23.9% { background-color: var(--white); color: var(--base-semi-dark); scale: 1; }
+	25.5% { scale: 1.18; }
+	27%, 97% { background-color: var(--primary); color: var(--white); scale: 1; }
+	100% { background-color: var(--white); color: var(--base-semi-dark); scale: 1; }
 }
 @keyframes goal-b3 {
 	0%, 43.9% { outline-color: transparent; background-color: transparent; }
@@ -1853,13 +1855,14 @@
 }
 @keyframes goal-s3 {
 	0%, 43.9% { color: var(--base-semi-dark); --_done: 0; }
-	44%, 99% { color: var(--base); --_done: 1; }
-	99.1%, 100% { color: var(--base-semi-dark); --_done: 0; }
+	47%, 97% { color: var(--base); --_done: 1; }
+	100% { color: var(--base-semi-dark); --_done: 0; }
 }
 @keyframes goal-n3 {
-	0%, 43.9% { background-color: var(--white); color: var(--base-semi-dark); }
-	44%, 99% { background-color: var(--primary); color: var(--white); }
-	99.1%, 100% { background-color: var(--white); color: var(--base-semi-dark); }
+	0%, 43.9% { background-color: var(--white); color: var(--base-semi-dark); scale: 1; }
+	45.5% { scale: 1.18; }
+	47%, 97% { background-color: var(--primary); color: var(--white); scale: 1; }
+	100% { background-color: var(--white); color: var(--base-semi-dark); scale: 1; }
 }
 @keyframes goal-b4 {
 	0%, 63.9% { outline-color: transparent; background-color: transparent; }
@@ -1868,23 +1871,24 @@
 }
 @keyframes goal-s4 {
 	0%, 63.9% { color: var(--base-semi-dark); --_done: 0; }
-	64%, 99% { color: var(--base); --_done: 1; }
-	99.1%, 100% { color: var(--base-semi-dark); --_done: 0; }
+	67%, 97% { color: var(--base); --_done: 1; }
+	100% { color: var(--base-semi-dark); --_done: 0; }
 }
 @keyframes goal-n4 {
-	0%, 63.9% { background-color: var(--white); color: var(--base-semi-dark); }
-	64%, 99% { background-color: var(--primary); color: var(--white); }
-	99.1%, 100% { background-color: var(--white); color: var(--base-semi-dark); }
+	0%, 63.9% { background-color: var(--white); color: var(--base-semi-dark); scale: 1; }
+	65.5% { scale: 1.18; }
+	67%, 97% { background-color: var(--primary); color: var(--white); scale: 1; }
+	100% { background-color: var(--white); color: var(--base-semi-dark); scale: 1; }
 }
 @keyframes goal-t1 {
 	0%, 79.9% { opacity: 0; translate: 0 6px; scale: 0.96; }
-	80%, 99% { opacity: 1; translate: 0 0; scale: 1; }
-	99.1%, 100% { opacity: 0; translate: 0 6px; scale: 0.96; }
+	83%, 97% { opacity: 1; translate: 0 0; scale: 1; }
+	100% { opacity: 0; translate: 0 6px; scale: 0.96; }
 }
 @keyframes goal-t2 {
 	0%, 87.9% { opacity: 0; translate: 0 6px; scale: 0.96; }
-	88%, 99% { opacity: 1; translate: 0 0; scale: 1; }
-	99.1%, 100% { opacity: 0; translate: 0 6px; scale: 0.96; }
+	91%, 97% { opacity: 1; translate: 0 0; scale: 1; }
+	100% { opacity: 0; translate: 0 6px; scale: 0.96; }
 }
 
 /* ---------- Mobile: accordion ---------- */
@@ -2023,6 +2027,89 @@
 	}
 }
 
+/* Phones: the demos stack into one column so nothing is squeezed or cut off */
+@media (width < 640px) {
+	.demo-acf__arrow {
+		display: none;
+	}
+
+	.demo-acf {
+		flex-direction: column;
+		gap: var(--space-xs);
+	}
+
+	.demo-acf__form,
+	.demo-acf__live {
+		flex: none;
+	}
+
+	.demo-acf__thumb:first-child {
+		display: block; /* the live site has the full width again */
+	}
+
+	.demo-acf__thumbs {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	/* Code lines wrap instead of running off the card */
+	.code-window--light .code-window__body {
+		font-size: 0.6875rem; /* below Automatic.css's smallest step (--text-xs is 13px), so each declaration fits a phone */
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.code-window--light .code-window__status {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-xs);
+	}
+
+	.demo-code__preview {
+		max-inline-size: none;
+	}
+
+	.demo-goal {
+		align-items: start;
+	}
+
+	.demo-goal__block .demo-goal__headline {
+		font-size: var(--text-s, 0.875rem);
+	}
+
+	/* Icon and heading on one line, the description underneath */
+	.demo-vs__foot,
+	.demo-goal__toast {
+		display: block;
+		padding-inline-start: 2.75rem;
+		position: relative;
+
+		&::before {
+			position: absolute;
+			inset-block-start: 0.9375rem;
+			inset-inline-start: 1.125rem;
+		}
+	}
+
+	.demo-vs__foot b {
+		display: block;
+		margin-block-end: 0.125rem;
+	}
+
+	.demo-goal__toast {
+		padding-inline-start: 2.25rem;
+
+		&::before {
+			inset-block-start: 0.5625rem;
+			inset-inline-start: 0.75rem;
+		}
+
+		& span {
+			display: block;
+			margin: 0.125rem 0 0;
+		}
+	}
+}
+
 @media (width < 480px) {
 	.demo-acf__arrow {
 		display: none;
@@ -2037,9 +2124,6 @@
 		grid-template-columns: 1fr;
 	}
 
-	.demo-acf__live .demo-acf__line {
-		display: none;
-	}
 }
 
 /* ---------- Reduced motion: show every demo in its finished state ---------- */

@@ -6,7 +6,9 @@
 	overflow: hidden;
 	padding: 1.5px;
 	border-radius: 9px;
-	background: color-mix(in oklch, var(--accent) 30%, var(--white)); /* the ring the arc travels round */
+	/* The ring the arc travels round: a light green, a step darker than the fill.
+	   Mixed in oklab: in oklch, white's stray hue swung the mix round to blue. */
+	background: color-mix(in oklab, var(--accent) 35%, var(--white));
 	font-size: 0.875rem;
 	line-height: 1.3;
 }
