@@ -8,8 +8,9 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Site options (availability, contact email, CV file) live on one options page,
- * so they can be changed without editing any template.
+ * Site Settings: contact details, logos, social links, legal text,
+ * availability and the CV file live on one options page, so they can be
+ * changed without editing any template. Fields: acf-json/group_6b0eaad48b9f7.json.
  */
 add_action(
 	'acf/init',
@@ -20,9 +21,11 @@ add_action(
 
 		acf_add_options_page(
 			array(
-				'page_title' => __( 'Site options', 'portfolio' ),
-				'menu_slug'  => 'site-options',
-				'capability' => 'manage_options',
+				'page_title' => __( 'Site Settings', 'portfolio' ),
+				'menu_title' => __( 'Site Settings', 'portfolio' ),
+				'menu_slug'  => 'site-settings',
+				'capability' => 'edit_posts',
+				'redirect'   => false,
 				'icon_url'   => 'dashicons-admin-generic',
 			)
 		);

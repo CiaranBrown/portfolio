@@ -12,7 +12,7 @@ bricks-child/
 ├── functions.php           Loads the files below and enqueues assets
 ├── inc/
 │   ├── post-types.php      Case studies and testimonials, plus the sector taxonomy
-│   └── acf.php             Site options page and acf-json save/load paths
+│   └── acf.php             Site Settings options page and acf-json save/load paths
 ├── acf-json/               ACF field groups, version-controlled as JSON
 └── assets/
     ├── css/components/     One BEM component per file, built on ACSS tokens
