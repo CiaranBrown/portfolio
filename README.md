@@ -43,4 +43,5 @@ The font files are self-hosted but not committed (Satoshi's licence doesn't allo
 
 - `satoshi-variable.woff2`: Satoshi variable, from [Fontshare](https://www.fontshare.com/fonts/satoshi)
 - `instrument-serif-italic.woff2`: Instrument Serif italic (SIL OFL), from Google Fonts or Fontsource
+- `instrument-serif-regular.woff2`: Instrument Serif upright (SIL OFL), Fontsource `latin-400-normal`
 - `jetbrains-mono-variable.woff2`: JetBrains Mono variable (SIL OFL), from Google Fonts or Fontsource
