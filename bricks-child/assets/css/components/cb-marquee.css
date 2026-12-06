@@ -1,0 +1,28 @@
+/* Footer "CB" marquee: the mark repeats along the bottom edge and slides slowly.
+   TODO at build: add img/cb-mark.svg (the "CB" mark in Satoshi Black, outlined). */
+
+.cb-marquee {
+	height: 7.5rem;
+	overflow: hidden;
+	background-image: url("../../img/cb-mark.svg");
+	background-repeat: repeat-x;
+	background-size: auto 10rem;
+	background-position: 0 0;
+	opacity: 0.1;
+	animation: cb-marquee-slide 40s linear infinite;
+}
+
+@keyframes cb-marquee-slide {
+	to { background-position-x: -100rem; }
+}
+
+@media (max-width: 47.99em) {
+	.cb-marquee {
+		height: 4.5rem;
+		background-size: auto 6rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cb-marquee { animation: none; }
+}

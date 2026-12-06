@@ -1,0 +1,64 @@
+/* Code window: a dark editor panel whose snippet types itself out (see code-typing.js). */
+
+.code-window {
+	--code-window-bg: #0f1115;
+	--code-window-text: #b8bdc6;
+	--code-window-accent: #8aaeff;
+
+	overflow: hidden;
+	border-radius: var(--radius-l, 1.25rem);
+	background: var(--code-window-bg);
+	color: var(--code-window-text);
+	font-family: "JetBrains Mono", ui-monospace, monospace;
+	font-size: var(--text-s, 0.8125rem);
+	line-height: 1.7;
+}
+
+.code-window__bar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs, 0.5rem);
+	padding: var(--space-xs, 0.5rem) var(--space-s, 1rem);
+	border-block-end: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.code-window__body {
+	margin: 0;
+	padding: var(--space-s, 1rem);
+	white-space: pre;
+	overflow-x: auto;
+}
+
+.code-window__line[data-active] {
+	background: rgb(43 99 240 / 0.12);
+	box-shadow: inset 2px 0 0 var(--code-window-accent);
+}
+
+.code-window__caret {
+	display: inline-block;
+	width: 0.5em;
+	height: 1.1em;
+	vertical-align: text-bottom;
+	background: var(--code-window-accent);
+	animation: code-window-blink 1s steps(1) infinite;
+}
+
+.code-window[data-state="typing"] .code-window__caret {
+	animation: none;
+}
+
+.code-window__status {
+	display: flex;
+	justify-content: space-between;
+	padding: var(--space-2xs, 0.375rem) var(--space-s, 1rem);
+	border-block-start: 1px solid rgb(255 255 255 / 0.06);
+	font-size: var(--text-xs, 0.6875rem);
+}
+
+@keyframes code-window-blink {
+	50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.code-window__caret { animation: none; }
+}

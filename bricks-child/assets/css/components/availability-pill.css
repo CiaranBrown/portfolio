@@ -1,0 +1,47 @@
+/* Availability pill: green badge with a slowly rotating border arc. */
+
+.availability-pill {
+	position: relative;
+	display: inline-flex;
+	overflow: hidden;
+	padding: 1.5px;
+	border-radius: 9px;
+}
+
+.availability-pill::before {
+	content: "";
+	position: absolute;
+	inset: -150%;
+	background: conic-gradient(from 0deg, transparent 0deg 270deg, rgb(4 120 87 / 0.85) 315deg, transparent 360deg);
+	animation: availability-pill-rotate 3s linear infinite;
+}
+
+.availability-pill__inner {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.35em 0.75em;
+	border-radius: 8px;
+	background: #d1fae5;
+	color: #047857;
+	font-weight: 700;
+}
+
+.availability-pill__dot {
+	width: 0.45em;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: #059669;
+}
+
+@keyframes availability-pill-rotate {
+	to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.availability-pill::before {
+		animation: none;
+		background: rgb(4 120 87 / 0.85);
+	}
+}
