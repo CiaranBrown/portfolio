@@ -394,7 +394,24 @@
 	background: none;
 }
 
+/* Update row: button, save status and the pointer that clicks it.
+ * Sequence: typing ends ~1.8s, pointer travels to Update, clicks at 2.9s,
+ * "Saving…" then "Published", and the live site updates at 3.9s. */
+.demo-acf__actions {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 0.75rem;
+}
+
+/* Both statuses share the cell next to the button */
+.demo-acf__status {
+	grid-area: 1 / 2;
+}
+
 .demo-acf__update {
+	position: relative;
 	align-self: flex-start;
 	margin: 0;
 	padding: 0.5rem 0.875rem;
@@ -403,7 +420,115 @@
 	color: var(--white);
 	font-size: 0.75rem;
 	font-weight: 700;
-	animation: demo-acf-press 0.4s ease-out 2.4s;
+	animation: demo-acf-press 0.35s ease-out 2.9s;
+}
+
+.demo-acf__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	margin: 0;
+	color: var(--base-semi-dark);
+	font-size: 0.75rem;
+	font-weight: 700;
+	opacity: 0;
+
+	&::before {
+		content: "";
+		flex-shrink: 0;
+		inline-size: 0.75rem;
+		aspect-ratio: 1;
+		border: 2px solid currentColor;
+		border-inline-end-color: transparent;
+		border-radius: 999px;
+		animation: speed-spin 0.7s linear infinite;
+	}
+}
+
+.demo-acf__status--saving {
+	animation: demo-acf-saving 0.7s linear 3s;
+}
+
+.demo-acf__status--saved {
+	color: var(--accent-semi-dark);
+	animation: demo-acf-pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 3.7s forwards;
+
+	&::before {
+		inline-size: 0.875rem;
+		border: 0;
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='black' d='m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z'/%3E%3C/svg%3E") center / contain no-repeat;
+		animation: none;
+	}
+}
+
+.demo-acf__cursor {
+	position: absolute;
+	inset-block-start: 0.875rem;
+	inset-inline-start: 2.5rem;
+	z-index: 2;
+	inline-size: 1.25rem;
+	aspect-ratio: 1;
+	background: var(--base);
+	filter: drop-shadow(0 0 0 var(--white)) drop-shadow(0 2px 3px oklch(0 0 0 / 0.3));
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='black' d='M220.49 207.8L207.8 220.49a12 12 0 0 1-17 0l-56.57-56.57L115 214.08l-.13.33A15.84 15.84 0 0 1 100.26 224h-.78a15.82 15.82 0 0 1-14.41-11L32.8 52.92A15.95 15.95 0 0 1 52.92 32.8L213 85.07a16 16 0 0 1 1.41 29.8l-.33.13l-50.16 19.27l56.57 56.56a12 12 0 0 1 0 16.98Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	opacity: 0;
+	pointer-events: none;
+	animation: demo-acf-cursor 5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+/* "Updated just now" flag on the live site */
+.demo-acf__live {
+	position: relative;
+}
+
+.demo-acf__flag {
+	position: absolute;
+	inset-block-start: 0.875rem;
+	inset-inline-end: 0.875rem;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	margin: 0;
+	padding: 0.25rem 0.625rem;
+	border-radius: 999px;
+	background: var(--accent-ultra-light);
+	color: var(--accent-semi-dark);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	opacity: 0;
+	animation: demo-acf-pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 4.1s forwards;
+
+	&::before {
+		content: "";
+		inline-size: 0.4375rem;
+		aspect-ratio: 1;
+		border-radius: 999px;
+		background: var(--accent);
+	}
+}
+
+@keyframes demo-acf-cursor {
+	0%, 36% { opacity: 0; translate: 9rem -10rem; }
+	40% { opacity: 1; translate: 9rem -10rem; }
+	56% { opacity: 1; translate: 0 0; scale: 1; }
+	59% { scale: 0.8; }
+	62% { scale: 1; }
+	88% { opacity: 1; translate: 0 0; }
+	100% { opacity: 0; translate: 0.5rem 0.75rem; }
+}
+
+@keyframes demo-acf-saving {
+	0%, 100% { opacity: 1; }
+}
+
+@keyframes demo-acf-pop-in {
+	from { opacity: 0; scale: 0.7; }
+	to { opacity: 1; scale: 1; }
+}
+
+@keyframes demo-acf-nudge {
+	50% { translate: 4px 0; color: var(--primary); }
 }
 
 .demo-acf__arrow {
@@ -413,6 +538,7 @@
 
 	&::before {
 		inline-size: 1.25rem;
+		animation: demo-acf-nudge 0.5s ease-in-out 3.6s 2;
 	}
 }
 
@@ -479,7 +605,8 @@
 		radial-gradient(110% 65% at 60% 115%, oklch(0.55 0.15 264) 60%, transparent 61%),
 		radial-gradient(circle at 22% 30%, oklch(0.97 0.03 250) 0 9%, transparent 10%),
 		linear-gradient(oklch(0.8 0.08 264), oklch(0.9 0.04 264));
-	animation: demo-acf-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.8s forwards;
+	box-shadow: 0 0 0 0 oklch(from var(--primary) l c h / 0.4);
+	animation: demo-acf-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 3.9s forwards, demo-acf-ring 1s ease-out 4.3s;
 }
 
 .demo-acf__line {
@@ -503,6 +630,10 @@
 
 @keyframes demo-acf-pop {
 	to { opacity: 1; scale: 1; }
+}
+
+@keyframes demo-acf-ring {
+	to { box-shadow: 0 0 0 10px oklch(from var(--primary) l c h / 0); }
 }
 
 /* ---------- 02 Code ---------- */
@@ -1917,6 +2048,9 @@
 	.demo-acf__input span,
 	.demo-acf__update,
 	.demo-acf__thumb--new,
+	.demo-acf__status--saved,
+	.demo-acf__flag,
+	.demo-acf__arrow::before,
 	.demo-a11y__focusable,
 	.demo-a11y__pop,
 	.demo-a11y__screen::after,
@@ -1962,5 +2096,10 @@
 
 	.demo-acf__input span {
 		inline-size: auto;
+	}
+
+	.demo-acf__cursor,
+	.demo-acf__status--saving {
+		display: none;
 	}
 }

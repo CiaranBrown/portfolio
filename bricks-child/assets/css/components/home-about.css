@@ -431,6 +431,48 @@
 	}
 }
 
+/* On scroll: the blue rail draws down and each step slides in as it
+   reaches the viewport. Browsers without scroll-driven animations (and
+   reduced motion) show the finished timeline. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.journey {
+			view-timeline: --journey block;
+		}
+
+		.journey::after {
+			animation: journey-rail linear both;
+			animation-timeline: --journey;
+			animation-range: entry 40% contain 45%;
+		}
+
+		.journey__item {
+			animation: journey-step linear both;
+			animation-timeline: view();
+			animation-range: entry 10% entry 90%;
+		}
+
+		.journey__dot {
+			animation: journey-dot linear both;
+			animation-timeline: view();
+			animation-range: entry 50% entry 100%;
+		}
+	}
+}
+
+@keyframes journey-rail {
+	from { scale: 1 0; }
+}
+
+@keyframes journey-step {
+	from { opacity: 0; translate: 1.5rem 0; }
+}
+
+@keyframes journey-dot {
+	from { scale: 0.2; }
+	70% { scale: 1.3; }
+}
+
 @media (hover: hover) {
 	.journey__card:hover {
 		border-color: oklch(from var(--primary) l c h / 0.35);
