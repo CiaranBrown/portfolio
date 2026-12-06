@@ -5,8 +5,8 @@
  * detail and panel that are shown or hidden with the hidden attribute.
  * - Desktop (992px and up): one item is always open. While the section is in
  *   view the items advance on their own as the progress bar fills; the CSS
- *   pauses the bar on hover or focus, and choosing an item stops the
- *   auto-advance for good.
+ *   pauses the bar on hover or focus. Choosing an item restarts the bar on
+ *   that item and the auto-advance carries on from there.
  * - Smaller screens: an accordion; tapping the open item closes it.
  * Counters ([data-count-to]) and speed bars ([data-size]) animate each time
  * their panel opens. Reduced motion: no auto-advance, values shown at once.
@@ -82,7 +82,6 @@
 			const { toggle, progress } = parts( item );
 
 			toggle.addEventListener( 'click', () => {
-				autoplay = false;
 				const isOpen = item.classList.contains( 'is-active' );
 				if ( isOpen && ! desktop.matches ) {
 					setOpen( item, false );

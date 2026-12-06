@@ -174,6 +174,58 @@
 	line-height: 1.2;
 }
 
+/* Short quote card (side column) */
+.quote-card--compact {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(70% 90% at 100% 0%, oklch(from var(--primary) l c h / 0.08), transparent 70%),
+		var(--white);
+
+	& .quote-card__top {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	& .quote-card__mark {
+		block-size: 2.25rem;
+		font-size: 4.5rem;
+	}
+
+	& .quote-card__company {
+		margin: 0;
+		padding: 0.3125rem 0.625rem;
+		border: 1px solid var(--base-light);
+		border-radius: 999px;
+		background: var(--white);
+		color: var(--base);
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1.3;
+		white-space: nowrap;
+	}
+
+	& .quote-card__text {
+		font-size: 1.375rem;
+		line-height: 1.4;
+	}
+
+	& mark {
+		padding: 0 0.125em;
+		border-radius: 4px;
+		background: linear-gradient(transparent 55%, oklch(from var(--primary) l c h / 0.18) 55%);
+		color: inherit;
+	}
+
+	& .quote-card__foot {
+		padding-block-start: 1rem;
+		border-block-start: 1px solid var(--base-light);
+	}
+}
+
 /* Placeholder for a testimonial that is still to come */
 .quote-card--placeholder {
 	border: 1.5px dashed color-mix(in oklch, var(--base-light) 55%, var(--base-semi-light, gray));
@@ -183,6 +235,19 @@
 
 .quote-card--placeholder .quote-card__role {
 	color: inherit;
+}
+
+.quote-card--placeholder::before {
+	content: "+";
+	display: grid;
+	place-items: center;
+	inline-size: 2rem;
+	aspect-ratio: 1;
+	border: 1.5px dashed currentColor;
+	border-radius: 999px;
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1;
 }
 
 /* Dark card: lead developer reference */
@@ -396,6 +461,24 @@
 
 	.testimonials__side .quote-card__role {
 		font-size: 0.75rem;
+	}
+
+	.quote-card--compact .quote-card__company {
+		display: none;
+	}
+
+	.quote-card--compact .quote-card__text {
+		font-size: 1rem;
+	}
+
+	.quote-card--compact .quote-card__mark {
+		block-size: 1.5rem;
+		font-size: 3rem;
+	}
+
+	.quote-card--placeholder::before {
+		inline-size: 1.5rem;
+		font-size: 0.875rem;
 	}
 
 	/* Lead card: chips sit above the name, as in the mobile design */
