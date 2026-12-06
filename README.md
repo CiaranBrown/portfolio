@@ -36,3 +36,11 @@ bricks-child/
 ## Author
 
 Ciaran Brown, WordPress developer.
+
+## Fonts
+
+The font files are self-hosted but not committed (Satoshi's licence doesn't allow redistribution). Put these in `bricks-child/assets/fonts/`:
+
+- `satoshi-variable.woff2`: Satoshi variable, from [Fontshare](https://www.fontshare.com/fonts/satoshi)
+- `instrument-serif-italic.woff2`: Instrument Serif italic (SIL OFL), from Google Fonts or Fontsource
+- `jetbrains-mono-variable.woff2`: JetBrains Mono variable (SIL OFL), from Google Fonts or Fontsource
