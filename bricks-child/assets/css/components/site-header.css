@@ -66,16 +66,74 @@
 		display: block;
 		padding: 0.5rem 0.875rem;
 		border-radius: 999px;
-		color: var(--base-semi-dark);
+		color: oklch(from var(--base-semi-dark) calc(l - 0.08) c h); /* #3e434c */
 		font-size: var(--text-s);
 		font-weight: 500;
 		text-decoration: none;
-		transition: background-color 0.2s ease-out, color 0.2s ease-out;
+		transition: background-color 0.2s ease-out, opacity 0.2s ease-out;
+
+		&[aria-current="page"] {
+			background: var(--_nav-active, color-mix(in oklch, var(--base-light) 45%, var(--white)));
+		}
 
 		&:hover,
-		&[aria-current="page"] {
+		&:focus-visible {
+			background: color-mix(in oklch, var(--base-light) 60%, var(--white));
+		}
+	}
+
+	/* Hovering the nav: the hovered link stays at full strength, the rest fade. */
+	.site-header__nav:hover .site-header__link:not(:hover) {
+		opacity: 0.4;
+	}
+
+	/* Header buttons (Automatic.css sizes them; colours follow the UI design). */
+	.site-header__cv,
+	.site-header__email {
+		gap: 0.5rem;
+		padding: 0.625rem 1.125rem;
+		font-size: var(--text-s);
+		font-weight: 700;
+		line-height: 1.25;
+		transition: background-color 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
+	}
+
+	.site-header__cv {
+		border: 1px solid var(--base-light);
+		background: transparent;
+		color: var(--base);
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--base-light);
 			background: var(--base-light);
 			color: var(--base);
+		}
+	}
+
+	.site-header__email {
+		border: 1px solid var(--primary);
+		background: var(--primary);
+		color: var(--white);
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--base);
+			background: var(--base);
+			color: var(--white);
+			box-shadow: 0 6px 16px oklch(from var(--base) l c h / 0.25);
+			transform: translateY(-1px);
+		}
+
+		&:active {
+			transform: translateY(0);
+			box-shadow: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.site-header__email:hover {
+			transform: none;
 		}
 	}
 

@@ -1,11 +1,14 @@
 /*
  * Footer "CB" marquee: the initials repeat along the bottom edge of the footer
  * panel, cut off by its edge, and slide slowly sideways. Decorative only
- * (aria-hidden in the markup). The track holds the text twice so the loop is
- * seamless: it moves by exactly half its width.
+ * (aria-hidden in the markup). The track holds two identical runs of the
+ * text, each wider than the widest panel, and moves by exactly one run, so
+ * the loop is seamless at any screen width.
  */
 .cb-marquee {
 	overflow: hidden;
+	inline-size: auto; /* Bricks sets width: 100%; auto lets the negative margins reach both panel edges */
+	max-inline-size: none; /* Bricks caps every element at max-width: 100% */
 	block-size: 7.5rem;
 	margin-inline: calc(var(--space-xl) * -1);
 	color: var(--white);
@@ -14,11 +17,17 @@
 
 	.cb-marquee__track {
 		display: flex;
+		flex-direction: row; /* Bricks divs default to a column */
 		inline-size: max-content;
-		animation: cb-marquee-slide 40s linear infinite;
+		max-inline-size: none;
+		will-change: transform;
+		animation: cb-marquee-slide 60s linear infinite;
 	}
 
 	.cb-marquee__text {
+		flex-shrink: 0;
+		inline-size: auto;
+		max-inline-size: none;
 		margin: 0;
 		padding-inline-end: 0.35em;
 		font-size: 10rem;

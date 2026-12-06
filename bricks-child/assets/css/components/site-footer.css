@@ -26,7 +26,7 @@
 	.site-footer__top {
 		display: grid;
 		grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.6fr));
-		gap: var(--space-l);
+		gap: var(--space-xl) var(--space-xxl);
 
 		@media (width < 768px) {
 			grid-template-columns: 1fr 1fr;
@@ -102,15 +102,63 @@
 		list-style: none;
 
 		& a {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3em;
+			padding-block-end: 0.15em;
 			color: var(--white);
 			font-size: var(--text-s);
-			font-weight: 500;
+			font-weight: 700;
 			text-decoration: none;
+			/* Underline that draws in from the left on hover. */
+			background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+			transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out;
 
-			&:hover {
-				text-decoration: underline;
-				text-underline-offset: 0.2em;
+			/* Small grey arrow, as in the UI design; it turns white and nudges on hover. */
+			&[data-glyph]::before {
+				inline-size: 0.75em;
+				background-color: var(--base-semi-light);
+				transition: background-color 0.2s ease-out, translate 0.2s ease-out;
 			}
+
+			&:hover,
+			&:focus-visible {
+				background-size: 100% 1px;
+			}
+
+			&:hover[data-glyph]::before,
+			&:focus-visible[data-glyph]::before {
+				background-color: var(--white);
+				translate: 2px -2px;
+			}
+
+			&:hover[data-glyph="arrow-down"]::before,
+			&:focus-visible[data-glyph="arrow-down"]::before {
+				translate: 0 2px;
+			}
+		}
+	}
+
+	/* Hovering a link list: the hovered link stays at full strength, the rest fade (as in the header). */
+	.site-footer__links:hover a:not(:hover) {
+		opacity: 0.4;
+	}
+
+	/* Back to top: on hover the arrow flies up out of view and comes back in from below. */
+	.site-footer__top-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		color: var(--white);
+		text-decoration: none;
+
+		&::before {
+			inline-size: 0.9em;
+		}
+
+		&:hover::before,
+		&:focus-visible::before {
+			animation: site-footer-arrow-up 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 		}
 	}
 
@@ -128,5 +176,27 @@
 			color: var(--white);
 			text-underline-offset: 0.2em;
 		}
+	}
+}
+
+@keyframes site-footer-arrow-up {
+	0% { translate: 0 0; opacity: 1; }
+	45% { translate: 0 -0.9em; opacity: 0; }
+	46% { translate: 0 0.9em; opacity: 0; }
+	100% { translate: 0 0; opacity: 1; }
+}
+
+/* Smooth scroll for "Back to top" and other in-page links. */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-footer__links a,
+	.site-footer__top-link::before {
+		transition: none;
+		animation: none !important; /* overrides the hover animation */
 	}
 }
