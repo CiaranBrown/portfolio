@@ -1,0 +1,312 @@
+/*
+ * Home: "What you get with me", a comparison with a typical WordPress build.
+ * A real table (with explicit ARIA roles, so it stays a table for assistive
+ * tech when the mobile layout changes its display). The "Working with me"
+ * column is one dark panel running down the table.
+ * Mobile: each row becomes a card: topic, typical build, then my approach.
+ */
+.why-me {
+	display: block;
+	padding: var(--space-xl) var(--gutter);
+}
+
+.why-me > .why-me__inner {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--space-l);
+	inline-size: 100%;
+	max-inline-size: none;
+}
+
+.compare {
+	padding: 1rem 1rem 1rem 2rem;
+	border: 1px solid var(--base-light);
+	border-radius: 28px;
+	background: var(--white);
+	box-shadow: 0 1px 2px oklch(from var(--base) l c h / 0.04), 0 8px 24px -12px oklch(from var(--base) l c h / 0.12);
+}
+
+.compare__table {
+	display: table;
+	inline-size: 100%;
+	table-layout: fixed;
+	border-collapse: separate;
+	border-spacing: 0;
+	margin: 0;
+}
+
+.compare__table > thead { display: table-header-group; }
+.compare__table > tbody { display: table-row-group; }
+.compare__table tr { display: table-row; }
+
+.compare__table th,
+.compare__table td {
+	display: table-cell;
+	position: relative;
+	padding: 1.375rem 2rem;
+	border-block-start: 1px solid var(--base-light);
+	color: var(--base-semi-dark);
+	font-size: 0.9375rem;
+	font-weight: 400;
+	line-height: 1.45;
+	text-align: start;
+	vertical-align: middle;
+}
+
+/* Column widths */
+.compare__table th:first-child {
+	inline-size: 17.5rem;
+	padding-inline-start: 0;
+}
+
+/* Header row */
+.compare__table thead th {
+	border-block-start: 0;
+	padding-block: 1.25rem;
+	color: var(--base-semi-dark);
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.compare__table thead th:first-child {
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* Topic (row header) with its icon on a tinted tile */
+.compare__table tbody th:first-child {
+	padding-inline-start: 3.25rem;
+	color: var(--base);
+	font-size: 1.0625rem;
+	font-weight: 700;
+
+	&::before {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 0.5625rem;
+		z-index: 1;
+		inline-size: 1.125rem;
+		color: var(--primary);
+		translate: 0 -50%;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 0;
+		inline-size: 2.25rem;
+		aspect-ratio: 1;
+		border-radius: 10px;
+		background: oklch(from var(--primary) l c h / 0.08);
+		translate: 0 -50%;
+	}
+}
+
+/* Typical build: muted, with a cross */
+.compare__them {
+	padding-inline-start: 3.75rem !important;
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 2rem;
+		inline-size: 1.25rem;
+		aspect-ratio: 1;
+		border-radius: 999px;
+		translate: 0 -50%;
+	}
+
+	&::before {
+		background: oklch(0.96 0.025 27);
+	}
+
+	&::after {
+		background: oklch(0.58 0.2 27);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='black' d='M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z'/%3E%3C/svg%3E") center / 0.5625rem no-repeat;
+	}
+}
+
+/* With me: the dark column, with a tick */
+.compare__me {
+	--_edge: oklch(1 0 0 / 0.08);
+	padding-inline: 3.75rem 1.75rem !important;
+	background: var(--base);
+	border-block-start-color: var(--_edge) !important;
+	color: var(--white) !important;
+	font-weight: 500 !important;
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 1.75rem;
+		inline-size: 1.25rem;
+		aspect-ratio: 1;
+		border-radius: 999px;
+		translate: 0 -50%;
+	}
+
+	&::before {
+		background: var(--accent);
+	}
+
+	&::after {
+		background: var(--white);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='black' d='m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z'/%3E%3C/svg%3E") center / 0.625rem no-repeat;
+	}
+}
+
+thead .compare__me {
+	padding-inline-start: 1.75rem !important;
+	border-start-start-radius: 22px;
+	border-start-end-radius: 22px;
+	font-weight: 700 !important;
+
+	&::before,
+	&::after {
+		content: none;
+	}
+}
+
+tbody tr:last-child .compare__me {
+	border-end-start-radius: 22px;
+	border-end-end-radius: 22px;
+}
+
+.compare__avatar {
+	display: inline-block;
+	inline-size: 2rem;
+	aspect-ratio: 1;
+	margin-inline-end: 0.75rem;
+	border-radius: 50%;
+	vertical-align: middle;
+	object-fit: cover;
+	box-shadow: 0 0 0 2px var(--white);
+}
+
+.compare__foot {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 2rem;
+	padding-inline: 0.5rem;
+
+	& > p {
+		margin: 0;
+		color: var(--base-semi-dark);
+		font-size: 0.875rem;
+	}
+}
+
+/* Mobile: each row becomes a card */
+@media (width < 768px) {
+	.compare {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	.compare__table,
+	.compare__table > tbody,
+	.compare__table tr,
+	.compare__table th,
+	.compare__table td {
+		display: block;
+		inline-size: auto;
+	}
+
+	/* The column headings are read from the table; on screen a small legend
+	   names the two columns. */
+	.compare__table > thead {
+		display: block;
+		margin-block-end: 0.75rem;
+	}
+
+	.compare__table thead tr {
+		display: flex;
+		flex-direction: row;
+		gap: 0.5rem;
+	}
+
+	.compare__table thead th {
+		padding: 0.375rem 0.75rem;
+		border-radius: 999px;
+		background: var(--base-light);
+		font-size: 0.75rem;
+	}
+
+	.compare__table thead th:first-child {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.compare__table thead .compare__me {
+		border-radius: 999px !important;
+		background: var(--base);
+		color: var(--white);
+	}
+
+	.compare__avatar {
+		display: none;
+	}
+
+	.compare__table > tbody {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.compare__table tbody tr {
+		overflow: hidden;
+		border: 1px solid var(--base-light);
+		border-radius: 20px;
+		background: var(--white);
+	}
+
+	.compare__table tbody th:first-child {
+		padding: 1rem 1rem 0.75rem 3.75rem;
+		border: 0;
+
+		&::before { inset-inline-start: 1.5625rem; }
+		&::after { inset-inline-start: 1rem; }
+	}
+
+	.compare__them {
+		padding: 0.25rem 1rem 1rem 3.25rem !important;
+		border: 0 !important;
+		font-size: 0.875rem;
+
+		&::before,
+		&::after {
+			inset-block-start: 0.25rem;
+			inset-inline-start: 1rem;
+			translate: none;
+		}
+	}
+
+	.compare__me {
+		padding: 0.875rem 1rem 0.875rem 3.25rem !important;
+		border-radius: 0 !important;
+		font-size: 0.9375rem;
+
+		&::before,
+		&::after {
+			inset-inline-start: 1rem;
+		}
+	}
+}

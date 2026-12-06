@@ -56,7 +56,7 @@
 	max-inline-size: none;
 	object-fit: cover;
 	object-position: 50% 30%;
-	transition: scale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+	transition: scale 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home-about__signature {
@@ -78,7 +78,9 @@
 	z-index: 2;
 	margin: 0;
 	animation: about-float 10s ease-in-out infinite;
-	transition: translate 0.3s ease-out;
+	/* Hover moves the cards with transform, so it layers on top of the
+	   float animation (which uses translate) instead of fighting it. */
+	transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes about-float {
@@ -283,12 +285,15 @@
 
 @media (hover: hover) {
 	.home-about__collage:hover .home-about__img {
-		scale: 1.03;
+		scale: 1.04;
 	}
 
-	.home-about__collage:hover .about-card--location { translate: -4px -4px; }
-	.home-about__collage:hover .about-card--award { translate: 4px -4px; }
-	.home-about__collage:hover .about-stats { translate: -4px 4px; }
+	/* The floating pieces drift outwards from the photo */
+	.home-about__collage:hover .about-card--location { transform: translate(-10px, -8px); }
+	.home-about__collage:hover .about-card--award { transform: translate(10px, -8px); }
+	.home-about__collage:hover .about-stats { transform: translate(-10px, 8px); }
+	.home-about__collage:hover .about-chip--rugby { transform: translate(12px, 0); }
+	.home-about__collage:hover .about-chip--eye { transform: translate(8px, 8px); }
 }
 
 /* ---------- Right column ---------- */
@@ -341,10 +346,9 @@
 		background: var(--base-light);
 	}
 
+	/* Coloured rail: runs the full length, blue through to green at Now */
 	&::after {
-		inset-block-end: auto;
-		block-size: 55%; /* up to the current role */
-		background: linear-gradient(var(--primary), color-mix(in oklch, var(--primary) 50%, var(--white)));
+		background: linear-gradient(var(--primary) 0%, var(--primary) 70%, var(--accent) 100%);
 		transform-origin: top;
 	}
 }
@@ -443,7 +447,7 @@
 		.journey::after {
 			animation: journey-rail linear both;
 			animation-timeline: --journey;
-			animation-range: entry 40% contain 45%;
+			animation-range: entry 30% contain 10%;
 		}
 
 		.journey__item {
