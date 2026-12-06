@@ -12,7 +12,7 @@
 	content: "";
 	position: absolute;
 	inset: -150%;
-	background: conic-gradient(from 0deg, transparent 0deg 270deg, rgb(4 120 87 / 0.85) 315deg, transparent 360deg);
+	background: conic-gradient(from 0deg, transparent 0deg 270deg, oklch(from var(--accent-semi-dark) l c h / 0.85) 315deg, transparent 360deg);
 	animation: availability-pill-rotate 3s linear infinite;
 }
 
@@ -23,8 +23,8 @@
 	gap: 0.5em;
 	padding: 0.35em 0.75em;
 	border-radius: 8px;
-	background: #d1fae5;
-	color: #047857;
+	background: var(--accent-ultra-light);
+	color: var(--accent-semi-dark);
 	font-weight: 700;
 }
 
@@ -32,7 +32,7 @@
 	width: 0.45em;
 	aspect-ratio: 1;
 	border-radius: 50%;
-	background: #059669;
+	background: var(--accent);
 }
 
 @keyframes availability-pill-rotate {
@@ -42,6 +42,6 @@
 @media (prefers-reduced-motion: reduce) {
 	.availability-pill::before {
 		animation: none;
-		background: rgb(4 120 87 / 0.85);
+		background: oklch(from var(--accent-semi-dark) l c h / 0.85);
 	}
 }

@@ -23,7 +23,7 @@ add_action(
 				'has_archive'  => 'work',
 				'rewrite'      => array( 'slug' => 'work' ),
 				'menu_icon'    => 'dashicons-portfolio',
-				'supports'     => array( 'title', 'excerpt', 'thumbnail', 'revisions' ),
+				'supports'     => array( 'title', 'revisions' ),
 				'show_in_rest' => true,
 			)
 		);

@@ -1,0 +1,20 @@
+/*
+ * Brand token fixes on top of Automatic.css.
+ *
+ * The palette (primary, base, accent, neutral shades) is set in the ACSS
+ * dashboard. Two things ACSS 4.0.3 does not let me set there:
+ * - the main --primary and --base swatches are generated at a fixed lightness
+ *   (0.65) whatever the setting says, so the brand values are restated here;
+ * - --white and --black are hard-coded #fff / #000, and the design bans pure
+ *   white and black, so they are tinted toward the brand blue.
+ *
+ * Automatic.css prints its stylesheet after the theme's, so the selector is
+ * doubled (:root:root) to win on specificity rather than load order.
+ */
+:root:root {
+	--primary: oklch(0.552 0.22 264); /* cobalt #2b63f0 */
+	--base: oklch(0.2 0.01 268.2); /* ink #14161b */
+	--white: oklch(0.994 0.001 286.4); /* surface #fdfdfe */
+	--black: oklch(0.2 0.01 268.2); /* ink #14161b */
+	--btn-border-radius: 999px; /* pill buttons across the site */
+}

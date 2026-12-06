@@ -3,3 +3,4 @@ node_modules/
 *.log
 .env
 *.zip
+bricks-child/assets/fonts/

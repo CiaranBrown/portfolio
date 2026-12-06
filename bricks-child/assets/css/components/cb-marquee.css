@@ -1,28 +1,48 @@
-/* Footer "CB" marquee: the mark repeats along the bottom edge and slides slowly.
-   TODO at build: add img/cb-mark.svg (the "CB" mark in Satoshi Black, outlined). */
-
+/*
+ * Footer "CB" marquee: the initials repeat along the bottom edge of the footer
+ * panel, cut off by its edge, and slide slowly sideways. Decorative only
+ * (aria-hidden in the markup). The track holds the text twice so the loop is
+ * seamless: it moves by exactly half its width.
+ */
 .cb-marquee {
-	height: 7.5rem;
 	overflow: hidden;
-	background-image: url("../../img/cb-mark.svg");
-	background-repeat: repeat-x;
-	background-size: auto 10rem;
-	background-position: 0 0;
+	block-size: 7.5rem;
+	margin-inline: calc(var(--space-xl) * -1);
+	color: var(--white);
 	opacity: 0.1;
-	animation: cb-marquee-slide 40s linear infinite;
-}
+	pointer-events: none;
 
-@keyframes cb-marquee-slide {
-	to { background-position-x: -100rem; }
-}
+	.cb-marquee__track {
+		display: flex;
+		inline-size: max-content;
+		animation: cb-marquee-slide 40s linear infinite;
+	}
 
-@media (max-width: 47.99em) {
-	.cb-marquee {
-		height: 4.5rem;
-		background-size: auto 6rem;
+	.cb-marquee__text {
+		margin: 0;
+		padding-inline-end: 0.35em;
+		font-size: 10rem;
+		font-weight: 900;
+		line-height: 1;
+		letter-spacing: -0.04em;
+		white-space: nowrap;
+	}
+
+	@media (width < 768px) {
+		block-size: 4.5rem;
+
+		.cb-marquee__text {
+			font-size: 6rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cb-marquee__track {
+			animation: none;
+		}
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.cb-marquee { animation: none; }
+@keyframes cb-marquee-slide {
+	to { transform: translateX(-50%); }
 }

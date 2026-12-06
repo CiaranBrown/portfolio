@@ -25,17 +25,39 @@ add_action(
 			return;
 		}
 
+		// Version each file by its last change, so Cloudflare and browsers fetch updates straight away.
+		$ver = function ( $rel ) {
+			return (string) filemtime( PORTFOLIO_DIR . $rel );
+		};
+
+		wp_enqueue_style( 'portfolio-fonts', PORTFOLIO_URI . '/assets/css/fonts.css', array(), $ver( '/assets/css/fonts.css' ) );
+		wp_enqueue_style( 'portfolio-tokens', PORTFOLIO_URI . '/assets/css/tokens.css', array(), $ver( '/assets/css/tokens.css' ) );
+
 		foreach ( glob( PORTFOLIO_DIR . '/assets/css/components/*.css' ) as $file ) {
 			$name = basename( $file, '.css' );
 			wp_enqueue_style(
 				"portfolio-{$name}",
 				PORTFOLIO_URI . "/assets/css/components/{$name}.css",
 				array(),
-				PORTFOLIO_VERSION
+				$ver( "/assets/css/components/{$name}.css" )
 			);
 		}
 
-		wp_enqueue_script( 'portfolio-code-typing', PORTFOLIO_URI . '/assets/js/code-typing.js', array(), PORTFOLIO_VERSION, array( 'strategy' => 'defer' ) );
-		wp_enqueue_script( 'portfolio-copy-email', PORTFOLIO_URI . '/assets/js/copy-email.js', array(), PORTFOLIO_VERSION, array( 'strategy' => 'defer' ) );
+		wp_enqueue_script( 'portfolio-code-typing', PORTFOLIO_URI . '/assets/js/code-typing.js', array(), $ver( '/assets/js/code-typing.js' ), array( 'strategy' => 'defer' ) );
+		wp_enqueue_script( 'portfolio-copy-email', PORTFOLIO_URI . '/assets/js/copy-email.js', array(), $ver( '/assets/js/copy-email.js' ), array( 'strategy' => 'defer' ) );
 	}
+);
+
+/**
+ * Preload the main text font so headings don't swap late.
+ */
+add_action(
+	'wp_head',
+	function () {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( PORTFOLIO_URI . '/assets/fonts/satoshi-variable.woff2' )
+		);
+	},
+	1
 );
