@@ -1370,9 +1370,9 @@
 }
 
 /*
- * Without a client quote the next project becomes a dark banner across the
- * row: copy on the left, the card image peeking up from the bottom edge on
- * the right.
+ * Without a client quote the next project runs across the row as a banner:
+ * copy on the left, the card image peeking up from the bottom edge on the
+ * right. It keeps the light card styling, as the sections around it are dark.
  */
 .cs-closing > .cs-closing__inner:not(:has(.cs-quote)) {
 	grid-template-columns: minmax(0, 1fr);
@@ -1384,10 +1384,9 @@
 		gap: var(--space-l);
 		padding: var(--space-l) var(--space-l) 0;
 		overflow: hidden;
-		border-color: var(--base);
 		background:
-			radial-gradient(60% 80% at 85% 0%, oklch(from var(--primary) l c h / 0.35), transparent 70%),
-			var(--base);
+			radial-gradient(60% 80% at 85% 0%, oklch(from var(--primary) 0.95 0.03 h), transparent 70%),
+			var(--white);
 	}
 
 	& .cs-next__img {
@@ -1395,7 +1394,7 @@
 		align-self: end;
 		aspect-ratio: 16 / 10;
 		border-radius: 20px 20px 0 0;
-		box-shadow: 0 -10px 40px oklch(0 0 0 / 0.35);
+		box-shadow: 0 -10px 40px oklch(from var(--base) l c h / 0.12);
 		transition: translate 0.35s ease-out;
 	}
 
@@ -1412,12 +1411,7 @@
 		padding-inline: 0;
 	}
 
-	& .cs-next__eyebrow {
-		color: oklch(from var(--primary) 0.8 calc(c * 0.6) h);
-	}
-
 	& .cs-next__result {
-		color: var(--white);
 		font-size: var(--h2);
 		letter-spacing: -0.02em;
 		line-height: 1.2;
@@ -1425,18 +1419,9 @@
 	}
 
 	& .cs-next .cs-next__arrow {
+		align-self: flex-start;
 		margin-block-start: var(--space-xs);
 		margin-inline-start: 0;
-		align-self: flex-start;
-		border-color: var(--white);
-		background: var(--white);
-		color: var(--base);
-	}
-
-	& .cs-next:hover .cs-next__arrow {
-		border-color: var(--primary);
-		background: var(--primary);
-		color: var(--white);
 	}
 }
 

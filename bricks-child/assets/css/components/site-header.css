@@ -5,8 +5,9 @@
  *
  * The header is fixed and sits over the page, so the first section's
  * background runs up behind it. That section adds --header-h to its top
- * padding (see home-hero.css). The bar is solid white so it reads cleanly
- * over dark sections as well as light ones.
+ * padding (see home-hero.css). The bar uses the same glass treatment as
+ * Polypane's sticky header: translucent white, blur and saturate. The CV
+ * button is solid white so it stays readable over dark sections.
  */
 :root {
 	--header-h: 6.5rem;
@@ -39,7 +40,9 @@
 		padding-inline: var(--space-s) var(--space-2xs, 0.625rem);
 		border: 1px solid var(--white);
 		border-radius: 999px;
-		background: var(--white);
+		background: oklch(from var(--white) l c h / 0.67);
+		-webkit-backdrop-filter: blur(16px) saturate(200%);
+		backdrop-filter: blur(16px) saturate(200%);
 		box-shadow:
 			0 1px 0 oklch(from var(--base) l c h / 0.02),
 			0 0 8px oklch(from var(--base) l c h / 0.03),
@@ -115,7 +118,7 @@
 
 	.site-header__cv {
 		border: 1px solid var(--base-light);
-		background: transparent;
+		background: var(--white);
 		color: var(--base);
 
 		&:hover,
