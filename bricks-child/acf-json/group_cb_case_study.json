@@ -6,429 +6,817 @@
             "key": "field_cs_tab_overview",
             "label": "Overview",
             "name": "",
-            "aria-label": "",
             "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
             "placement": "top",
-            "endpoint": 0,
-            "selected": 0
+            "endpoint": 0
         },
         {
             "key": "field_cs_client_name",
-            "label": "Client",
+            "label": "Client name",
             "name": "client_name",
-            "aria-label": "",
             "type": "text",
             "instructions": "",
-            "required": 1,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "required": 1
+        },
+        {
+            "key": "field_cs_client_initials",
+            "label": "Client initials",
+            "name": "client_initials",
+            "type": "text",
+            "instructions": "Shown in the monogram, e.g. \"PSG\".",
+            "required": 0,
+            "maxlength": 4
+        },
+        {
+            "key": "field_cs_client_colour",
+            "label": "Monogram colour",
+            "name": "client_colour",
+            "type": "color_picker",
+            "instructions": "",
+            "required": 0,
+            "default_value": "#1F3B2D"
+        },
+        {
+            "key": "field_cs_sector_label",
+            "label": "Sector",
+            "name": "sector_label",
+            "type": "text",
+            "instructions": "e.g. \"Sports ground management\".",
+            "required": 0
         },
         {
             "key": "field_cs_project_type",
             "label": "Project type",
             "name": "project_type",
-            "aria-label": "",
             "type": "text",
             "instructions": "e.g. \"New multi-page site\" or \"Redesign\".",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "required": 0
         },
         {
             "key": "field_cs_role",
             "label": "My role",
             "name": "role",
-            "aria-label": "",
             "type": "text",
             "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "required": 0
         },
         {
             "key": "field_cs_timeline",
             "label": "Timeline",
             "name": "timeline",
-            "aria-label": "",
             "type": "text",
-            "instructions": "e.g. \"14 weeks, live April 2026\".",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "instructions": "e.g. \"14 weeks, five phases\".",
+            "required": 0
         },
         {
             "key": "field_cs_built_with",
             "label": "Built with",
             "name": "built_with",
-            "aria-label": "",
             "type": "text",
-            "instructions": "e.g. \"WordPress, Bricks, ACF, custom CSS\".",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "instructions": "e.g. \"WordPress, Bricks, ACF, CSS\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_live_since",
+            "label": "Live since",
+            "name": "live_since",
+            "type": "text",
+            "instructions": "e.g. \"April 2026\".",
+            "required": 0
         },
         {
             "key": "field_cs_live_url",
             "label": "Live site",
             "name": "live_url",
-            "aria-label": "",
             "type": "url",
             "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "placeholder": ""
+            "required": 0
+        },
+        {
+            "key": "field_cs_headline",
+            "label": "Headline",
+            "name": "headline",
+            "type": "text",
+            "instructions": "The plain part of the H1.",
+            "required": 1
+        },
+        {
+            "key": "field_cs_headline_accent",
+            "label": "Headline accent",
+            "name": "headline_accent",
+            "type": "text",
+            "instructions": "The italic ending of the H1, e.g. \"in one month\".",
+            "required": 0
         },
         {
             "key": "field_cs_subhead",
             "label": "Subhead",
             "name": "subhead",
-            "aria-label": "",
             "type": "textarea",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "rows": 2,
-            "new_lines": "",
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": ""
+            "rows": 3,
+            "new_lines": ""
         },
         {
-            "key": "field_cs_tab_story",
-            "label": "Story",
+            "key": "field_cs_card_result",
+            "label": "Card result",
+            "name": "card_result",
+            "type": "text",
+            "instructions": "The result line on Portfolio and Home cards and the next-project card.",
+            "required": 0
+        },
+        {
+            "key": "field_cs_card_image",
+            "label": "Card image",
+            "name": "card_image",
+            "type": "image",
+            "instructions": "Device mockup for the Portfolio and next-project cards.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_cs_tab_media",
+            "label": "Before and after",
             "name": "",
-            "aria-label": "",
             "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
             "placement": "top",
-            "endpoint": 0,
-            "selected": 0
+            "endpoint": 0
         },
         {
-            "key": "field_cs_challenge",
-            "label": "The challenge",
-            "name": "challenge",
-            "aria-label": "",
-            "type": "textarea",
+            "key": "field_cs_before_image",
+            "label": "Old site screenshot",
+            "name": "before_image",
+            "type": "image",
+            "instructions": "Tall desktop screenshot of the old homepage.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_cs_after_image",
+            "label": "New site screenshot",
+            "name": "after_image",
+            "type": "image",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "rows": 4,
-            "new_lines": "wpautop",
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": ""
+            "return_format": "id",
+            "preview_size": "medium"
         },
         {
-            "key": "field_cs_before_points",
-            "label": "Before",
-            "name": "before_points",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "One point per line.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "rows": 3,
-            "new_lines": "",
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": ""
+            "key": "field_cs_media_sticker_value",
+            "label": "Sticker value",
+            "name": "media_sticker_value",
+            "type": "text",
+            "instructions": "e.g. \"+1,100%\". Leave blank to hide the sticker.",
+            "required": 0
         },
         {
-            "key": "field_cs_after_points",
-            "label": "After",
-            "name": "after_points",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "One point per line.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "rows": 3,
-            "new_lines": "",
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": ""
-        },
-        {
-            "key": "field_cs_under_the_hood",
-            "label": "Under the hood",
-            "name": "under_the_hood",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "One technical point per line.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "rows": 4,
-            "new_lines": "",
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": ""
+            "key": "field_cs_media_sticker_label",
+            "label": "Sticker label",
+            "name": "media_sticker_label",
+            "type": "text",
+            "instructions": "",
+            "required": 0
         },
         {
             "key": "field_cs_tab_results",
             "label": "Results",
             "name": "",
-            "aria-label": "",
             "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_cs_results_value",
+            "label": "Headline result",
+            "name": "results_value",
+            "type": "text",
+            "instructions": "e.g. \"42,700+\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_results_label",
+            "label": "Headline label",
+            "name": "results_label",
+            "type": "text",
+            "instructions": "e.g. \"Search impressions · month one\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_results_change",
+            "label": "Change",
+            "name": "results_change",
+            "type": "text",
+            "instructions": "e.g. \"+1,100%\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_results_change_note",
+            "label": "Change note",
+            "name": "results_change_note",
+            "type": "text",
+            "instructions": "e.g. \"vs an average of 3,432 on the old site\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_results_summary",
+            "label": "Summary",
+            "name": "results_summary",
+            "type": "textarea",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0,
-            "selected": 0
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_cs_results_before_value",
+            "label": "Before value (chart)",
+            "name": "results_before_value",
+            "type": "number",
+            "instructions": "Only real figures: e.g. the old site average.",
+            "required": 0
+        },
+        {
+            "key": "field_cs_results_before_label",
+            "label": "Before label (chart)",
+            "name": "results_before_label",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_cs_results_after_value",
+            "label": "After value (chart)",
+            "name": "results_after_value",
+            "type": "number",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_cs_results_after_label",
+            "label": "After label (chart)",
+            "name": "results_after_label",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_cs_results_source",
+            "label": "Source line",
+            "name": "results_source",
+            "type": "text",
+            "instructions": "Where the figures come from.",
+            "required": 0
         },
         {
             "key": "field_cs_results",
-            "label": "Results",
+            "label": "Result cells",
             "name": "results",
-            "aria-label": "",
             "type": "repeater",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "layout": "table",
-            "button_label": "Add result",
-            "min": 0,
-            "max": 6,
-            "collapsed": "field_cs_result_value",
-            "rows_per_page": 20,
             "sub_fields": [
                 {
-                    "key": "field_cs_result_value",
-                    "label": "Value",
-                    "name": "result_value",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "e.g. \"42,700+\"",
+                    "key": "field_cs_results_result_icon",
+                    "label": "Icon",
+                    "name": "result_icon",
+                    "type": "select",
+                    "instructions": "",
                     "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "30",
-                        "class": "",
-                        "id": ""
+                    "choices": {
+                        "arrow-up-right": "arrow-up-right",
+                        "briefcase": "briefcase",
+                        "certificate": "certificate",
+                        "chart-line-up": "chart-line-up",
+                        "chat-circle-text": "chat-circle-text",
+                        "check": "check",
+                        "clock": "clock",
+                        "code": "code",
+                        "email": "email",
+                        "file-text": "file-text",
+                        "lightning": "lightning",
+                        "link": "link",
+                        "magnifying-glass": "magnifying-glass",
+                        "monitor": "monitor",
+                        "package": "package",
+                        "pencil-simple": "pencil-simple",
+                        "person-arms-spread": "person-arms-spread",
+                        "rocket-launch": "rocket-launch",
+                        "soccer-ball": "soccer-ball",
+                        "stack": "stack",
+                        "target": "target",
+                        "users": "users",
+                        "wrench": "wrench"
                     },
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": "",
+                    "default_value": "check",
+                    "return_format": "value",
+                    "ui": 0,
                     "parent_repeater": "field_cs_results"
                 },
                 {
-                    "key": "field_cs_result_label",
-                    "label": "Label",
-                    "name": "result_label",
-                    "aria-label": "",
+                    "key": "field_cs_results_result_title",
+                    "label": "Title",
+                    "name": "result_title",
                     "type": "text",
-                    "instructions": "e.g. \"search impressions in month one\"",
+                    "instructions": "",
                     "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "70",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": "",
+                    "parent_repeater": "field_cs_results"
+                },
+                {
+                    "key": "field_cs_results_result_text",
+                    "label": "Text",
+                    "name": "result_text",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
                     "parent_repeater": "field_cs_results"
                 }
-            ]
+            ],
+            "layout": "block",
+            "button_label": "Add result",
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_cs_tab_challenge",
+            "label": "Challenge",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_cs_challenge",
+            "label": "Challenge",
+            "name": "challenge",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_cs_before_points",
+            "label": "Before points",
+            "name": "before_points",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "sub_fields": [
+                {
+                    "key": "field_cs_before_points_point",
+                    "label": "Point",
+                    "name": "point",
+                    "type": "text",
+                    "instructions": "Wrap a number in <b> to highlight it.",
+                    "required": 0,
+                    "parent_repeater": "field_cs_before_points"
+                }
+            ],
+            "layout": "table",
+            "button_label": "Add point",
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_cs_after_points",
+            "label": "After points",
+            "name": "after_points",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "sub_fields": [
+                {
+                    "key": "field_cs_after_points_point",
+                    "label": "Point",
+                    "name": "point",
+                    "type": "text",
+                    "instructions": "Wrap a number in <b> to highlight it.",
+                    "required": 0,
+                    "parent_repeater": "field_cs_after_points"
+                }
+            ],
+            "layout": "table",
+            "button_label": "Add point",
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_cs_tab_process",
+            "label": "Process",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_cs_process_title",
+            "label": "Title",
+            "name": "process_title",
+            "type": "text",
+            "instructions": "e.g. \"14 weeks,\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_process_title_accent",
+            "label": "Title accent",
+            "name": "process_title_accent",
+            "type": "text",
+            "instructions": "e.g. \"five phases\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_process_intro",
+            "label": "Intro",
+            "name": "process_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_cs_process_bar_label",
+            "label": "Timeline label",
+            "name": "process_bar_label",
+            "type": "text",
+            "instructions": "e.g. \"Project timeline · 14 weeks to launch, then ongoing\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_phases",
+            "label": "Phases",
+            "name": "phases",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "sub_fields": [
+                {
+                    "key": "field_cs_phases_phase_icon",
+                    "label": "Icon",
+                    "name": "phase_icon",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "choices": {
+                        "arrow-up-right": "arrow-up-right",
+                        "briefcase": "briefcase",
+                        "certificate": "certificate",
+                        "chart-line-up": "chart-line-up",
+                        "chat-circle-text": "chat-circle-text",
+                        "check": "check",
+                        "clock": "clock",
+                        "code": "code",
+                        "email": "email",
+                        "file-text": "file-text",
+                        "lightning": "lightning",
+                        "link": "link",
+                        "magnifying-glass": "magnifying-glass",
+                        "monitor": "monitor",
+                        "package": "package",
+                        "pencil-simple": "pencil-simple",
+                        "person-arms-spread": "person-arms-spread",
+                        "rocket-launch": "rocket-launch",
+                        "soccer-ball": "soccer-ball",
+                        "stack": "stack",
+                        "target": "target",
+                        "users": "users",
+                        "wrench": "wrench"
+                    },
+                    "default_value": "check",
+                    "return_format": "value",
+                    "ui": 0,
+                    "parent_repeater": "field_cs_phases"
+                },
+                {
+                    "key": "field_cs_phases_phase_title",
+                    "label": "Title",
+                    "name": "phase_title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "parent_repeater": "field_cs_phases"
+                },
+                {
+                    "key": "field_cs_phases_phase_weeks",
+                    "label": "Weeks label",
+                    "name": "phase_weeks",
+                    "type": "text",
+                    "instructions": "e.g. \"WK 1–2\" or \"Ongoing\".",
+                    "required": 0,
+                    "parent_repeater": "field_cs_phases"
+                },
+                {
+                    "key": "field_cs_phases_phase_span",
+                    "label": "Weeks (bar length)",
+                    "name": "phase_span",
+                    "type": "number",
+                    "instructions": "",
+                    "required": 0,
+                    "default_value": 1,
+                    "min": 1,
+                    "parent_repeater": "field_cs_phases"
+                },
+                {
+                    "key": "field_cs_phases_phase_text",
+                    "label": "Text",
+                    "name": "phase_text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 2,
+                    "new_lines": "",
+                    "parent_repeater": "field_cs_phases"
+                },
+                {
+                    "key": "field_cs_phases_phase_chip",
+                    "label": "Deliverable",
+                    "name": "phase_chip",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "parent_repeater": "field_cs_phases"
+                },
+                {
+                    "key": "field_cs_phases_phase_style",
+                    "label": "Style",
+                    "name": "phase_style",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "choices": {
+                        "primary": "Blue",
+                        "dark": "Dark (main phase)",
+                        "soft": "Light blue",
+                        "accent": "Green (launch)",
+                        "ongoing": "Dashed (ongoing)"
+                    },
+                    "default_value": "primary",
+                    "return_format": "value",
+                    "parent_repeater": "field_cs_phases"
+                }
+            ],
+            "layout": "block",
+            "button_label": "Add phase",
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_cs_tab_build",
+            "label": "What I built",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_cs_build_intro",
+            "label": "Intro",
+            "name": "build_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_cs_content_types",
+            "label": "Content types",
+            "name": "content_types",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "sub_fields": [
+                {
+                    "key": "field_cs_content_types_type_icon",
+                    "label": "Icon",
+                    "name": "type_icon",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "choices": {
+                        "arrow-up-right": "arrow-up-right",
+                        "briefcase": "briefcase",
+                        "certificate": "certificate",
+                        "chart-line-up": "chart-line-up",
+                        "chat-circle-text": "chat-circle-text",
+                        "check": "check",
+                        "clock": "clock",
+                        "code": "code",
+                        "email": "email",
+                        "file-text": "file-text",
+                        "lightning": "lightning",
+                        "link": "link",
+                        "magnifying-glass": "magnifying-glass",
+                        "monitor": "monitor",
+                        "package": "package",
+                        "pencil-simple": "pencil-simple",
+                        "person-arms-spread": "person-arms-spread",
+                        "rocket-launch": "rocket-launch",
+                        "soccer-ball": "soccer-ball",
+                        "stack": "stack",
+                        "target": "target",
+                        "users": "users",
+                        "wrench": "wrench"
+                    },
+                    "default_value": "check",
+                    "return_format": "value",
+                    "ui": 0,
+                    "parent_repeater": "field_cs_content_types"
+                },
+                {
+                    "key": "field_cs_content_types_type_name",
+                    "label": "Post type",
+                    "name": "type_name",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "parent_repeater": "field_cs_content_types"
+                },
+                {
+                    "key": "field_cs_content_types_type_fields",
+                    "label": "Fields",
+                    "name": "type_fields",
+                    "type": "text",
+                    "instructions": "e.g. \"summary · image · sports\".",
+                    "required": 0,
+                    "parent_repeater": "field_cs_content_types"
+                }
+            ],
+            "layout": "table",
+            "button_label": "Add post type",
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_cs_build_template",
+            "label": "Template example",
+            "name": "build_template",
+            "type": "text",
+            "instructions": "e.g. \"Single service\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_tab_dev",
+            "label": "Under the hood",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_cs_dev_points",
+            "label": "Developer points",
+            "name": "dev_points",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "sub_fields": [
+                {
+                    "key": "field_cs_dev_points_dev_icon",
+                    "label": "Icon",
+                    "name": "dev_icon",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "choices": {
+                        "arrow-up-right": "arrow-up-right",
+                        "briefcase": "briefcase",
+                        "certificate": "certificate",
+                        "chart-line-up": "chart-line-up",
+                        "chat-circle-text": "chat-circle-text",
+                        "check": "check",
+                        "clock": "clock",
+                        "code": "code",
+                        "email": "email",
+                        "file-text": "file-text",
+                        "lightning": "lightning",
+                        "link": "link",
+                        "magnifying-glass": "magnifying-glass",
+                        "monitor": "monitor",
+                        "package": "package",
+                        "pencil-simple": "pencil-simple",
+                        "person-arms-spread": "person-arms-spread",
+                        "rocket-launch": "rocket-launch",
+                        "soccer-ball": "soccer-ball",
+                        "stack": "stack",
+                        "target": "target",
+                        "users": "users",
+                        "wrench": "wrench"
+                    },
+                    "default_value": "check",
+                    "return_format": "value",
+                    "ui": 0,
+                    "parent_repeater": "field_cs_dev_points"
+                },
+                {
+                    "key": "field_cs_dev_points_dev_text",
+                    "label": "Text",
+                    "name": "dev_text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 2,
+                    "new_lines": "",
+                    "parent_repeater": "field_cs_dev_points"
+                }
+            ],
+            "layout": "block",
+            "button_label": "Add point",
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_cs_code_filename",
+            "label": "Code file name",
+            "name": "code_filename",
+            "type": "text",
+            "instructions": "e.g. \"service-card.css\".",
+            "required": 0
+        },
+        {
+            "key": "field_cs_code_snippet",
+            "label": "Code snippet",
+            "name": "code_snippet",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 10,
+            "new_lines": ""
+        },
+        {
+            "key": "field_cs_code_illustrative",
+            "label": "Illustrative snippet",
+            "name": "code_illustrative",
+            "type": "true_false",
+            "instructions": "Tick if the snippet is an example, not code from the build.",
+            "required": 0,
+            "ui": 1,
+            "default_value": 1
+        },
+        {
+            "key": "field_cs_dev_quote",
+            "label": "Developer quote",
+            "name": "dev_quote",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_cs_dev_quote_name",
+            "label": "Quote name",
+            "name": "dev_quote_name",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_cs_dev_quote_role",
+            "label": "Quote role",
+            "name": "dev_quote_role",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_cs_tab_more",
+            "label": "Testimonial and next",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
         },
         {
             "key": "field_cs_testimonial",
-            "label": "Testimonial",
+            "label": "Client testimonial",
             "name": "testimonial",
-            "aria-label": "",
             "type": "post_object",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
             "post_type": [
                 "testimonial"
             ],
             "return_format": "id",
             "allow_null": 1,
-            "multiple": 0,
-            "ui": 1,
-            "taxonomy": [],
-            "bidirectional_target": []
+            "multiple": 0
         },
         {
-            "key": "field_cs_tab_media",
-            "label": "Media",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
+            "key": "field_cs_next_project",
+            "label": "Next project",
+            "name": "next_project",
+            "type": "post_object",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0,
-            "selected": 0
-        },
-        {
-            "key": "field_cs_before_image",
-            "label": "Before screenshot",
-            "name": "before_image",
-            "aria-label": "",
-            "type": "image",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
+            "post_type": [
+                "case_study"
+            ],
             "return_format": "id",
-            "preview_size": "medium",
-            "library": "all",
-            "min_width": 0,
-            "min_height": 0,
-            "min_size": 0,
-            "max_width": 0,
-            "max_height": 0,
-            "max_size": 0,
-            "mime_types": ""
-        },
-        {
-            "key": "field_cs_after_image",
-            "label": "After screenshot",
-            "name": "after_image",
-            "aria-label": "",
-            "type": "image",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "id",
-            "preview_size": "medium",
-            "library": "all",
-            "min_width": 0,
-            "min_height": 0,
-            "min_size": 0,
-            "max_width": 0,
-            "max_height": 0,
-            "max_size": 0,
-            "mime_types": ""
+            "allow_null": 1,
+            "multiple": 0
         }
     ],
     "location": [
@@ -452,5 +840,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1796579741
+    "modified": 1796604037
 }

@@ -25,6 +25,20 @@
 	windows.forEach((win) => {
 		const code = win.querySelector('.code-window__body');
 		const status = win.querySelector('.code-window__status-text');
+
+		// A snippet from a plain text field (e.g. an ACF textarea) arrives as one
+		// block of text: split it into one .code-window__line per line first.
+		if (!code.querySelector('.code-window__line')) {
+			const source = code.textContent.replace(/^\n+|\s+$/g, '');
+			code.textContent = '';
+			source.split('\n').forEach((text, i) => {
+				const line = document.createElement('span');
+				line.className = 'code-window__line';
+				line.textContent = text;
+				code.append(i ? '\n' : '', line);
+			});
+		}
+
 		const lines = [...code.querySelectorAll('.code-window__line')];
 		const originals = lines.map((line) => line.textContent);
 		const card = win.closest('.demo-code')?.querySelector('.demo-code__card');
