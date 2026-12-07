@@ -163,19 +163,6 @@
 	}
 }
 
-.cs-monogram {
-	display: grid;
-	flex-shrink: 0;
-	place-items: center;
-	inline-size: 2.5rem;
-	aspect-ratio: 1;
-	border-radius: 11px;
-	background: var(--_c, var(--base));
-	color: var(--white);
-	font-size: 0.75rem;
-	font-weight: 900;
-}
-
 .cs-facts__client {
 	color: var(--base);
 	font-size: 0.9375rem;
@@ -219,8 +206,15 @@
 		color: oklch(from var(--primary) 0.78 calc(c * 0.7) h);
 	}
 
-	&:hover {
+	&:hover,
+	&:focus-visible {
 		background: var(--primary);
+		color: var(--white);
+	}
+
+	&:hover::before,
+	&:focus-visible::before {
+		color: var(--white);
 	}
 
 	&::after {
@@ -1375,19 +1369,74 @@
 	grid-template-columns: minmax(0, 1fr);
 }
 
-/* Without a client quote the next project card runs across the row */
+/*
+ * Without a client quote the next project becomes a dark banner across the
+ * row: copy on the left, the card image peeking up from the bottom edge on
+ * the right.
+ */
 .cs-closing > .cs-closing__inner:not(:has(.cs-quote)) {
 	grid-template-columns: minmax(0, 1fr);
 
 	& .cs-next {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
 		align-items: center;
 		gap: var(--space-l);
+		padding: var(--space-l) var(--space-l) 0;
+		overflow: hidden;
+		border-color: var(--base);
+		background:
+			radial-gradient(60% 80% at 85% 0%, oklch(from var(--primary) l c h / 0.35), transparent 70%),
+			var(--base);
+	}
+
+	& .cs-next__img {
+		order: 2;
+		align-self: end;
+		aspect-ratio: 16 / 10;
+		border-radius: 20px 20px 0 0;
+		box-shadow: 0 -10px 40px oklch(0 0 0 / 0.35);
+		transition: translate 0.35s ease-out;
+	}
+
+	& .cs-next:hover .cs-next__img {
+		translate: 0 -6px;
+	}
+
+	& .cs-next__body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-s);
+		padding-block-end: var(--space-l);
+		padding-inline: 0;
+	}
+
+	& .cs-next__eyebrow {
+		color: oklch(from var(--primary) 0.8 calc(c * 0.6) h);
 	}
 
 	& .cs-next__result {
-		font-size: var(--h4);
+		color: var(--white);
+		font-size: var(--h2);
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+		text-wrap: balance;
+	}
+
+	& .cs-next .cs-next__arrow {
+		margin-block-start: var(--space-xs);
+		margin-inline-start: 0;
+		align-self: flex-start;
+		border-color: var(--white);
+		background: var(--white);
+		color: var(--base);
+	}
+
+	& .cs-next:hover .cs-next__arrow {
+		border-color: var(--primary);
+		background: var(--primary);
+		color: var(--white);
 	}
 }
 
@@ -1431,6 +1480,11 @@
 	.cs-pair,
 	.cs-closing > .cs-closing__inner:not(:has(.cs-quote)) .cs-next {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cs-closing > .cs-closing__inner:not(:has(.cs-quote)) .cs-next {
+		gap: 0;
+		padding: var(--space-m) var(--space-m) 0;
 	}
 
 	.cs-pair__arrow {
