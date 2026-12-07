@@ -123,7 +123,7 @@
             "label": "Card result",
             "name": "card_result",
             "type": "text",
-            "instructions": "The result line on Portfolio and Home cards and the next-project card.",
+            "instructions": "The result line on Portfolio and Home cards and the next-project card. Wrap key numbers in <b> to highlight them on Portfolio.",
             "required": 0
         },
         {
@@ -135,6 +135,71 @@
             "required": 0,
             "return_format": "id",
             "preview_size": "medium"
+        },
+        {
+            "key": "field_cs_card_summary",
+            "label": "Card summary",
+            "name": "card_summary",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "One line on the Portfolio card, after the sector and project type.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_cs_card_tags",
+            "label": "Card tags",
+            "name": "card_tags",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Short chips on the Portfolio card, e.g. \"Bricks\", \"Custom post types\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 6,
+            "collapsed": "",
+            "button_label": "Add tag",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_cs_card_tag",
+                    "label": "Tag",
+                    "name": "tag",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_cs_card_tags"
+                }
+            ]
         },
         {
             "key": "field_cs_tab_media",
@@ -848,5 +913,5 @@
     "display_title": "",
     "enable_acf_abilities": true,
     "ai_description": "",
-    "modified": 1796646020
+    "modified": 1796661828
 }

@@ -1,0 +1,589 @@
+/*
+ * Portfolio (archive template for the case_study post type, /portfolio/).
+ * The results strip and the project rows are Bricks query loops over the
+ * case studies, so a new case study appears here on its own. Rows alternate
+ * the image side and are numbered with a CSS counter. Shared pieces: the
+ * mono eyebrow pill (case-study.css) and the contact panel (home-cta.css).
+ */
+
+.pf-hero,
+.pf-results,
+.pf-list,
+.pf-more {
+	display: block;
+	padding: var(--space-l) var(--gutter);
+}
+
+:is(.pf-results, .pf-list, .pf-more) > .brxe-container {
+	inline-size: 100%;
+	max-inline-size: none;
+}
+
+/* ---------- Hero ---------- */
+
+.pf-hero {
+	padding-block: calc(var(--header-h) + var(--space-l)) var(--space-m);
+	background: radial-gradient(circle, oklch(0.87 0.008 260) 1.2px, transparent 1.3px) 0 0 / 22px 22px;
+}
+
+.pf-hero > .pf-hero__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+	align-items: end;
+	gap: var(--space-xl);
+}
+
+.pf-hero__main {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.375rem;
+}
+
+.pf-hero__title {
+	margin: 0;
+	max-inline-size: 16ch;
+	font-size: clamp(2.75rem, 1.6rem + 3.6vw, 4.5rem);
+	letter-spacing: -0.035em;
+	line-height: 1.05;
+}
+
+.pf-hero__aside {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.pf-hero__lead {
+	margin: 0;
+	color: var(--base-semi-dark);
+	font-size: 1.125rem;
+	line-height: 1.6;
+}
+
+.pf-hero__count {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	color: var(--base);
+	font-size: 0.875rem;
+	font-weight: 700;
+
+	&::before {
+		content: "";
+		inline-size: 0.5rem;
+		aspect-ratio: 1;
+		border-radius: var(--radius-circle);
+		background: var(--accent);
+		box-shadow: 0 0 0 4px oklch(from var(--accent) l c h / 0.18);
+	}
+
+	& span {
+		color: var(--base-medium, var(--base-semi-dark));
+		font-weight: 400;
+	}
+}
+
+/* ---------- Results strip (one cell per case study) ---------- */
+
+.pf-stats {
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+	gap: 0;
+	inline-size: 100%;
+	margin: 0;
+	padding: 0;
+	overflow: clip;
+	border: var(--border);
+	border-radius: 24px;
+	background: var(--white);
+	list-style: none;
+}
+
+.pf-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1.75rem 2rem;
+
+	& + & {
+		border-inline-start: var(--border);
+	}
+
+	& p {
+		margin: 0;
+	}
+}
+
+.pf-stat__value {
+	color: var(--base);
+	font-size: 2.5rem;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+.pf-stat__label {
+	color: var(--base-semi-dark);
+	font-size: 0.875rem;
+	line-height: 1.4;
+}
+
+.pf-stat__change {
+	color: var(--base-semi-dark);
+	font-size: 0.8125rem;
+	line-height: 1.4;
+
+	& b {
+		margin-inline-end: 0.25rem;
+		padding: 0.125rem 0.5rem;
+		border-radius: var(--radius-circle);
+		background: var(--accent-ultra-light);
+		color: var(--accent-semi-dark);
+	}
+}
+
+.pf-stat__client {
+	margin-block-start: auto !important; /* line the client names up along the bottom */
+	padding-block-start: 0.5rem;
+	color: var(--primary);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.625rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* ---------- Project rows ---------- */
+
+.pf-list > .pf-list__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-m);
+	counter-reset: pf-row;
+}
+
+.pf-row {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+	align-items: center;
+	gap: var(--space-l);
+	padding: 1rem 3rem 1rem 1rem;
+	border-radius: 32px;
+	background: var(--white);
+	box-shadow:
+		inset 0 2px 2px var(--white),
+		0 12px 12px -6px oklch(0.29 0 0 / 0.04),
+		0 6px 6px -3px oklch(0.29 0 0 / 0.04),
+		0 3px 3px -1.5px oklch(0.29 0 0 / 0.02),
+		0 0 0 1px var(--base-light),
+		0 24px 48px -24px oklch(from var(--primary) 0.2 c h / 0.1);
+	counter-increment: pf-row;
+	transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease-out;
+
+	/* Every other row puts the image on the right */
+	&:nth-child(even) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+		padding: 1rem 1rem 1rem 3rem;
+
+		& .pf-row__media {
+			order: 2;
+		}
+	}
+
+	&:has(.pf-row__cta:hover, .pf-row__cta:focus-visible) {
+		translate: 0 -4px;
+		box-shadow:
+			inset 0 2px 2px var(--white),
+			0 0 0 1px oklch(from var(--primary) l c h / 0.35),
+			0 32px 56px -28px oklch(from var(--primary) 0.3 c h / 0.35);
+
+		& .pf-row__img {
+			scale: 1.03;
+		}
+	}
+}
+
+.pf-row__media {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 760 / 460;
+	border-radius: 20px;
+	background: var(--base-ultra-light, oklch(0.96 0.004 260));
+}
+
+.pf-row__img {
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	object-position: top;
+	transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Result sticker in the corner of the image */
+.pf-row__sticker {
+	position: absolute;
+	inset: auto auto 1rem 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	padding: 0.625rem 0.875rem;
+	border-radius: 14px;
+	background: var(--base);
+	color: var(--white);
+	box-shadow: 0 12px 24px -10px oklch(0 0 0 / 0.45);
+	rotate: -2deg;
+
+	& p {
+		margin: 0;
+	}
+}
+
+.pf-row__sticker-value {
+	font-size: 1.25rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+}
+
+.pf-row__sticker-label {
+	color: oklch(from var(--white) l c h / 0.7);
+	font-size: 0.75rem;
+}
+
+.pf-row__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.125rem;
+	padding-block: 1.5rem;
+
+	& > p {
+		margin: 0;
+	}
+}
+
+.pf-row__eyebrow {
+	color: var(--base-semi-dark);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+
+	&::before {
+		content: counter(pf-row, decimal-leading-zero) " · ";
+		color: var(--primary);
+	}
+}
+
+.pf-row__result {
+	color: var(--base);
+	font-size: clamp(1.5rem, 1.1rem + 0.9vw, 1.875rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+	text-wrap: pretty;
+
+	& b {
+		color: var(--primary);
+		font-weight: inherit;
+	}
+}
+
+.pf-row__summary {
+	color: var(--base-semi-dark);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.pf-row__tags {
+	display: flex;
+	flex-flow: row wrap;
+	gap: 0.375rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pf-row__tag {
+	padding: 0.3125rem 0.625rem;
+	border-radius: 8px;
+	background: var(--base-ultra-light, oklch(0.96 0.004 260));
+	color: var(--base);
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.pf-row__actions {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: center;
+	gap: 0.625rem 1.25rem;
+	padding-block-start: 0.5rem;
+}
+
+/*
+ * Dark pill with a blue disc behind the arrow (a radial gradient on the pill,
+ * since the glyph itself is a mask). Its ::after stretches over the row, so
+ * the whole row is clickable.
+ */
+.pf-row__cta {
+	--_disc: var(--primary);
+
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.4375rem 0.4375rem 0.4375rem 1.25rem;
+	border-radius: var(--radius-circle);
+	background:
+		radial-gradient(circle at calc(100% - 1.375rem) 50%, var(--_disc) 0.9375rem, transparent calc(0.9375rem + 0.5px)),
+		var(--base);
+	color: var(--white);
+	font-size: 0.9375rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color 0.2s ease-out;
+
+	&[data-glyph]::before {
+		order: 1;
+		inline-size: 1.875rem;
+		mask-size: 0.875rem;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: 32px;
+	}
+
+	&:hover,
+	&:focus-visible {
+		--_disc: oklch(from var(--primary) 0.42 c h);
+
+		background-color: var(--primary);
+		color: var(--white);
+	}
+}
+
+.pf-row__visit {
+	position: relative;
+	z-index: 1;
+	color: var(--base);
+	font-size: 0.875rem;
+	font-weight: 700;
+	text-decoration: underline 1px;
+	text-underline-offset: 3px;
+
+	&::after {
+		display: none;
+	}
+
+	&:hover,
+	&:focus-visible {
+		color: var(--primary);
+	}
+}
+
+/* ---------- More work ---------- */
+
+.pf-more > .pf-more__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	gap: 1.5rem;
+}
+
+.pf-also,
+.pf-soon {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: 2rem;
+	border-radius: 28px;
+
+	& p {
+		margin: 0;
+	}
+}
+
+.pf-also {
+	border: var(--border);
+	background: var(--white);
+}
+
+.pf-soon {
+	gap: 0;
+	border: 1.5px dashed var(--base-light);
+}
+
+.pf-also__head {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.pf-also__label,
+.pf-soon__label {
+	color: var(--base-semi-dark);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.pf-also__chip {
+	padding: 0.25rem 0.625rem;
+	border-radius: var(--radius-circle);
+	background: var(--base-ultra-light, oklch(0.96 0.004 260));
+	color: var(--base);
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.pf-also__text,
+.pf-soon__note {
+	color: var(--base-semi-dark);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.pf-also__nums {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pf-also__num {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	padding: 1rem;
+	border-radius: 16px;
+	background: var(--base-ultra-light, oklch(0.96 0.004 260));
+	color: var(--base-semi-dark);
+	font-size: 0.8125rem;
+	line-height: 1.3;
+
+	& b {
+		color: var(--base);
+		font-size: 1.75rem;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+	}
+}
+
+.pf-soon__list {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	margin: 0.5rem 0 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+.pf-soon__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 0.875rem;
+	color: var(--base-medium, var(--base-semi-dark));
+	font-size: 0.8125rem;
+
+	& + & {
+		border-block-start: var(--border);
+	}
+
+	& b {
+		color: var(--base);
+		font-size: 1.25rem;
+	}
+}
+
+/* ---------- Responsive ---------- */
+
+@media (width < 1100px) {
+	.pf-row,
+	.pf-row:nth-child(even) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding: 0.75rem 0.75rem 1rem;
+
+		& .pf-row__media {
+			order: 0;
+		}
+
+		& .pf-row__body {
+			padding: 1.5rem 1rem 0.5rem;
+		}
+	}
+}
+
+@media (width < 992px) {
+	.pf-hero > .pf-hero__inner,
+	.pf-more > .pf-more__inner {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pf-hero > .pf-hero__inner {
+		gap: var(--space-m);
+	}
+}
+
+@media (width < 768px) {
+	.pf-stats {
+		grid-auto-flow: row;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pf-stat + .pf-stat {
+		border-inline-start: 0;
+		border-block-start: var(--border);
+	}
+}
+
+@media (width < 600px) {
+	.pf-also,
+	.pf-soon {
+		padding: 1.5rem;
+	}
+
+	.pf-also__nums {
+		gap: 0.5rem;
+	}
+
+	.pf-also__num {
+		padding: 0.75rem;
+		font-size: 0.75rem;
+
+		& b {
+			font-size: 1.375rem;
+		}
+	}
+
+	.pf-row__sticker-value {
+		font-size: 1.0625rem;
+	}
+
+	.pf-row__sticker {
+		inset: auto auto 0.75rem 0.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pf-row,
+	.pf-row__img {
+		transition: none;
+	}
+}
