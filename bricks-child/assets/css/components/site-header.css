@@ -259,13 +259,15 @@
 }
 
 /* Menu panel (mobile). Opened by the Bricks toggle, which adds .brx-open.
-   It drops in from the menu button, the X draws itself from the hamburger
+   It slides in from the right and back out again when closed (visibility
+   waits for the slide to finish, so it stays out of the tab order and the
+   accessibility tree while closed). The X draws itself from the hamburger
    and the links follow one after another. */
 .site-menu {
 	position: fixed;
 	inset: var(--space-xs);
 	z-index: 60;
-	display: none;
+	display: flex;
 	flex-direction: column;
 	gap: var(--space-m);
 	padding: var(--space-m);
@@ -273,11 +275,24 @@
 	border-radius: var(--radius-l, 1.5rem);
 	background: var(--white);
 	box-shadow: var(--box-shadow-2);
-	transform-origin: top right;
+	visibility: hidden;
+	translate: calc(100% + var(--space-xs)) 0;
+	transition:
+		translate 0.35s cubic-bezier(0.4, 0, 1, 1),
+		visibility 0s linear 0.35s;
 
 	&.brx-open {
-		display: flex;
-		animation: site-menu-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+		visibility: visible;
+		translate: 0 0;
+		transition:
+			translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+			visibility 0s;
+	}
+
+	/* Buttons fill the panel */
+	& > nav ~ .bricks-button {
+		justify-content: center;
+		inline-size: 100%;
 	}
 
 	/* Close button: the hamburger bars meet in an X. */
@@ -341,12 +356,9 @@
 	&.brx-open > nav ~ * { animation-delay: 0.3s; }
 }
 
-@keyframes site-menu-in {
-	from {
-		opacity: 0;
-		scale: 0.96;
-		translate: 0 -0.5rem;
-	}
+/* The page behind stays put while the menu is open */
+html:has(.site-menu.brx-open) {
+	overflow: hidden;
 }
 
 @keyframes site-menu-item {
@@ -365,7 +377,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.site-menu.brx-open,
+	.site-menu,
+	.site-menu.brx-open {
+		transition: visibility 0s;
+	}
+
 	.site-menu.brx-open *,
 	.site-menu.brx-open .brxa-inner::before,
 	.site-menu.brx-open .brxa-inner::after {

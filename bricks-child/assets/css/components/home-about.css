@@ -397,9 +397,12 @@
 	transition: border-color 0.2s ease-out, translate 0.2s ease-out, box-shadow 0.2s ease-out;
 
 	/* Icon (mask, see icons.css) centred in its column... */
+	/* Icon and tile at the top of the card, so they line up with the first line on taller cards */
 	&::before {
 		grid-row: 1 / span 2;
+		align-self: start;
 		justify-self: center;
+		margin-block-start: 0.5rem; /* centres the 1.25rem icon on the 2.25rem tile */
 		inline-size: 1.25rem;
 		color: var(--_icon-colour, var(--primary));
 	}
@@ -408,14 +411,13 @@
 	&::after {
 		content: "";
 		position: absolute;
-		inset-block-start: 50%;
+		inset-block-start: 0.75rem;
 		inset-inline-start: 0.75rem;
 		z-index: -1;
 		inline-size: 2.25rem;
 		aspect-ratio: 1;
 		border-radius: 10px;
 		background: var(--_tile, oklch(from var(--primary) l c h / 0.08));
-		translate: 0 -50%;
 	}
 
 	& time,
@@ -676,10 +678,8 @@
 	.journey__item--now .journey__card {
 		grid-template-columns: 2.25rem minmax(0, 1fr);
 
-		/* Three rows here (label, title, button): centre the icon on the card, like its tile */
 		&::before {
 			grid-row: span 3;
-			align-self: center;
 		}
 	}
 

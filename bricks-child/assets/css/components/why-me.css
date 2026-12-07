@@ -258,6 +258,12 @@ tbody tr:last-child .compare__me {
 		border: 0;
 		font-size: var(--h4);
 
+		/* Tile and icon centred on the title (the padding is deeper above than below) */
+		&::before,
+		&::after {
+			inset-block-start: calc(50% + (var(--space-s) - 0.5rem) / 2);
+		}
+
 		&::before { inset-inline-start: calc(var(--space-s) + 0.5625rem); }
 		&::after { inset-inline-start: var(--space-s); }
 	}
@@ -272,11 +278,11 @@ tbody tr:last-child .compare__me {
 		font-size: var(--text-s, 0.875rem);
 		line-height: 1.5;
 
-		/* Icon centred on the text beside it (the label above is left out) */
+		/* Icon level with the first line of text: 20px icon on a 21px line */
 		&::before {
-			inset-block-start: calc(50% + (var(--_pt) - var(--space-s)) / 2);
+			inset-block-start: calc(var(--_pt) + 0.03125rem);
 			inset-inline-start: var(--space-s);
-			translate: 0 -50%;
+			translate: none;
 		}
 
 		&::after {
