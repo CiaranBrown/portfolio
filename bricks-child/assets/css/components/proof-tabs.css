@@ -2043,12 +2043,9 @@
 		flex: none;
 	}
 
-	.demo-acf__thumb:first-child {
-		display: block; /* the live site has the full width again */
-	}
-
+	/* Clear room under the "Updated just now" flag before the two service cards */
 	.demo-acf__thumbs {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		margin-block-start: 0.75rem;
 	}
 
 	/* Code lines wrap instead of running off the card */
@@ -2074,6 +2071,12 @@
 
 	.demo-goal__block .demo-goal__headline {
 		font-size: var(--text-s, 0.875rem);
+	}
+
+	/* Title and its number, then the skeleton content, with breathing room */
+	.demo-goal__block {
+		gap: 0.625rem;
+		padding-block: 0.75rem;
 	}
 
 	/* Icon and heading on one line, the description underneath */

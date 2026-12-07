@@ -267,7 +267,11 @@
 
 	/* Copy button shows its icon only; the label stays for screen readers */
 	.home-cta .home-cta__copy {
-		padding: 0.5rem;
+		justify-content: center;
+		gap: 0; /* the hidden label is still a flex item; a gap would push the icon off centre */
+		inline-size: 2rem;
+		block-size: 2rem;
+		padding: 0;
 
 		& .copy-email__label {
 			position: absolute;
