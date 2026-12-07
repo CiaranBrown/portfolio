@@ -221,7 +221,6 @@
 
 	&[data-glyph]::before {
 		inline-size: 1.125rem;
-		transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	/* Stretch the link over the whole card. */
@@ -266,10 +265,6 @@
 		border-color: var(--_tint);
 		background: var(--_tint);
 		color: var(--white);
-
-		&::before {
-			translate: 3px 0;
-		}
 	}
 }
 

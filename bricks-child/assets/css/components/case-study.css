@@ -410,7 +410,9 @@
 .cs-chart__bar {
 	position: relative;
 	inline-size: min(9rem, 30%);
-	block-size: calc(var(--_after) / var(--_after) * 100%);
+	--_max: max(var(--_before), var(--_after));
+
+	block-size: calc(var(--_after) / var(--_max) * 85%);
 	border-radius: 14px 14px 0 0;
 	background: linear-gradient(oklch(from var(--primary) 0.68 c h), oklch(from var(--primary) l c h / 0.35));
 	box-shadow: 0 0 40px oklch(from var(--primary) l c h / 0.35);
@@ -418,7 +420,7 @@
 }
 
 .cs-chart__bar--before {
-	block-size: max(calc(var(--_before) / var(--_after) * 100%), 0.75rem);
+	block-size: max(calc(var(--_before) / var(--_max) * 85%), 0.75rem);
 	background: oklch(1 0 0 / 0.22);
 	box-shadow: none;
 }
@@ -437,7 +439,6 @@
 }
 
 .cs-chart__bar--after .cs-chart__label {
-	inset-block: 1rem auto;
 	color: var(--white);
 	font-weight: 700;
 }
@@ -1316,6 +1317,11 @@
 	&:hover {
 		translate: 0 -4px;
 	}
+
+	&:hover .cs-next__arrow {
+		border-color: var(--primary);
+		background: var(--primary);
+	}
 }
 
 .cs-next__img {
@@ -1323,6 +1329,7 @@
 	aspect-ratio: 16 / 9;
 	border-radius: 20px;
 	object-fit: cover;
+	object-position: top;
 }
 
 .cs-next__body {
@@ -1349,7 +1356,7 @@
 	line-height: 1.3;
 }
 
-.cs-next__arrow {
+.cs-next .cs-next__arrow {
 	grid-column: 2;
 	grid-row: 1 / span 2;
 	align-self: end;
@@ -1366,6 +1373,31 @@
 /* Without a next project the quote takes the full width */
 .cs-closing__inner:not(:has(.cs-next)) {
 	grid-template-columns: minmax(0, 1fr);
+}
+
+/* Without a client quote the next project card runs across the row */
+.cs-closing > .cs-closing__inner:not(:has(.cs-quote)) {
+	grid-template-columns: minmax(0, 1fr);
+
+	& .cs-next {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: center;
+		gap: var(--space-l);
+	}
+
+	& .cs-next__result {
+		font-size: var(--h4);
+	}
+}
+
+/* Without a before figure (no chart) the headline number gets the full width */
+.cs-results__top:not(:has(.cs-chart)) {
+	grid-template-columns: minmax(0, 1fr);
+
+	& .cs-results__lead {
+		max-inline-size: 40rem;
+	}
 }
 
 /* ---------- Responsive ---------- */
@@ -1396,7 +1428,8 @@
 }
 
 @media (width < 768px) {
-	.cs-pair {
+	.cs-pair,
+	.cs-closing > .cs-closing__inner:not(:has(.cs-quote)) .cs-next {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
