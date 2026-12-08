@@ -437,6 +437,7 @@
 	font-weight: 700;
 }
 
+
 @media (prefers-reduced-motion: no-preference) {
 	.cs-results__panel.acss-visible .cs-chart__bar {
 		animation: cs-bar-grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
@@ -908,7 +909,7 @@
 
 .cs-model__type {
 	display: flex;
-	flex-direction: row;
+	flex-flow: row wrap;
 	align-items: center;
 	gap: var(--space-xs);
 	padding: var(--space-xs) calc(var(--space-xs) * 1.2);
@@ -1515,5 +1516,18 @@
 @media (prefers-reduced-motion: reduce) {
 	.cs-next {
 		transition: none;
+	}
+}
+
+/* Phones: the field list drops under the type name instead of squeezing beside it */
+@media (width < 600px) {
+	.cs-model__type {
+		row-gap: calc(var(--space-xs) * 0.3);
+	}
+
+	.cs-model__type-fields {
+		flex-basis: 100%;
+		margin-inline-start: calc(1.75rem + var(--space-xs));
+		text-align: start;
 	}
 }
