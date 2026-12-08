@@ -8,11 +8,11 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.5rem;
-	padding: 1rem 1.625rem;
+	gap: calc(var(--space-xs) * 0.6);
+	padding: calc(var(--space-xs) * 1.2) calc(var(--space-m) * 0.85);
 	border: 1px solid transparent;
-	border-radius: 999px;
-	font-size: 1rem;
+	border-radius: var(--radius-circle);
+	font-size: calc(var(--text-s) * 1.1);
 	font-weight: 700;
 	line-height: 1.25;
 	text-decoration: none;
@@ -40,7 +40,7 @@
 }
 
 .cta-secondary {
-	padding-inline: 1.375rem;
+	padding-inline: var(--space-s);
 	border-color: var(--base-light);
 	background: var(--white);
 	color: var(--base);

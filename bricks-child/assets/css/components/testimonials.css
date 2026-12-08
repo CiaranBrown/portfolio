@@ -24,14 +24,14 @@
 	grid-template-areas:
 		"feature side"
 		"lead lead";
-	gap: 1.25rem;
+	gap: var(--space-s);
 }
 
 .testimonials__side {
 	grid-area: side;
 	display: grid;
 	grid-template-rows: 1fr 1fr;
-	gap: 1.25rem;
+	gap: var(--space-s);
 }
 
 /* Cards */
@@ -39,11 +39,11 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	gap: 1.5rem;
+	gap: calc(var(--space-s) * 1.2);
 	margin: 0;
-	padding: 2rem;
+	padding: var(--space-m);
 	border: 1px solid var(--base-light);
-	border-radius: 1.75rem;
+	border-radius: calc(var(--radius) * 5.5);
 	background: var(--white);
 	color: var(--base);
 	text-align: start;
@@ -51,14 +51,14 @@
 
 .quote-card--feature {
 	grid-area: feature;
-	gap: 2.5rem;
-	padding: 3rem;
+	gap: var(--space-l);
+	padding: var(--space-l);
 }
 
 .quote-card__quote {
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: calc(var(--space-xs) * 0.6);
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -76,14 +76,14 @@
 	margin: 0;
 	color: var(--primary);
 	font-family: "Instrument Serif", serif;
-	font-size: 7.5rem;
+	font-size: calc(var(--h4) * 6);
 	line-height: 0.67;
 }
 
 .quote-card .quote-card__text {
 	margin: 0;
 	max-inline-size: none;
-	font-size: 1.3125rem;
+	font-size: calc(var(--h4) * 1.05);
 	font-weight: 700;
 	line-height: 1.48;
 	letter-spacing: -0.01em;
@@ -92,7 +92,7 @@
 
 .quote-card--feature .quote-card__text {
 	font-family: "Instrument Serif", serif;
-	font-size: clamp(1.875rem, 1.1rem + 1.9vw, 2.75rem);
+	font-size: calc(var(--h1) * 0.94);
 	font-weight: 400;
 	line-height: 1.18;
 }
@@ -107,7 +107,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1rem 1.5rem;
+	gap: calc(var(--space-xs) * 1.2) calc(var(--space-s) * 1.2);
 	margin: 0;
 	font-style: normal;
 }
@@ -116,7 +116,7 @@
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	gap: 0.875rem;
+	gap: var(--space-xs);
 }
 
 .quote-card__avatar {
@@ -126,10 +126,10 @@
 	inline-size: 3.25rem;
 	aspect-ratio: 1;
 	margin: 0;
-	border-radius: 0.875rem;
+	border-radius: calc(var(--radius) * 3);
 	background: var(--primary);
 	color: var(--white);
-	font-size: 0.9375rem;
+	font-size: calc(var(--text-s) * 1.05);
 	font-weight: 900;
 	letter-spacing: -0.02em;
 	line-height: 1;
@@ -152,24 +152,24 @@
 }
 
 .quote-card__name {
-	font-size: 1rem;
+	font-size: calc(var(--text-s) * 1.1);
 	font-weight: 700;
 	line-height: 1.25;
 }
 
 .quote-card__role {
 	color: var(--base-semi-dark, oklch(0.45 0.015 264));
-	font-size: 0.875rem;
+	font-size: calc(var(--text-s) * 0.95);
 	line-height: 1.3;
 }
 
 .quote-card__note {
 	margin: 0;
-	padding: 0.5rem 0.75rem;
-	border-radius: 999px;
+	padding: calc(var(--space-xs) * 0.6) var(--space-xs);
+	border-radius: var(--radius-circle);
 	background: var(--base-ultra-light, oklch(0.96 0.003 264));
 	color: var(--base);
-	font-size: 0.8125rem;
+	font-size: calc(var(--text-xs) * 0.95);
 	font-weight: 700;
 	line-height: 1.2;
 }
@@ -187,41 +187,41 @@
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: calc(var(--space-xs) * 1.2);
 	}
 
 	& .quote-card__mark {
 		block-size: 2.25rem;
-		font-size: 4.5rem;
+		font-size: calc(var(--h4) * 3.6);
 	}
 
 	& .quote-card__company {
 		margin: 0;
-		padding: 0.3125rem 0.625rem;
+		padding: calc(var(--space-xs) * 0.4) calc(var(--space-xs) * 0.75);
 		border: 1px solid var(--base-light);
-		border-radius: 999px;
+		border-radius: var(--radius-circle);
 		background: var(--white);
 		color: var(--base);
-		font-size: 0.75rem;
+		font-size: calc(var(--text-xs) * 0.9);
 		font-weight: 700;
 		line-height: 1.3;
 		white-space: nowrap;
 	}
 
 	& .quote-card__text {
-		font-size: 1.375rem;
+		font-size: calc(var(--h4) * 1.1);
 		line-height: 1.4;
 	}
 
 	& mark {
 		padding: 0 0.125em;
-		border-radius: 4px;
+		border-radius: var(--radius);
 		background: linear-gradient(transparent 55%, oklch(from var(--primary) l c h / 0.18) 55%);
 		color: inherit;
 	}
 
 	& .quote-card__foot {
-		padding-block-start: 1rem;
+		padding-block-start: calc(var(--space-xs) * 1.2);
 		border-block-start: 1px solid var(--base-light);
 	}
 }
@@ -244,8 +244,8 @@
 	inline-size: 2rem;
 	aspect-ratio: 1;
 	border: 1.5px dashed currentColor;
-	border-radius: 999px;
-	font-size: 1.125rem;
+	border-radius: var(--radius-circle);
+	font-size: calc(var(--text-m) * 1.05);
 	font-weight: 700;
 	line-height: 1;
 }
@@ -255,9 +255,9 @@
 	grid-area: lead;
 	display: grid;
 	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-	gap: 3.5rem;
+	gap: calc(var(--space-xl) * 0.85);
 	overflow: clip;
-	padding: 3rem;
+	padding: var(--space-l);
 	border: 0;
 	background:
 		radial-gradient(60% 80% at 0% 0%, color-mix(in oklch, var(--primary) 22%, transparent), transparent 70%),
@@ -270,30 +270,30 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 1.25rem;
+	gap: var(--space-s);
 }
 
 .quote-card__main > .quote-card__foot {
 	margin-block-start: auto;
-	padding-block-start: 0.75rem;
+	padding-block-start: var(--space-xs);
 }
 
 .quote-card--lead .quote-card__quote {
-	gap: 1.25rem;
+	gap: var(--space-s);
 }
 
 .quote-card__tag {
 	display: inline-flex;
 	align-items: center;
 	align-self: flex-start;
-	gap: 0.375rem;
+	gap: calc(var(--space-xs) * 0.45);
 	margin: 0;
-	padding: 0.375rem 0.75rem;
+	padding: calc(var(--space-xs) * 0.45) var(--space-xs);
 	border: 1px solid color-mix(in oklch, var(--primary) 30%, transparent);
-	border-radius: 999px;
+	border-radius: var(--radius-circle);
 	background: color-mix(in oklch, var(--primary) 16%, transparent);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	font-weight: 600;
 	letter-spacing: 0.08em;
 	line-height: 1.3;
@@ -313,7 +313,7 @@
 	margin: 0;
 	max-inline-size: none;
 	font-family: "Instrument Serif", serif;
-	font-size: clamp(1.875rem, 1.1rem + 1.9vw, 2.75rem);
+	font-size: calc(var(--h1) * 0.94);
 	line-height: 1.14;
 	letter-spacing: -0.01em;
 	text-wrap: balance;
@@ -325,7 +325,7 @@
 
 .quote-card--lead .quote-card__text {
 	color: color-mix(in oklch, var(--white) 75%, var(--base));
-	font-size: 1.0625rem;
+	font-size: var(--text-m);
 	font-weight: 400;
 	line-height: 1.65;
 	letter-spacing: 0;
@@ -339,19 +339,19 @@
 .vouch-list {
 	display: flex;
 	flex-direction: column;
-	gap: 0.625rem;
+	gap: calc(var(--space-xs) * 0.75);
 	margin: 0;
-	padding: 1.75rem;
+	padding: var(--space-m);
 	border: 1px solid oklch(1 0 0 / 0.1);
-	border-radius: 1.25rem;
+	border-radius: calc(var(--radius) * 4);
 	background: oklch(1 0 0 / 0.04);
 }
 
 .vouch-list__label {
-	margin: 0 0 0.375rem;
+	margin: 0 0 calc(var(--space-xs) * 0.45);
 	color: color-mix(in oklch, var(--white) 55%, var(--base));
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	letter-spacing: 0.08em;
 	line-height: 1.3;
 	text-transform: uppercase;
@@ -360,7 +360,7 @@
 .vouch-list__items {
 	display: flex;
 	flex-direction: column;
-	gap: 0.625rem;
+	gap: calc(var(--space-xs) * 0.75);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -369,12 +369,12 @@
 .vouch-list__item {
 	display: flex;
 	align-items: center;
-	gap: 0.75rem;
+	gap: var(--space-xs);
 	margin: 0;
-	padding: 0.75rem 0.875rem;
-	border-radius: 0.75rem;
+	padding: var(--space-xs) var(--space-xs);
+	border-radius: calc(var(--radius) * 2.5);
 	background: oklch(1 0 0 / 0.04);
-	font-size: 0.9375rem;
+	font-size: calc(var(--text-s) * 1.05);
 	font-weight: 700;
 	line-height: 1.2;
 }
@@ -385,7 +385,7 @@
 	flex-shrink: 0;
 	inline-size: 1.375rem;
 	aspect-ratio: 1;
-	border-radius: 999px;
+	border-radius: var(--radius-circle);
 	background:
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%237FE0B0' d='m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z'/%3E%3C/svg%3E") center / 0.6875rem no-repeat,
 		color-mix(in oklch, var(--accent) 22%, transparent);
@@ -399,7 +399,7 @@
 @media (width < 1100px) {
 	.quote-card--lead {
 		grid-template-columns: 1fr;
-		gap: 2rem;
+		gap: calc(var(--space-l) * 0.85);
 	}
 }
 
@@ -411,24 +411,24 @@
 			"feature"
 			"lead"
 			"side";
-		gap: 0.875rem;
+		gap: var(--space-xs);
 	}
 
 	.testimonials__side {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto;
-		gap: 0.875rem;
+		gap: var(--space-xs);
 	}
 
 	.quote-card,
 	.quote-card--feature,
 	.quote-card--lead {
-		padding: 1.375rem;
-		border-radius: 1.5rem;
+		padding: calc(var(--space-m) * 0.85);
+		border-radius: calc(var(--radius) * 5);
 	}
 
 	.quote-card--feature {
-		gap: 1.5rem;
+		gap: var(--space-m);
 	}
 
 	.quote-card--feature .quote-card__avatar {
@@ -442,25 +442,25 @@
 
 	.quote-card__mark {
 		block-size: 2.5rem;
-		font-size: 4.5rem;
+		font-size: calc(var(--h1) * 2.1);
 	}
 
 	.testimonials__side .quote-card {
-		gap: 1rem;
-		padding: 1.25rem;
+		gap: calc(var(--space-s) * 0.85);
+		padding: var(--space-s);
 	}
 
 	.testimonials__side .quote-card__text {
-		font-size: 1rem;
+		font-size: var(--text-m);
 		line-height: 1.4;
 	}
 
 	.testimonials__side .quote-card__name {
-		font-size: 0.8125rem;
+		font-size: var(--text-xs);
 	}
 
 	.testimonials__side .quote-card__role {
-		font-size: 0.75rem;
+		font-size: calc(var(--text-xs) * 0.9);
 	}
 
 	.quote-card--compact .quote-card__company {
@@ -468,24 +468,24 @@
 	}
 
 	.quote-card--compact .quote-card__text {
-		font-size: 1rem;
+		font-size: var(--text-m);
 	}
 
 	.quote-card--compact .quote-card__mark {
 		block-size: 1.5rem;
-		font-size: 3rem;
+		font-size: calc(var(--h1) * 1.4);
 	}
 
 	.quote-card--placeholder::before {
 		inline-size: 1.5rem;
-		font-size: 0.875rem;
+		font-size: var(--text-s);
 	}
 
 	/* Lead card: chips sit above the name, as in the mobile design */
 	.quote-card--lead {
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
+		gap: var(--space-s);
 	}
 
 	.quote-card--lead .quote-card__main {
@@ -516,14 +516,14 @@
 	.vouch-list__items {
 		flex-direction: row;
 		flex-wrap: wrap;
-		gap: 0.5rem;
+		gap: calc(var(--space-xs) * 0.6);
 	}
 
 	.vouch-list__item {
-		padding: 0.5rem 0.75rem;
-		border-radius: 999px;
+		padding: calc(var(--space-xs) * 0.6) var(--space-xs);
+		border-radius: var(--radius-circle);
 		background: oklch(1 0 0 / 0.08);
-		font-size: 0.8125rem;
+		font-size: var(--text-xs);
 	}
 
 	.vouch-list__item::before {

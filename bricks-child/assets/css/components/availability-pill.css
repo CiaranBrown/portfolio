@@ -5,11 +5,11 @@
 	display: inline-flex;
 	overflow: hidden;
 	padding: 1.5px;
-	border-radius: 9px;
+	border-radius: calc(var(--radius) * 2);
 	/* The ring the arc travels round: a light green, a step darker than the fill.
 	   Mixed in oklab: in oklch, white's stray hue swung the mix round to blue. */
 	background: color-mix(in oklab, var(--accent) 35%, var(--white));
-	font-size: 0.875rem;
+	font-size: calc(var(--text-s) * 0.95);
 	line-height: 1.3;
 }
 
@@ -27,7 +27,7 @@
 	align-items: center;
 	gap: 0.5em;
 	padding: 0.35em 0.75em;
-	border-radius: 8px;
+	border-radius: calc(var(--radius) * 1.5);
 	background: var(--accent-ultra-light);
 	color: var(--accent-semi-dark);
 	font-weight: 700;

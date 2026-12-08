@@ -31,7 +31,7 @@
 		max-inline-size: none;
 		margin: 0;
 		padding: 0; /* the trailing space in the text sets the gap at the seam, so it matches the gaps inside */
-		font-size: 10rem;
+		font-size: calc(var(--h4) * 8);
 		font-weight: 900;
 		line-height: 1;
 		letter-spacing: -0.04em;
@@ -42,7 +42,7 @@
 		block-size: 4.5rem;
 
 		.cb-marquee__text {
-			font-size: 6rem;
+			font-size: calc(var(--h1) * 2.8);
 		}
 	}
 

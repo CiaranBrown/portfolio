@@ -22,7 +22,7 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
 	align-items: stretch;
-	gap: 1.25rem;
+	gap: var(--space-s);
 
 	& > * {
 		align-self: stretch;
@@ -32,7 +32,7 @@
 .home-work__stack {
 	display: grid;
 	grid-template-rows: 1fr 1fr;
-	gap: 1.25rem;
+	gap: var(--space-s);
 }
 
 /* ---------- Card ---------- */
@@ -41,10 +41,10 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	gap: 1.25rem;
-	padding: 1rem 1rem 1.75rem;
+	gap: var(--space-s);
+	padding: calc(var(--space-xs) * 1.2) calc(var(--space-xs) * 1.2) var(--space-m);
 	border: 1px solid var(--base-light);
-	border-radius: 28px;
+	border-radius: calc(var(--radius) * 5.5);
 	background: var(--white);
 	box-shadow: 0 1px 2px oklch(from var(--base) l c h / 0.04), 0 8px 24px -12px oklch(from var(--base) l c h / 0.12);
 	transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease-out, border-color 0.3s ease-out;
@@ -90,20 +90,20 @@
 
 .work-card__badge {
 	position: absolute;
-	inset-block-start: 1.875rem;
-	inset-inline-start: 1.875rem;
+	inset-block-start: var(--space-m);
+	inset-inline-start: var(--space-m);
 	z-index: 3;
 	display: inline-flex;
 	align-items: center;
-	gap: 0.5rem;
+	gap: calc(var(--space-xs) * 0.6);
 	margin: 0;
-	padding: 0.4375rem 0.875rem 0.4375rem 0.625rem;
-	border-radius: 999px;
+	padding: calc(var(--space-xs) * 0.55) var(--space-xs) calc(var(--space-xs) * 0.55) calc(var(--space-xs) * 0.75);
+	border-radius: var(--radius-circle);
 	background: oklch(from var(--white) l c h / 0.9);
 	backdrop-filter: blur(6px);
 	box-shadow: var(--box-shadow-1);
 	color: var(--base);
-	font-size: 0.75rem;
+	font-size: calc(var(--text-xs) * 0.9);
 	font-weight: 700;
 	line-height: 1.2;
 	pointer-events: none;
@@ -113,21 +113,21 @@
 		content: "";
 		inline-size: 0.5rem;
 		aspect-ratio: 1;
-		border-radius: 999px;
+		border-radius: var(--radius-circle);
 		background: var(--_tint);
 		box-shadow: 0 0 0 3px oklch(from var(--_tint) l c h / 0.25);
 	}
 }
 
 .work-card--featured {
-	gap: 1.75rem;
-	padding-block-end: 2rem;
+	gap: var(--space-m);
+	padding-block-end: var(--space-m);
 }
 
 .work-card__media {
 	overflow: hidden;
 	block-size: 13.75rem;
-	border-radius: 18px;
+	border-radius: calc(var(--radius) * 3.5);
 	background: var(--base-light);
 }
 
@@ -146,19 +146,19 @@
 	margin-block-start: auto; /* sit at the bottom when the card is stretched */
 	align-items: flex-end;
 	justify-content: space-between;
-	gap: 1.25rem;
-	padding-inline: 0.75rem;
+	gap: var(--space-s);
+	padding-inline: var(--space-xs);
 }
 
 .work-card--featured .work-card__body {
-	gap: 2rem;
-	padding-inline: 1rem;
+	gap: var(--space-m);
+	padding-inline: calc(var(--space-xs) * 1.2);
 }
 
 .work-card__text {
 	display: flex;
 	flex-direction: column;
-	gap: 0.625rem;
+	gap: calc(var(--space-xs) * 0.75);
 	inline-size: auto;
 	max-inline-size: 32.5rem;
 }
@@ -166,10 +166,10 @@
 .work-card__label {
 	display: flex;
 	align-items: center;
-	gap: 0.5rem;
+	gap: calc(var(--space-xs) * 0.6);
 	margin: 0;
 	color: var(--base-semi-dark);
-	font-size: 0.75rem;
+	font-size: calc(var(--text-xs) * 0.9);
 	font-weight: 700;
 	line-height: 1.33;
 	letter-spacing: 0.08em;
@@ -177,13 +177,13 @@
 }
 
 .work-card--featured .work-card__label {
-	font-size: 0.8125rem;
+	font-size: calc(var(--text-xs) * 0.95);
 }
 
 .work-card__result {
 	margin: 0;
 	color: var(--base);
-	font-size: 1.3125rem;
+	font-size: calc(var(--h4) * 1.05);
 	font-weight: 700;
 	line-height: 1.33;
 	letter-spacing: -0.015em;
@@ -191,7 +191,7 @@
 }
 
 .work-card--featured .work-card__result {
-	font-size: clamp(1.5rem, 1.1rem + 1vw, 1.875rem);
+	font-size: calc(var(--text-l) * 1.25);
 	line-height: 1.23;
 	letter-spacing: -0.02em;
 }
@@ -199,7 +199,7 @@
 .work-card__summary {
 	margin: 0;
 	color: var(--base-semi-dark);
-	font-size: 1rem;
+	font-size: calc(var(--text-s) * 1.1);
 	line-height: 1.6;
 }
 
@@ -228,7 +228,7 @@
 		content: "";
 		position: absolute;
 		inset: 0;
-		border-radius: 28px;
+		border-radius: calc(var(--radius) * 5.5);
 	}
 }
 
@@ -279,7 +279,7 @@
 	position: relative;
 	overflow: hidden;
 	block-size: 27.5rem;
-	border-radius: 18px;
+	border-radius: calc(var(--radius) * 3.5);
 	background: var(--base-light);
 	isolation: isolate;
 }
@@ -325,7 +325,7 @@
 	justify-content: center;
 	inline-size: 2.75rem;
 	block-size: 2.75rem;
-	border-radius: 999px;
+	border-radius: var(--radius-circle);
 	background: var(--white);
 	box-shadow: var(--box-shadow-1);
 	color: var(--base);
@@ -344,12 +344,12 @@
 
 .ba-compare__label {
 	position: absolute;
-	inset-block-end: 1rem;
+	inset-block-end: calc(var(--space-xs) * 1.2);
 	z-index: 3;
 	margin: 0;
-	padding: 0.375rem 0.625rem;
-	border-radius: 999px;
-	font-size: 0.75rem;
+	padding: calc(var(--space-xs) * 0.45) calc(var(--space-xs) * 0.75);
+	border-radius: var(--radius-circle);
+	font-size: calc(var(--text-xs) * 0.9);
 	font-weight: 700;
 	line-height: 1.33;
 	box-shadow: var(--box-shadow-1);
@@ -357,13 +357,13 @@
 }
 
 .ba-compare__label--before {
-	inset-inline-start: 1rem;
+	inset-inline-start: calc(var(--space-xs) * 1.2);
 	background: var(--white);
 	color: var(--base);
 }
 
 .ba-compare__label--after {
-	inset-inline-end: 1rem;
+	inset-inline-end: calc(var(--space-xs) * 1.2);
 	background: var(--base);
 	color: var(--white);
 }
@@ -414,16 +414,16 @@
 	}
 
 	.work-card__badge {
-		inset-block-start: 1.5rem;
-		inset-inline-start: 1.5rem;
+		inset-block-start: var(--space-m);
+		inset-inline-start: var(--space-m);
 	}
 
 	.work-card--featured .work-card__body {
-		padding-inline: 0.5rem;
+		padding-inline: calc(var(--space-xs) * 0.6);
 	}
 
 	.work-card__body {
-		padding-inline: 0.5rem;
+		padding-inline: calc(var(--space-xs) * 0.6);
 	}
 }
 

@@ -36,10 +36,10 @@
 		inline-size: 100%;
 		max-inline-size: var(--content-width);
 		margin-inline: auto;
-		padding-block: var(--space-2xs, 0.625rem);
-		padding-inline: var(--space-s) var(--space-2xs, 0.625rem);
+		padding-block: var(--space-2xs);
+		padding-inline: var(--space-s) var(--space-2xs);
 		border: 1px solid var(--white);
-		border-radius: 999px;
+		border-radius: var(--radius-circle);
 		background: oklch(from var(--white) l c h / 0.67);
 		-webkit-backdrop-filter: blur(16px) saturate(200%);
 		backdrop-filter: blur(16px) saturate(200%);
@@ -53,7 +53,7 @@
 	.site-header__brand {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.625rem;
+		gap: calc(var(--space-xs) * 0.75);
 		color: var(--base);
 		font-size: var(--text-s);
 		font-weight: 700;
@@ -74,7 +74,7 @@
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		gap: 0.375rem;
+		gap: calc(var(--space-xs) * 0.45);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -82,8 +82,8 @@
 
 	.site-header__link {
 		display: block;
-		padding: 0.5rem 0.875rem;
-		border-radius: 999px;
+		padding: calc(var(--space-xs) * 0.6) var(--space-xs);
+		border-radius: var(--radius-circle);
 		color: oklch(from var(--base-semi-dark) calc(l - 0.08) c h); /* #3e434c */
 		font-size: var(--text-s);
 		font-weight: 500;
@@ -108,8 +108,8 @@
 	/* Header buttons (Automatic.css sizes them; colours follow the UI design). */
 	.site-header__cv,
 	.site-header__email {
-		gap: 0.5rem;
-		padding: 0.625rem 1.125rem;
+		gap: calc(var(--space-xs) * 0.6);
+		padding: calc(var(--space-xs) * 0.75) var(--space-s);
 		font-size: var(--text-s);
 		font-weight: 700;
 		line-height: 1.25;
@@ -159,7 +159,7 @@
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		gap: 0.5rem;
+		gap: calc(var(--space-xs) * 0.6);
 	}
 
 	.site-header__menu-toggle {
@@ -273,7 +273,7 @@
 	gap: var(--space-m);
 	padding: var(--space-m);
 	border: var(--border);
-	border-radius: var(--radius-l, 1.5rem);
+	border-radius: calc(var(--radius) * 5);
 	background: var(--white);
 	box-shadow: var(--box-shadow-2);
 	visibility: hidden;

@@ -17,7 +17,7 @@
 
 .ms-head {
 	inline-size: 100%;
-	margin-block-end: 2.5rem;
+	margin-block-end: var(--space-l);
 }
 
 /* Title accents are blue on this page (light blue on the dark panel) */
@@ -27,7 +27,7 @@
 
 /* Eyebrow without a number */
 .ms-eyebrow--plain {
-	padding-inline-start: 0.75rem;
+	padding-inline-start: var(--space-xs);
 }
 
 /* ---------- Hero ---------- */
@@ -43,14 +43,14 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 4rem;
+	gap: var(--space-xl);
 }
 
 .ms-hero__intro {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 1.375rem;
+	gap: var(--space-s);
 	max-inline-size: 54rem;
 	text-align: center;
 }
@@ -59,37 +59,37 @@
 	display: inline-flex;
 	flex-direction: row;
 	align-items: center;
-	gap: 0.625rem;
-	padding: 0.3125rem 0.3125rem 0.3125rem 0.3125rem;
+	gap: calc(var(--space-xs) * 0.75);
+	padding: calc(var(--space-xs) * 0.4) calc(var(--space-xs) * 0.4) calc(var(--space-xs) * 0.4) calc(var(--space-xs) * 0.4);
 	border: 1px solid var(--base-light);
-	border-radius: 999px;
+	border-radius: var(--radius-circle);
 	background: var(--white);
 	box-shadow: 0 8px 20px -14px oklch(from var(--base) l c h / 0.3);
 
 	& .availability-pill {
-		border-radius: 999px;
+		border-radius: var(--radius-circle);
 	}
 
 	& .availability-pill__inner {
-		border-radius: 999px;
-		font-size: 0.8125rem;
+		border-radius: var(--radius-circle);
+		font-size: calc(var(--text-xs) * 0.95);
 	}
 }
 
 .ms-hero__avatar {
 	inline-size: 1.75rem;
 	aspect-ratio: 1;
-	border-radius: 999px;
+	border-radius: var(--radius-circle);
 	object-fit: cover;
 }
 
 .ms-hero__label {
 	margin: 0;
-	padding-inline-end: 0.625rem;
+	padding-inline-end: calc(var(--space-xs) * 0.75);
 	border-inline-end: 1px solid var(--base-light);
 	color: var(--base);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	letter-spacing: 0.08em;
 	line-height: 1.3;
 	text-transform: uppercase;
@@ -97,14 +97,14 @@
 
 /* With the pill hidden (not available), drop the divider */
 .ms-hero__label:last-child {
-	padding-inline-end: 0.375rem;
+	padding-inline-end: calc(var(--space-xs) * 0.45);
 	border-inline-end: 0;
 }
 
 .ms-hero__title {
 	margin: 0;
 	color: var(--base);
-	font-size: clamp(3rem, 1.6rem + 4.6vw, 5.5rem);
+	font-size: clamp(calc(var(--h1) * 1.52), 1.6rem + 4.6vw, calc(var(--h1) * 1.86));
 	font-weight: 700;
 	letter-spacing: -0.04em;
 	line-height: 1;
@@ -123,7 +123,7 @@
 	margin: 0;
 	max-inline-size: 41rem;
 	color: var(--base-semi-dark);
-	font-size: 1.1875rem;
+	font-size: calc(var(--text-m) * 1.1);
 	line-height: 1.6;
 	text-wrap: pretty;
 }
@@ -132,8 +132,8 @@
 	display: flex;
 	flex-flow: row wrap;
 	justify-content: center;
-	gap: 0.75rem;
-	margin-block-start: 0.5rem;
+	gap: var(--space-xs);
+	margin-block-start: calc(var(--space-xs) * 0.6);
 }
 
 /* Pinboard: the photo with the Home cards pinned around it */
@@ -145,13 +145,13 @@
 
 	& .home-about__frame {
 		position: absolute;
-		inset-block-start: 1.25rem;
+		inset-block-start: var(--space-s);
 		inset-inline-start: 50%;
 		inline-size: min(36rem, 46%);
 		block-size: 26.25rem;
 		aspect-ratio: auto;
 		translate: -50% 0;
-		border-radius: 30px;
+		border-radius: calc(var(--radius) * 6);
 	}
 
 	& .home-about__img {
@@ -159,7 +159,7 @@
 	}
 
 	& .about-card--location {
-		inset: 2.875rem auto auto 7.5%;
+		inset: var(--space-l) auto auto 7.5%;
 		inline-size: 14.375rem;
 	}
 
@@ -168,12 +168,12 @@
 	}
 
 	& .about-card--award {
-		inset: 2.25rem 7% auto auto;
+		inset: calc(var(--space-m) * 1.2) 7% auto auto;
 		inline-size: 14.25rem;
 	}
 
 	& .about-stats {
-		inset: auto auto 3rem 11.5%;
+		inset: auto auto var(--space-l) 11.5%;
 		rotate: 3deg;
 	}
 
@@ -187,7 +187,7 @@
 	}
 
 	& .home-about__signature {
-		inset-inline-end: 1.5rem;
+		inset-inline-end: calc(var(--space-s) * 1.2);
 		rotate: -6deg;
 	}
 }
@@ -206,7 +206,7 @@
 .ms-traits {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 1.25rem;
+	gap: var(--space-s);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -215,11 +215,11 @@
 .ms-trait {
 	display: flex;
 	flex-direction: column;
-	gap: 1.125rem;
+	gap: var(--space-s);
 	margin: 0;
-	padding: 2rem;
+	padding: var(--space-m);
 	border: 1px solid var(--base-light);
-	border-radius: 28px;
+	border-radius: calc(var(--radius) * 5.5);
 	background: var(--white);
 
 	& p {
@@ -232,7 +232,7 @@
 	place-items: center;
 	inline-size: 2.75rem;
 	aspect-ratio: 1;
-	border-radius: 12px;
+	border-radius: calc(var(--radius) * 2.5);
 	background: oklch(from var(--primary) l c h / 0.08);
 	color: var(--primary);
 
@@ -244,14 +244,14 @@
 .ms-trait__title {
 	margin: 0;
 	color: var(--base);
-	font-size: 1.5rem;
+	font-size: calc(var(--h4) * 1.2);
 	letter-spacing: -0.01em;
 	line-height: 1.25;
 }
 
 .ms-trait__text {
 	color: var(--base-semi-dark);
-	font-size: 1rem;
+	font-size: calc(var(--text-s) * 1.1);
 	line-height: 1.625;
 }
 
@@ -279,13 +279,13 @@
 	flex-grow: 1;
 	align-content: end;
 	margin: 0;
-	padding-block-start: 0.5rem;
+	padding-block-start: calc(var(--space-xs) * 0.6);
 }
 
 .ms-chat__pair {
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: calc(var(--space-xs) * 0.6);
 	grid-area: 1 / 1;
 }
 
@@ -293,21 +293,21 @@
 .ms-chat__a {
 	max-inline-size: 17rem;
 	margin: 0;
-	padding: 0.625rem 0.875rem;
-	font-size: 0.8125rem;
+	padding: calc(var(--space-xs) * 0.75) var(--space-xs);
+	font-size: calc(var(--text-xs) * 0.95);
 	line-height: 1.45;
 }
 
 .ms-chat__q {
 	align-self: flex-start;
-	border-radius: 16px 16px 16px 4px;
+	border-radius: calc(var(--radius) * 3) calc(var(--radius) * 3) calc(var(--radius) * 3) var(--radius);
 	background: var(--base-ultra-light, oklch(0.96 0.004 260));
 	color: oklch(from var(--base) calc(l + 0.15) c h);
 }
 
 .ms-chat__a {
 	align-self: flex-end;
-	border-radius: 16px 16px 4px 16px;
+	border-radius: calc(var(--radius) * 3) calc(var(--radius) * 3) var(--radius) calc(var(--radius) * 3);
 	background: var(--primary);
 	color: var(--white);
 }
@@ -315,8 +315,8 @@
 .ms-chat__dots {
 	display: flex;
 	justify-content: center;
-	gap: 5px;
-	padding-block-start: 0.75rem;
+	gap: calc(var(--space-xs) * 0.4);
+	padding-block-start: var(--space-xs);
 
 	&::before,
 	&::after {
@@ -333,7 +333,7 @@
 	background:
 		linear-gradient(var(--primary) 0 0) 0 100% / 1rem 4px no-repeat,
 		radial-gradient(circle 2px, oklch(0.87 0.01 260) 98%, transparent) 0 100% / 0.75rem 4px repeat-x;
-	border-radius: 9px;
+	border-radius: calc(var(--radius) * 2);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -384,11 +384,11 @@
 .ms-heads-up {
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: calc(var(--space-xs) * 0.6);
 	margin-block-start: auto;
-	padding: 0.875rem 1rem;
+	padding: var(--space-xs) calc(var(--space-xs) * 1.2);
 	border: 1px solid var(--base-light);
-	border-radius: 16px;
+	border-radius: calc(var(--radius) * 3);
 	background: oklch(0.98 0.003 260);
 	box-shadow: inset 3px 0 0 var(--primary);
 }
@@ -396,17 +396,17 @@
 .ms-heads-up__meta {
 	display: flex;
 	align-items: center;
-	gap: 0.5rem;
+	gap: calc(var(--space-xs) * 0.6);
 	color: var(--base-semi-dark);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.625rem;
+	font-size: calc(var(--text-xs) * 0.75);
 	letter-spacing: 0.06em;
 	line-height: 1.2;
 	text-transform: uppercase;
 
 	& b {
-		padding: 0.1875rem 0.5rem;
-		border-radius: 6px;
+		padding: 0.1875rem calc(var(--space-xs) * 0.6);
+		border-radius: var(--radius);
 		background: oklch(from var(--primary) l c h / 0.08);
 		color: var(--primary);
 		font-weight: 600;
@@ -415,7 +415,7 @@
 
 .ms-heads-up__text {
 	color: oklch(from var(--base) calc(l + 0.15) c h);
-	font-size: 0.8125rem;
+	font-size: calc(var(--text-xs) * 0.95);
 	line-height: 1.45;
 }
 
@@ -425,11 +425,11 @@
 	--_green: oklch(0.82 0.13 160);
 	position: relative;
 	display: flex;
-	gap: 0.625rem;
+	gap: calc(var(--space-xs) * 0.75);
 	margin-block-start: auto;
-	padding: 1rem;
+	padding: calc(var(--space-xs) * 1.2);
 	border: 1px dashed oklch(from var(--primary) 0.78 0.12 h / 0.3);
-	border-radius: 16px;
+	border-radius: calc(var(--radius) * 3);
 	background: oklch(1 0 0 / 0.04);
 }
 
@@ -437,9 +437,9 @@
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: 0.5rem;
-	padding: 0.75rem;
-	border-radius: 12px;
+	gap: calc(var(--space-xs) * 0.6);
+	padding: var(--space-xs);
+	border-radius: calc(var(--radius) * 2.5);
 	background: oklch(1 0 0 / 0.07);
 
 	/* Placeholder lines */
@@ -459,9 +459,9 @@
 .ms-fix__name {
 	display: flex;
 	align-items: center;
-	gap: 0.5rem;
+	gap: calc(var(--space-xs) * 0.6);
 	color: var(--white);
-	font-size: 0.8125rem;
+	font-size: calc(var(--text-xs) * 0.95);
 	font-weight: 700;
 	line-height: 1.2;
 	white-space: nowrap;
@@ -471,33 +471,33 @@
 		flex-shrink: 0;
 		inline-size: 1.375rem;
 		aspect-ratio: 1;
-		border-radius: 7px;
+		border-radius: calc(var(--radius) * 1.5);
 		background: var(--primary);
 	}
 }
 
 .ms-fix__guide {
 	position: absolute;
-	inset: 1.75rem 0.5rem auto;
+	inset: var(--space-m) calc(var(--space-xs) * 0.6) auto;
 	block-size: 1px;
 	background: var(--_red);
 }
 
 .ms-fix__tag {
 	position: absolute;
-	inset: -0.625rem 0.75rem auto auto;
+	inset: calc(var(--space-xs) * -0.75) var(--space-xs) auto auto;
 	display: grid;
 	margin: 0;
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.625rem;
+	font-size: calc(var(--text-xs) * 0.75);
 	font-weight: 700;
 	line-height: 1.2;
 	text-transform: uppercase;
 
 	& span {
 		grid-area: 1 / 1;
-		padding: 0.1875rem 0.5rem;
-		border-radius: 999px;
+		padding: 0.1875rem calc(var(--space-xs) * 0.6);
+		border-radius: var(--radius-circle);
 		color: var(--base);
 	}
 }
@@ -549,7 +549,7 @@
 .ms-then-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 1.25rem;
+	gap: var(--space-s);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -563,7 +563,7 @@
 	flex-direction: column;
 	overflow: clip;
 	margin: 0;
-	border-radius: 28px;
+	border-radius: calc(var(--radius) * 5.5);
 	background: var(--white);
 	box-shadow:
 		inset 0 2px 2px var(--white),
@@ -597,12 +597,12 @@
 
 .ms-then__dates {
 	position: absolute;
-	inset: 1.5rem auto auto 1.5rem;
-	padding: 0.25rem 0.625rem;
-	border-radius: 999px;
+	inset: calc(var(--space-s) * 1.2) auto auto calc(var(--space-s) * 1.2);
+	padding: calc(var(--space-xs) * 0.3) calc(var(--space-xs) * 0.75);
+	border-radius: var(--radius-circle);
 	background: var(--white);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.625rem;
+	font-size: calc(var(--text-xs) * 0.75);
 	letter-spacing: 0.04em;
 	line-height: 1.2;
 	text-transform: uppercase;
@@ -610,12 +610,12 @@
 
 .ms-then__icon {
 	position: absolute;
-	inset: 2.125rem 1.75rem auto auto;
+	inset: calc(var(--space-m) * 1.15) var(--space-m) auto auto;
 	display: grid;
 	place-items: center;
 	inline-size: 6.25rem;
 	aspect-ratio: 1;
-	border-radius: 30px;
+	border-radius: calc(var(--radius) * 6);
 	background: var(--white);
 	box-shadow: 0 20px 34px -16px oklch(from var(--_ink) l c h / 0.35);
 	rotate: 6deg;
@@ -635,9 +635,9 @@
 
 .ms-then__then {
 	position: absolute;
-	inset: auto auto 1.375rem 1.5rem;
+	inset: auto auto var(--space-s) calc(var(--space-s) * 1.2);
 	font-family: "Instrument Serif", serif;
-	font-size: 1.875rem;
+	font-size: calc(var(--h4) * 1.5);
 	font-style: italic;
 	line-height: 1;
 }
@@ -645,21 +645,21 @@
 .ms-then__body {
 	display: flex;
 	flex-direction: column;
-	gap: 0.625rem;
-	padding: 1.5rem 1.625rem 0.5rem;
+	gap: calc(var(--space-xs) * 0.75);
+	padding: calc(var(--space-s) * 1.2) calc(var(--space-m) * 0.85) calc(var(--space-xs) * 0.6);
 }
 
 .ms-then__title {
 	margin: 0;
 	color: var(--base);
-	font-size: 1.375rem;
+	font-size: calc(var(--h4) * 1.1);
 	letter-spacing: -0.01em;
 	line-height: 1.27;
 }
 
 .ms-then__text {
 	color: var(--base-semi-dark);
-	font-size: 0.9375rem;
+	font-size: calc(var(--text-s) * 1.05);
 	line-height: 1.55;
 }
 
@@ -667,12 +667,12 @@
 	display: grid;
 	grid-template-columns: 2rem auto;
 	align-items: center;
-	column-gap: 0.75rem;
+	column-gap: var(--space-xs);
 	margin-block-start: auto !important;
-	padding: 1rem 1.625rem 1.375rem;
+	padding: calc(var(--space-xs) * 1.2) calc(var(--space-m) * 0.85) var(--space-s);
 	border-block-start: 1px dashed var(--base-light);
 	color: var(--primary);
-	font-size: 1rem;
+	font-size: calc(var(--text-s) * 1.1);
 	font-weight: 700;
 	line-height: 1.25;
 	position: relative;
@@ -689,11 +689,11 @@
 		content: "";
 		position: absolute;
 		inset-block-start: 50%;
-		inset-inline-start: 1.625rem;
+		inset-inline-start: calc(var(--space-m) * 0.85);
 		z-index: -1;
 		inline-size: 2rem;
 		aspect-ratio: 1;
-		border-radius: 999px;
+		border-radius: var(--radius-circle);
 		background: oklch(from var(--primary) l c h / 0.08);
 		translate: 0 -50%;
 	}
@@ -701,7 +701,7 @@
 	& span {
 		color: var(--base-semi-dark);
 		font-family: "JetBrains Mono", monospace;
-		font-size: 0.625rem;
+		font-size: calc(var(--text-xs) * 0.75);
 		font-weight: 400;
 		letter-spacing: 0.08em;
 		line-height: 1.2;
@@ -715,7 +715,7 @@
 	display: grid;
 	grid-template-columns: minmax(0, 26.25rem) minmax(0, 1fr);
 	align-items: start;
-	gap: 4.5rem;
+	gap: var(--space-xl);
 }
 
 .ms-journey__lead {
@@ -724,21 +724,21 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 1rem;
+	gap: calc(var(--space-xs) * 1.2);
 }
 
 .ms-journey__intro {
 	margin: 0;
 	color: var(--base-semi-dark);
-	font-size: 1.0625rem;
+	font-size: var(--text-m);
 	line-height: 1.6;
 }
 
 .ms-jstats {
 	inline-size: 100%;
-	margin: 0.5rem 0 0;
-	padding: 0.5rem 1.5rem;
-	border-radius: 24px;
+	margin: calc(var(--space-xs) * 0.6) 0 0;
+	padding: calc(var(--space-xs) * 0.6) calc(var(--space-s) * 1.2);
+	border-radius: calc(var(--radius) * 5);
 	background: var(--white);
 	box-shadow:
 		inset 0 2px 2px var(--white),
@@ -750,8 +750,8 @@
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
-	gap: 1rem;
-	padding-block: 1rem;
+	gap: calc(var(--space-xs) * 1.2);
+	padding-block: calc(var(--space-xs) * 1.2);
 
 	& + & {
 		border-block-start: 1px solid var(--base-light);
@@ -759,13 +759,13 @@
 
 	& dt {
 		color: var(--base-semi-dark);
-		font-size: 0.9375rem;
+		font-size: calc(var(--text-s) * 1.05);
 	}
 
 	& dd {
 		margin: 0;
 		color: var(--base);
-		font-size: 2rem;
+		font-size: calc(var(--h4) * 1.6);
 		font-weight: 700;
 		letter-spacing: -0.02em;
 		line-height: 1;
@@ -778,44 +778,44 @@
 
 /* The Home timeline, larger and with a line of detail on each step */
 .journey--full {
-	gap: 1.125rem;
+	gap: var(--space-s);
 
 	&::before,
 	&::after {
-		inset-inline-start: calc(6rem + 1.25rem + 0.75rem - 1px);
+		inset-inline-start: calc(6rem + var(--space-s) + var(--space-xs) - 1px);
 	}
 
 	& .journey__item {
 		grid-template-columns: 6rem 1.5rem minmax(0, 1fr);
 		align-items: start;
-		gap: 0 1.25rem;
+		gap: 0 var(--space-s);
 	}
 
 	& .journey__year {
-		padding-block-start: 1rem;
-		font-size: 2.125rem;
+		padding-block-start: calc(var(--space-xs) * 1.2);
+		font-size: calc(var(--h4) * 1.7);
 	}
 
 	& .journey__dot {
-		margin-block-start: 1.5rem;
+		margin-block-start: calc(var(--space-s) * 1.2);
 	}
 
 	& .journey__card {
 		grid-template-columns: 2.5rem minmax(0, 1fr);
-		gap: 0.375rem 1rem;
-		padding: 1.125rem 1.25rem;
-		border-radius: 20px;
+		gap: calc(var(--space-xs) * 0.45) calc(var(--space-xs) * 1.2);
+		padding: var(--space-s) var(--space-s);
+		border-radius: calc(var(--radius) * 4);
 
 		&::before {
 			grid-row: 1 / span 4;
-			margin-block-start: 0.625rem;
+			margin-block-start: calc(var(--space-xs) * 0.75);
 		}
 
 		&::after {
-			inset-block-start: 1.125rem;
-			inset-inline-start: 1.25rem;
+			inset-block-start: var(--space-s);
+			inset-inline-start: var(--space-s);
 			inline-size: 2.5rem;
-			border-radius: 12px;
+			border-radius: calc(var(--radius) * 2.5);
 		}
 
 		& > * {
@@ -823,29 +823,29 @@
 		}
 
 		& strong {
-			font-size: 1.1875rem;
+			font-size: calc(var(--text-m) * 1.1);
 			line-height: 1.26;
 		}
 	}
 
 	& .journey__text {
 		color: var(--base-semi-dark);
-		font-size: 0.9375rem;
+		font-size: calc(var(--text-s) * 1.05);
 		line-height: 1.55;
 	}
 
 	& .journey__tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.375rem;
-		padding-block-start: 0.25rem;
+		gap: calc(var(--space-xs) * 0.45);
+		padding-block-start: calc(var(--space-xs) * 0.3);
 
 		& span {
-			padding: 0.1875rem 0.5625rem;
-			border-radius: 999px;
+			padding: 0.1875rem calc(var(--space-xs) * 0.7);
+			border-radius: var(--radius-circle);
 			background: var(--base-ultra-light, oklch(0.96 0.004 260));
 			color: oklch(from var(--base) calc(l + 0.15) c h);
-			font-size: 0.75rem;
+			font-size: calc(var(--text-xs) * 0.9);
 			font-weight: 700;
 		}
 	}
@@ -853,7 +853,7 @@
 	& .journey__link {
 		justify-self: start;
 		color: var(--primary);
-		font-size: 0.875rem;
+		font-size: calc(var(--text-s) * 0.95);
 		font-weight: 700;
 		text-decoration: underline 1px;
 		text-underline-offset: 4px;
@@ -865,11 +865,11 @@
 	}
 
 	& .journey__item--current .journey__card {
-		padding: 1.375rem 1.5rem;
+		padding: var(--space-s) calc(var(--space-s) * 1.2);
 
 		&::after {
-			inset-block-start: 1.375rem;
-			inset-inline-start: 1.5rem;
+			inset-block-start: var(--space-s);
+			inset-inline-start: calc(var(--space-s) * 1.2);
 		}
 	}
 
@@ -893,9 +893,9 @@
 .ms-stack__panel {
 	display: flex;
 	flex-direction: column;
-	gap: 2.25rem;
-	padding: 3rem;
-	border-radius: 32px;
+	gap: calc(var(--space-m) * 1.2);
+	padding: var(--space-l);
+	border-radius: calc(var(--radius) * 6.5);
 	background:
 		radial-gradient(60% 70% at 100% 0%, oklch(from var(--primary) l c h / 0.24), transparent 70%),
 		radial-gradient(circle, oklch(1 0 0 / 0.05) 1px, transparent 1.2px) 0 0 / 22px 22px,
@@ -928,17 +928,17 @@
 .ms-tools {
 	display: grid;
 	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
-	gap: 1rem;
+	gap: calc(var(--space-xs) * 1.2);
 }
 
 .ms-tools__col {
 	--_dot: oklch(0.85 0.1 160);
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
-	padding: 1.625rem;
+	gap: calc(var(--space-xs) * 1.2);
+	padding: calc(var(--space-m) * 0.85);
 	border: 1px solid oklch(1 0 0 / 0.1);
-	border-radius: 22px;
+	border-radius: calc(var(--radius) * 4.5);
 	background: oklch(1 0 0 / 0.05);
 }
 
@@ -948,11 +948,11 @@
 .ms-tools__label {
 	display: flex;
 	align-items: center;
-	gap: 0.5rem;
+	gap: calc(var(--space-xs) * 0.6);
 	margin: 0;
 	color: var(--white);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	font-weight: 400;
 	letter-spacing: 0.08em;
 	line-height: 1.3;
@@ -962,7 +962,7 @@
 		content: "";
 		inline-size: 0.5rem;
 		aspect-ratio: 1;
-		border-radius: 999px;
+		border-radius: var(--radius-circle);
 		background: var(--_dot);
 	}
 }
@@ -971,7 +971,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-content: flex-start;
-	gap: 0.5rem;
+	gap: calc(var(--space-xs) * 0.6);
 	flex-grow: 1;
 	margin: 0;
 	padding: 0;
@@ -980,11 +980,11 @@
 
 .ms-tools__chip {
 	margin: 0;
-	padding: 0.5rem 0.875rem;
+	padding: calc(var(--space-xs) * 0.6) var(--space-xs);
 	border: 1px solid oklch(1 0 0 / 0.18);
-	border-radius: 10px;
+	border-radius: calc(var(--radius) * 2);
 	color: var(--white);
-	font-size: 0.875rem;
+	font-size: calc(var(--text-s) * 0.95);
 	font-weight: 700;
 	line-height: 1.3;
 }
@@ -1006,12 +1006,12 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: calc(var(--space-xs) * 1.2);
 	margin: 0;
-	padding-block-start: 0.875rem;
+	padding-block-start: var(--space-xs);
 	border-block-start: 1px solid oklch(1 0 0 / 0.08);
 	color: oklch(1 0 0 / 0.7);
-	font-size: 0.8125rem;
+	font-size: calc(var(--text-xs) * 0.95);
 	line-height: 1.25;
 }
 
@@ -1025,17 +1025,17 @@
 		oklch(1 0 0 / 0.12);
 	-webkit-mask: repeating-linear-gradient(90deg, #000 0 22px, transparent 22px 26px);
 	mask: repeating-linear-gradient(90deg, #000 0 22px, transparent 22px 26px);
-	border-radius: 9px;
+	border-radius: calc(var(--radius) * 2);
 }
 
 /* AI in my workflow */
 .ms-ai {
 	display: flex;
 	align-items: center;
-	gap: 1.125rem;
-	padding: 1.125rem 1.375rem;
+	gap: var(--space-s);
+	padding: var(--space-s) var(--space-s);
 	border: 1px dashed oklch(1 0 0 / 0.18);
-	border-radius: 22px;
+	border-radius: calc(var(--radius) * 4.5);
 	background: oklch(from var(--primary) 0.78 0.12 h / 0.07);
 }
 
@@ -1045,7 +1045,7 @@
 	flex-shrink: 0;
 	inline-size: 2.5rem;
 	aspect-ratio: 1;
-	border-radius: 12px;
+	border-radius: calc(var(--radius) * 2.5);
 	background: var(--primary);
 	color: var(--white);
 
@@ -1058,14 +1058,14 @@
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: 0.25rem;
+	gap: calc(var(--space-xs) * 0.3);
 }
 
 .ms-ai__label {
 	margin: 0;
 	color: oklch(from var(--primary) 0.78 0.12 h);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	font-weight: 400;
 	letter-spacing: 0.08em;
 	line-height: 1.3;
@@ -1075,20 +1075,20 @@
 .ms-ai__text {
 	margin: 0;
 	color: var(--white);
-	font-size: 0.9375rem;
+	font-size: calc(var(--text-s) * 1.05);
 	line-height: 1.45;
 }
 
 body .ms-ai__link {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.375rem;
+	gap: calc(var(--space-xs) * 0.45);
 	flex-shrink: 0;
-	padding: 0.5rem 0.875rem;
+	padding: calc(var(--space-xs) * 0.6) var(--space-xs);
 	border: 1px solid oklch(1 0 0 / 0.18);
-	border-radius: 999px;
+	border-radius: var(--radius-circle);
 	color: var(--white);
-	font-size: 0.8125rem;
+	font-size: calc(var(--text-xs) * 0.95);
 	font-weight: 700;
 	text-decoration: none;
 	transition: background-color 0.25s ease-out, border-color 0.25s ease-out, color 0.25s ease-out;
@@ -1110,9 +1110,9 @@ body .ms-ai__link {
 .ms-l4 {
 	display: grid;
 	grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
-	gap: 2.25rem;
-	padding: 1rem 2.25rem 1rem 1rem;
-	border-radius: 32px;
+	gap: calc(var(--space-m) * 1.2);
+	padding: calc(var(--space-xs) * 1.2) calc(var(--space-m) * 1.2) calc(var(--space-xs) * 1.2) calc(var(--space-xs) * 1.2);
+	border-radius: calc(var(--radius) * 6.5);
 	background: var(--white);
 	box-shadow:
 		inset 0 2px 2px var(--white),
@@ -1125,7 +1125,7 @@ body .ms-ai__link {
 	place-items: center;
 	overflow: clip;
 	min-block-size: 20rem;
-	border-radius: 20px;
+	border-radius: calc(var(--radius) * 4);
 	background:
 		radial-gradient(80% 60% at 50% 0%, oklch(1 0 0 / 0.22), transparent 70%),
 		radial-gradient(circle, oklch(1 0 0 / 0.12) 1px, transparent 1.2px) 0 0 / 18px 18px,
@@ -1136,10 +1136,10 @@ body .ms-ai__link {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 0.625rem;
+	gap: calc(var(--space-xs) * 0.75);
 	inline-size: 11.5rem;
-	padding: 1.375rem 1rem 1.25rem;
-	border-radius: 12px;
+	padding: var(--space-s) calc(var(--space-xs) * 1.2) var(--space-s);
+	border-radius: calc(var(--radius) * 2.5);
 	background: var(--white);
 	box-shadow: 0 24px 40px -16px oklch(from var(--base) l c h / 0.45), 0 0 0 1px oklch(1 0 0 / 0.6);
 	rotate: -4deg;
@@ -1159,11 +1159,11 @@ body .ms-ai__link {
 }
 
 .ms-cert__kicker {
-	padding-block-end: 0.625rem;
+	padding-block-end: calc(var(--space-xs) * 0.75);
 	border-block-end: 1px solid var(--base-light);
 	color: var(--base-semi-dark);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.5rem;
+	font-size: calc(var(--text-xs) * 0.6);
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
 }
@@ -1171,14 +1171,14 @@ body .ms-ai__link {
 .ms-cert__name {
 	color: var(--base);
 	font-family: "Instrument Serif", serif;
-	font-size: 1.25rem;
+	font-size: calc(var(--text-m) * 1.2);
 	font-style: italic;
 	line-height: 1.1;
 }
 
 .ms-cert__course {
 	color: oklch(from var(--base) calc(l + 0.15) c h);
-	font-size: 0.625rem;
+	font-size: calc(var(--text-xs) * 0.75);
 	font-weight: 700;
 }
 
@@ -1187,7 +1187,7 @@ body .ms-ai__link {
 	place-items: center;
 	inline-size: 3.5rem;
 	aspect-ratio: 1;
-	border-radius: 999px;
+	border-radius: var(--radius-circle);
 	background: var(--accent-ultra-light);
 	box-shadow: 0 0 0 4px var(--white), 0 0 0 5px oklch(from var(--accent) l c h / 0.5);
 	color: var(--accent-semi-dark);
@@ -1200,7 +1200,7 @@ body .ms-ai__link {
 .ms-cert__grade {
 	color: var(--accent-semi-dark);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.5625rem;
+	font-size: calc(var(--text-xs) * 0.65);
 	font-weight: 700;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -1209,8 +1209,8 @@ body .ms-ai__link {
 .ms-l4__body {
 	display: flex;
 	flex-direction: column;
-	gap: 1.25rem;
-	padding-block: 1.5rem;
+	gap: var(--space-s);
+	padding-block: calc(var(--space-s) * 1.2);
 
 	& p {
 		margin: 0;
@@ -1220,7 +1220,7 @@ body .ms-ai__link {
 .ms-l4__meta {
 	color: var(--base-semi-dark);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
@@ -1228,23 +1228,23 @@ body .ms-ai__link {
 .ms-l4__title {
 	margin: 0;
 	color: var(--base);
-	font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+	font-size: calc(var(--text-xl) * 1.23);
 	letter-spacing: -0.02em;
 	line-height: 1.1;
 }
 
 .ms-l4__text {
 	color: var(--base-semi-dark);
-	font-size: 1rem;
+	font-size: calc(var(--text-s) * 1.1);
 	line-height: 1.56;
 }
 
 .ms-grade {
 	display: flex;
 	align-items: center;
-	gap: 0.875rem;
-	padding: 0.75rem 1rem;
-	border-radius: 16px;
+	gap: var(--space-xs);
+	padding: var(--space-xs) calc(var(--space-xs) * 1.2);
+	border-radius: calc(var(--radius) * 3);
 	background: var(--accent-ultra-light);
 	box-shadow: inset 0 0 0 1px oklch(from var(--accent) l c h / 0.35);
 }
@@ -1267,25 +1267,25 @@ body .ms-ai__link {
 
 .ms-grade__title {
 	color: var(--base);
-	font-size: 0.9375rem;
+	font-size: calc(var(--text-s) * 1.05);
 	font-weight: 700;
 	line-height: 1.2;
 }
 
 .ms-grade__note {
 	color: oklch(from var(--accent-semi-dark) calc(l - 0.05) calc(c * 0.6) h);
-	font-size: 0.75rem;
+	font-size: calc(var(--text-xs) * 0.9);
 	line-height: 1.35;
 }
 
 .ms-grade__badge {
 	flex-shrink: 0;
-	padding: 0.375rem 0.6875rem;
-	border-radius: 999px;
+	padding: calc(var(--space-xs) * 0.45) calc(var(--space-xs) * 0.85);
+	border-radius: var(--radius-circle);
 	background: var(--accent-semi-dark);
 	color: var(--white);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.625rem;
+	font-size: calc(var(--text-xs) * 0.75);
 	font-weight: 700;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
@@ -1295,7 +1295,7 @@ body .ms-ai__link {
 .ms-assess {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0.75rem;
+	gap: var(--space-xs);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1306,10 +1306,10 @@ body .ms-ai__link {
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	gap: 0.75rem;
+	gap: var(--space-xs);
 	margin: 0;
-	padding: 1rem;
-	border-radius: 18px;
+	padding: calc(var(--space-xs) * 1.2);
+	border-radius: calc(var(--radius) * 3.5);
 	background: var(--white);
 	box-shadow: 0 0 0 1px var(--base-light), 0 14px 24px -18px oklch(from var(--base) l c h / 0.25);
 	counter-increment: ms-assess;
@@ -1317,10 +1317,10 @@ body .ms-ai__link {
 	&::after {
 		content: counter(ms-assess, decimal-leading-zero);
 		position: absolute;
-		inset: 1.625rem 1rem auto auto;
+		inset: calc(var(--space-m) * 0.85) calc(var(--space-xs) * 1.2) auto auto;
 		color: var(--base-semi-dark);
 		font-family: "JetBrains Mono", monospace;
-		font-size: 0.625rem;
+		font-size: calc(var(--text-xs) * 0.75);
 	}
 }
 
@@ -1329,7 +1329,7 @@ body .ms-ai__link {
 	place-items: center;
 	inline-size: 2.25rem;
 	aspect-ratio: 1;
-	border-radius: 11px;
+	border-radius: calc(var(--radius) * 2);
 	background: oklch(from var(--primary) l c h / 0.08);
 	color: var(--primary);
 
@@ -1341,14 +1341,14 @@ body .ms-ai__link {
 .ms-assess__title {
 	margin: 0;
 	color: var(--base);
-	font-size: 1rem;
+	font-size: calc(var(--text-s) * 1.1);
 	line-height: 1.25;
 }
 
 .ms-assess__text {
 	flex-grow: 1;
 	color: var(--base-semi-dark);
-	font-size: 0.8125rem;
+	font-size: calc(var(--text-xs) * 0.95);
 	line-height: 1.45;
 }
 
@@ -1356,12 +1356,12 @@ body .ms-ai__link {
 	display: inline-flex;
 	align-items: center;
 	align-self: flex-start;
-	gap: 0.3125rem;
-	padding: 0.25rem 0.5625rem 0.25rem 0.3125rem;
-	border-radius: 999px;
+	gap: calc(var(--space-xs) * 0.4);
+	padding: calc(var(--space-xs) * 0.3) calc(var(--space-xs) * 0.7) calc(var(--space-xs) * 0.3) calc(var(--space-xs) * 0.4);
+	border-radius: var(--radius-circle);
 	background: var(--accent-ultra-light);
 	color: var(--accent-semi-dark);
-	font-size: 0.75rem;
+	font-size: calc(var(--text-xs) * 0.9);
 	font-weight: 700;
 
 	&::before {
@@ -1381,19 +1381,19 @@ body .ms-ai__link {
 .ms-l4__quote {
 	display: flex;
 	flex-direction: column;
-	gap: 0.625rem;
+	gap: calc(var(--space-xs) * 0.75);
 	margin: 0;
-	padding: 1.125rem 0 0 3.5rem;
+	padding: var(--space-s) 0 0 calc(var(--space-xl) * 0.85);
 	border-block-start: 1px solid var(--base-light);
 	position: relative;
 
 	&::before {
 		content: "\201C";
 		position: absolute;
-		inset: 1rem auto auto 0;
+		inset: calc(var(--space-xs) * 1.2) auto auto 0;
 		color: var(--primary);
 		font-family: "Instrument Serif", serif;
-		font-size: 4rem;
+		font-size: calc(var(--h4) * 3.2);
 		line-height: 0.8;
 	}
 }
@@ -1408,7 +1408,7 @@ body .ms-ai__link {
 	& p {
 		color: var(--base);
 		font-family: "Instrument Serif", serif;
-		font-size: 1.375rem;
+		font-size: calc(var(--h4) * 1.1);
 		line-height: 1.32;
 	}
 }
@@ -1416,7 +1416,7 @@ body .ms-ai__link {
 .ms-l4__quote-by {
 	display: block;
 	color: var(--base-semi-dark);
-	font-size: 0.8125rem;
+	font-size: calc(var(--text-xs) * 0.95);
 
 	& strong {
 		color: var(--base);
@@ -1428,9 +1428,9 @@ body .ms-download {
 	grid-template-columns: 2.125rem auto 1rem;
 	align-items: center;
 	align-self: flex-start;
-	column-gap: 0.75rem;
-	padding: 0.5rem 1.125rem 0.5rem 0.5rem;
-	border-radius: 999px;
+	column-gap: var(--space-xs);
+	padding: calc(var(--space-xs) * 0.6) var(--space-s) calc(var(--space-xs) * 0.6) calc(var(--space-xs) * 0.6);
+	border-radius: var(--radius-circle);
 	background: var(--base);
 	color: var(--white);
 	text-decoration: none;
@@ -1449,11 +1449,11 @@ body .ms-download {
 		content: "";
 		position: absolute;
 		inset-block-start: 50%;
-		inset-inline-start: 0.5rem;
+		inset-inline-start: calc(var(--space-xs) * 0.6);
 		z-index: -1;
 		inline-size: 2.125rem;
 		aspect-ratio: 1;
-		border-radius: 999px;
+		border-radius: var(--radius-circle);
 		background: oklch(1 0 0 / 0.12);
 		translate: 0 -50%;
 	}
@@ -1466,7 +1466,7 @@ body .ms-download {
 }
 
 .ms-download__label {
-	font-size: 0.875rem;
+	font-size: calc(var(--text-s) * 0.95);
 	font-weight: 700;
 	line-height: 1.3;
 }
@@ -1475,7 +1475,7 @@ body .ms-download {
 	grid-column: 2;
 	color: oklch(1 0 0 / 0.6);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.625rem;
+	font-size: calc(var(--text-xs) * 0.75);
 	line-height: 1.2;
 }
 
@@ -1483,8 +1483,8 @@ body .ms-download {
 .ms-quals__row {
 	display: grid;
 	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.15fr) minmax(0, 1fr);
-	gap: 1.25rem;
-	margin-block-start: 1.25rem;
+	gap: var(--space-s);
+	margin-block-start: var(--space-s);
 }
 
 .ms-fac,
@@ -1492,9 +1492,9 @@ body .ms-download {
 .ms-off {
 	display: flex;
 	flex-direction: column;
-	gap: 0.875rem;
-	padding: 1.75rem;
-	border-radius: 28px;
+	gap: var(--space-xs);
+	padding: var(--space-m);
+	border-radius: calc(var(--radius) * 5.5);
 	background: var(--white);
 	box-shadow:
 		inset 0 2px 2px var(--white),
@@ -1510,8 +1510,8 @@ body .ms-download {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1rem;
-	margin-block-end: 0.375rem;
+	gap: calc(var(--space-xs) * 1.2);
+	margin-block-end: calc(var(--space-xs) * 0.45);
 }
 
 .ms-fac__icon {
@@ -1519,7 +1519,7 @@ body .ms-download {
 	place-items: center;
 	inline-size: 2.75rem;
 	aspect-ratio: 1;
-	border-radius: 12px;
+	border-radius: calc(var(--radius) * 2.5);
 	background: oklch(from var(--primary) l c h / 0.08);
 	color: var(--primary);
 
@@ -1531,7 +1531,7 @@ body .ms-download {
 .ms-fac__meta {
 	color: var(--base-semi-dark);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
@@ -1540,7 +1540,7 @@ body .ms-download {
 .ms-courses__title {
 	margin: 0;
 	color: var(--base);
-	font-size: 1.5rem;
+	font-size: calc(var(--h4) * 1.2);
 	letter-spacing: -0.01em;
 	line-height: 1.25;
 }
@@ -1548,15 +1548,15 @@ body .ms-download {
 .ms-fac__text,
 .ms-courses__text {
 	color: var(--base-semi-dark);
-	font-size: 0.9375rem;
+	font-size: calc(var(--text-s) * 1.05);
 	line-height: 1.55;
 }
 
 .ms-fac__projects {
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
-	margin: 0.5rem 0 0;
+	gap: calc(var(--space-xs) * 0.6);
+	margin: calc(var(--space-xs) * 0.6) 0 0;
 	padding: 0;
 	list-style: none;
 }
@@ -1564,12 +1564,12 @@ body .ms-download {
 .ms-fac__project {
 	display: flex;
 	align-items: center;
-	gap: 0.75rem;
+	gap: var(--space-xs);
 	margin: 0;
-	padding: 0.625rem 0.75rem;
-	border-radius: 14px;
+	padding: calc(var(--space-xs) * 0.75) var(--space-xs);
+	border-radius: calc(var(--radius) * 3);
 	background: oklch(0.975 0.003 260);
-	font-size: 0.9375rem;
+	font-size: calc(var(--text-s) * 1.05);
 
 	& strong {
 		flex: 1;
@@ -1583,11 +1583,11 @@ body .ms-download {
 	flex-shrink: 0;
 	inline-size: 1.75rem;
 	aspect-ratio: 1;
-	border-radius: 8px;
+	border-radius: calc(var(--radius) * 1.5);
 	background: var(--primary);
 	color: var(--white);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	font-weight: 600;
 }
 
@@ -1597,7 +1597,7 @@ body .ms-download {
 .ms-fac__tech {
 	color: var(--base-semi-dark);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	text-align: end;
 }
 
@@ -1605,22 +1605,22 @@ body .ms-download {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: calc(var(--space-xs) * 1.2);
 }
 
 .ms-courses__count {
 	color: var(--primary);
-	font-size: 3rem;
+	font-size: calc(var(--h4) * 2.4);
 	font-weight: 700;
 	letter-spacing: -0.03em;
 	line-height: 0.9;
 }
 
 .ms-courses__label {
-	margin: 0.25rem 0 -0.375rem;
+	margin: calc(var(--space-xs) * 0.3) 0 calc(var(--space-xs) * -0.45);
 	color: var(--base-semi-dark);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.625rem;
+	font-size: calc(var(--text-xs) * 0.75);
 	font-weight: 400;
 	letter-spacing: 0.1em;
 	line-height: 1.3;
@@ -1630,7 +1630,7 @@ body .ms-download {
 .ms-courses__list {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.375rem;
+	gap: calc(var(--space-xs) * 0.45);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1639,11 +1639,11 @@ body .ms-download {
 .ms-courses__chip {
 	--_c: oklch(0.55 0.15 300);
 	margin: 0;
-	padding: 0.3125rem 0.625rem;
-	border-radius: 8px;
+	padding: calc(var(--space-xs) * 0.4) calc(var(--space-xs) * 0.75);
+	border-radius: calc(var(--radius) * 1.5);
 	background: oklch(from var(--_c) 0.95 calc(c * 0.3) h);
 	color: oklch(from var(--_c) 0.42 c h);
-	font-size: 0.8125rem;
+	font-size: calc(var(--text-xs) * 0.95);
 	font-weight: 700;
 	line-height: 1.3;
 }
@@ -1666,7 +1666,7 @@ body .ms-download {
 
 .ms-off__ball {
 	position: absolute;
-	inset: -1.5rem -1.5rem auto auto;
+	inset: calc(var(--space-s) * -1.2) calc(var(--space-s) * -1.2) auto auto;
 	color: var(--primary);
 	rotate: 20deg;
 	transition: rotate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1683,7 +1683,7 @@ body .ms-download {
 .ms-off__eyebrow {
 	color: oklch(0.85 0.1 160);
 	font-family: "JetBrains Mono", monospace;
-	font-size: 0.6875rem;
+	font-size: calc(var(--text-xs) * 0.8);
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
 }
@@ -1691,7 +1691,7 @@ body .ms-download {
 .ms-off__title {
 	margin: 0;
 	color: var(--white);
-	font-size: 1.5rem;
+	font-size: calc(var(--h4) * 1.2);
 	letter-spacing: -0.01em;
 	line-height: 1.25;
 }
@@ -1705,7 +1705,7 @@ body .ms-download {
 
 .ms-off__text {
 	color: oklch(1 0 0 / 0.75);
-	font-size: 0.9375rem;
+	font-size: calc(var(--text-s) * 1.05);
 }
 
 /* ---------- Responsive ---------- */
@@ -1737,7 +1737,7 @@ body .ms-download {
 
 	.ms-journey > .ms-journey__inner {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 2.5rem;
+		gap: var(--space-l);
 	}
 
 	.ms-journey__lead {
@@ -1750,7 +1750,7 @@ body .ms-download {
 
 	.ms-l4 {
 		grid-template-columns: minmax(0, 1fr);
-		padding: 1rem 1rem 0.5rem;
+		padding: calc(var(--space-s) * 0.85) calc(var(--space-s) * 0.85) calc(var(--space-xs) * 0.6);
 	}
 
 	.ms-l4__art {
@@ -1758,7 +1758,7 @@ body .ms-download {
 	}
 
 	.ms-l4__body {
-		padding: 0.5rem 0.75rem 1.25rem;
+		padding: calc(var(--space-xs) * 0.6) var(--space-xs) var(--space-s);
 	}
 }
 
@@ -1767,7 +1767,7 @@ body .ms-download {
 	.ms-pinboard {
 		block-size: auto;
 		max-inline-size: 32rem;
-		padding-block: 1.25rem 7rem;
+		padding-block: var(--space-s) calc(var(--space-xxl) * 1.6);
 
 		& .home-about__frame {
 			position: relative;
@@ -1776,11 +1776,11 @@ body .ms-download {
 			block-size: auto;
 			aspect-ratio: 4 / 3.5;
 			translate: none;
-			border-radius: 24px;
+			border-radius: calc(var(--radius) * 5);
 		}
 
 		& .home-about__signature {
-			font-size: 2rem;
+			font-size: var(--text-xxl);
 		}
 
 		/* Home hides these on small screens; this page has room for them */
@@ -1794,12 +1794,12 @@ body .ms-download {
 
 		/* Location shrinks to a pill */
 		& .about-card--location {
-			inset: 0 auto auto -0.25rem;
+			inset: 0 auto auto calc(var(--space-xs) * -0.3);
 			inline-size: auto;
 			flex-direction: row;
 			align-items: center;
-			padding: 0.5rem 0.875rem 0.5rem 0.625rem;
-			border-radius: 999px;
+			padding: calc(var(--space-xs) * 0.6) var(--space-xs) calc(var(--space-xs) * 0.6) calc(var(--space-xs) * 0.75);
+			border-radius: var(--radius-circle);
 			rotate: -2deg;
 
 			& :is(.about-card__eyebrow, .about-card__meta) {
@@ -1820,21 +1820,21 @@ body .ms-download {
 			}
 
 			& .about-card__title {
-				font-size: 0.8125rem;
+				font-size: var(--text-xs);
 			}
 		}
 
 		& .about-card--award {
-			inset: -0.25rem -0.25rem auto auto;
+			inset: calc(var(--space-xs) * -0.3) calc(var(--space-xs) * -0.3) auto auto;
 			inline-size: 9.75rem;
 			align-items: flex-start;
-			padding: 0.75rem;
+			padding: var(--space-xs);
 			text-align: start;
 			rotate: 3deg;
 
 			& .about-card__badge {
 				inline-size: 2.25rem;
-				margin-block-end: 0.25rem;
+				margin-block-end: calc(var(--space-xs) * 0.3);
 
 				&::before {
 					inline-size: 1.125rem;
@@ -1842,7 +1842,7 @@ body .ms-download {
 			}
 
 			& .about-card__title {
-				font-size: 0.8125rem;
+				font-size: var(--text-xs);
 			}
 
 			& .about-card__meta {
@@ -1851,17 +1851,17 @@ body .ms-download {
 		}
 
 		& .about-stats {
-			inset: auto auto 4.75rem -0.25rem;
+			inset: auto auto 4.75rem calc(var(--space-xs) * -0.3);
 			rotate: -2deg;
 		}
 
 		& .about-chip--eye {
-			inset: auto 0.25rem 2rem auto;
+			inset: auto calc(var(--space-xs) * 0.3) var(--space-l) auto;
 			rotate: -2deg;
 		}
 
 		& .about-chip--rugby {
-			inset: auto auto -0.25rem 0;
+			inset: auto auto calc(var(--space-xs) * -0.3) 0;
 			rotate: 2deg;
 		}
 	}
@@ -1873,46 +1873,46 @@ body .ms-download {
 	}
 
 	.ms-hero > .ms-hero__inner {
-		gap: 2.5rem;
+		gap: calc(var(--space-l) * 1.15);
 	}
 
 	.ms-hero__lead {
-		font-size: 1.0625rem;
+		font-size: calc(var(--text-m) * 1.05);
 	}
 
 	.ms-trait {
-		padding: 1.5rem;
+		padding: var(--space-m);
 	}
 
 	.journey--full {
 		&::before,
 		&::after {
-			inset-inline-start: calc(2.75rem + 0.625rem + 0.625rem - 1px);
+			inset-inline-start: calc(var(--space-xl) + calc(var(--space-xs) * 0.75) + calc(var(--space-xs) * 0.75) - 1px);
 		}
 
 		& .journey__item {
 			grid-template-columns: 2.75rem 1.25rem minmax(0, 1fr);
-			gap: 0 0.625rem;
+			gap: 0 calc(var(--space-xs) * 0.75);
 		}
 
 		& .journey__year {
-			font-size: 1.125rem;
-			padding-block-start: 1.25rem;
+			font-size: calc(var(--text-m) * 1.1);
+			padding-block-start: var(--space-s);
 		}
 
 		& .journey__card {
 			grid-template-columns: minmax(0, 1fr);
-			padding: 1rem;
+			padding: calc(var(--space-s) * 0.85);
 
 			&::before {
 				grid-row: auto;
 				justify-self: start;
-				margin: 0.5rem 0 0.25rem 0.5rem;
+				margin: calc(var(--space-xs) * 0.6) 0 calc(var(--space-xs) * 0.3) calc(var(--space-xs) * 0.6);
 			}
 
 			&::after {
-				inset-block-start: 1rem;
-				inset-inline-start: 1rem;
+				inset-block-start: calc(var(--space-s) * 0.85);
+				inset-inline-start: calc(var(--space-s) * 0.85);
 			}
 
 			& > * {
@@ -1921,11 +1921,11 @@ body .ms-download {
 		}
 
 		& .journey__item--current .journey__card {
-			padding: 1rem;
+			padding: calc(var(--space-s) * 0.85);
 
 			&::after {
-				inset-block-start: 1rem;
-				inset-inline-start: 1rem;
+				inset-block-start: calc(var(--space-s) * 0.85);
+				inset-inline-start: calc(var(--space-s) * 0.85);
 			}
 		}
 
@@ -1937,13 +1937,13 @@ body .ms-download {
 			grid-column: 1;
 			grid-row: auto;
 			justify-self: start;
-			margin-block-start: 0.25rem;
+			margin-block-start: calc(var(--space-xs) * 0.3);
 		}
 	}
 
 	.ms-stack__panel {
-		padding: 1.75rem 1.25rem;
-		border-radius: 24px;
+		padding: var(--space-m) var(--space-s);
+		border-radius: calc(var(--radius) * 5);
 	}
 
 	.ms-ai {
@@ -1960,10 +1960,10 @@ body .ms-download {
 	}
 
 	.ms-l4__quote {
-		padding-inline-start: 2.5rem;
+		padding-inline-start: calc(var(--space-l) * 1.15);
 
 		&::before {
-			font-size: 3rem;
+			font-size: calc(var(--h1) * 1.4);
 		}
 	}
 
@@ -1974,7 +1974,7 @@ body .ms-download {
 	.ms-fac,
 	.ms-courses,
 	.ms-off {
-		padding: 1.5rem;
+		padding: var(--space-m);
 	}
 
 	.ms-fac__project {
@@ -1982,7 +1982,7 @@ body .ms-download {
 
 		& .ms-fac__tech {
 			flex-basis: 100%;
-			padding-inline-start: 2.5rem;
+			padding-inline-start: calc(var(--space-l) * 1.15);
 			text-align: start;
 		}
 	}
