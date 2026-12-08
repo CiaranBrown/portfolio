@@ -13,6 +13,7 @@ define( 'PORTFOLIO_URI', get_stylesheet_directory_uri() );
 
 require_once PORTFOLIO_DIR . '/inc/post-types.php';
 require_once PORTFOLIO_DIR . '/inc/acf.php';
+require_once PORTFOLIO_DIR . '/inc/images.php';
 
 /**
  * Enqueue component styles and scripts on the front end only.
