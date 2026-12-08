@@ -36,8 +36,8 @@
 		inline-size: 100%;
 		max-inline-size: var(--content-width);
 		margin-inline: auto;
-		padding-block: var(--space-2xs);
-		padding-inline: var(--space-s) var(--space-2xs);
+		padding-block: calc(var(--space-xs) * 0.75);
+		padding-inline: var(--space-s) calc(var(--space-xs) * 0.75);
 		border: 1px solid var(--white);
 		border-radius: var(--radius-circle);
 		background: oklch(from var(--white) l c h / 0.67);
@@ -91,7 +91,7 @@
 		transition: background-color 0.2s ease-out, opacity 0.2s ease-out;
 
 		&[aria-current="page"] {
-			background: var(--_nav-active, color-mix(in oklch, var(--base-light) 45%, var(--white)));
+			background: color-mix(in oklch, var(--base-light) 45%, var(--white));
 		}
 
 		&:hover,

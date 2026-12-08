@@ -80,7 +80,7 @@
 	}
 
 	& span {
-		color: var(--base-medium, var(--base-semi-dark));
+		color: var(--base-semi-dark);
 		font-weight: 400;
 	}
 }
@@ -555,7 +555,7 @@
 	justify-content: space-between;
 	gap: calc(var(--space-xs) * 1.2);
 	padding-block: var(--space-xs);
-	color: var(--base-medium, var(--base-semi-dark));
+	color: var(--base-semi-dark);
 	font-size: calc(var(--text-xs) * 0.95);
 
 	& + & {

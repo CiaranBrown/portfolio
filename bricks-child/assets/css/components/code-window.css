@@ -50,7 +50,7 @@
 .code-window__status {
 	display: flex;
 	justify-content: space-between;
-	padding: var(--space-2xs) var(--space-s);
+	padding: calc(var(--space-xs) * 0.6) var(--space-s);
 	border-block-start: 1px solid rgb(255 255 255 / 0.06);
 	font-size: var(--text-xs);
 }
