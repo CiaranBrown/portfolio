@@ -206,6 +206,14 @@
 	}
 }
 
+/* Automatic.css's on-visible rule ([class*="on-visible--"]) outranks .pf-row
+   and only animates opacity and translate. Restate it with the hover timing. */
+.pf-list .pf-row[class*="on-visible--"] {
+	transition-property: opacity, translate, box-shadow;
+	transition-duration: 0.7s, 0.6s, 0.6s;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.22, 1, 0.36, 1), ease-out;
+}
+
 .pf-row__media {
 	position: relative;
 	overflow: hidden;
