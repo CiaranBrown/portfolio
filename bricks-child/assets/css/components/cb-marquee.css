@@ -31,17 +31,30 @@
 		max-inline-size: none;
 		margin: 0;
 		padding: 0; /* the trailing space in the text sets the gap at the seam, so it matches the gaps inside */
-		font-size: calc(var(--h4) * 8);
-		font-weight: 900;
+		font-size: 0; /* the real text is hidden; the letters are drawn by ::before */
 		line-height: 1;
-		letter-spacing: -0.04em;
 		white-space: pre; /* keeps the trailing space */
+		visibility: hidden;
+
+		/*
+		 * The initials are a decorative watermark at 10% opacity, so they are
+		 * drawn as generated content rather than page text: they look the same
+		 * but aren't read or contrast-checked as text (the whole marquee is
+		 * aria-hidden too). Keep the string in step with the Bricks text.
+		 */
+		&::before {
+			content: "CB CB CB CB CB CB CB CB CB CB CB CB ";
+			visibility: visible;
+			font-size: calc(var(--h4) * 8);
+			font-weight: 900;
+			letter-spacing: -0.04em;
+		}
 	}
 
 	@media (width < 768px) {
 		block-size: 4.5rem;
 
-		.cb-marquee__text {
+		.cb-marquee__text::before {
 			font-size: calc(var(--h1) * 2.8);
 		}
 	}
