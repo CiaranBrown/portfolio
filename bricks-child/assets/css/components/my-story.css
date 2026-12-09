@@ -26,10 +26,6 @@
 }
 
 /* Eyebrow without a number */
-.ms-eyebrow--plain {
-	padding-inline-start: var(--space-xs);
-}
-
 /* ---------- Hero ---------- */
 
 .ms-hero {
@@ -235,7 +231,6 @@
 		0 0 0 1px var(--base-light),
 		0 24px 48px -24px oklch(from var(--primary) 0.2 c h / 0.1);
 	counter-increment: ms-trait;
-	transition: box-shadow 0.4s ease;
 
 	& p {
 		margin: 0;
@@ -265,6 +260,13 @@
 		mask-image: linear-gradient(to top, black 35%, transparent);
 		pointer-events: none;
 	}
+}
+
+/* ACSS's reveal rule sets transition-property (and loads later), so outrank it and list all three */
+.ms-traits > .ms-trait[class*="on-visible--"] {
+	transition-property: opacity, translate, box-shadow;
+	transition-duration: 0.7s, 0.7s, 0.7s;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
@@ -727,14 +729,14 @@
 .ms-then__art {
 	position: relative;
 	flex-shrink: 0;
-	block-size: 10.625rem;
+	block-size: 8.5rem;
 	background: var(--_pattern), var(--_paper);
 	color: var(--_ink);
 }
 
 .ms-then__dates {
 	position: absolute;
-	inset: calc(var(--space-s) * 1.2) auto auto calc(var(--space-s) * 1.2);
+	inset: var(--space-s) auto auto var(--space-m);
 	padding: calc(var(--space-xs) * 0.3) calc(var(--space-xs) * 0.75);
 	border-radius: var(--radius-circle);
 	background: var(--white);
@@ -745,36 +747,33 @@
 	text-transform: uppercase;
 }
 
+/* Icon tile sits across the band's bottom edge */
 .ms-then__icon {
 	position: absolute;
-	inset: calc(var(--space-m) * 1.15) var(--space-m) auto auto;
+	inset: auto auto -2.25rem var(--space-m);
+	z-index: 1;
 	display: grid;
 	place-items: center;
-	inline-size: 6.25rem;
+	inline-size: 4.5rem;
 	aspect-ratio: 1;
-	border-radius: calc(var(--radius) * 6);
+	border-radius: calc(var(--radius) * 4.5);
 	background: var(--white);
-	box-shadow: 0 20px 34px -16px oklch(from var(--_ink) l c h / 0.35);
-	rotate: 6deg;
-	transition: rotate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+	box-shadow:
+		0 0 0 4px var(--white),
+		0 0 0 5px oklch(from var(--_ink) l c h / 0.12),
+		0 16px 28px -14px oklch(from var(--_ink) l c h / 0.45);
 
 	&::before {
-		inline-size: 2.875rem;
+		inline-size: 2rem;
 	}
-}
-
-.ms-then--wood .ms-then__icon { rotate: -5deg; }
-.ms-then--pitch .ms-then__icon { rotate: 5deg; }
-
-@media (hover: hover) {
-	.ms-then:hover .ms-then__icon { rotate: 0deg; }
 }
 
 .ms-then__then {
 	position: absolute;
-	inset: auto auto var(--space-s) calc(var(--space-s) * 1.2);
+	inset: auto var(--space-m) var(--space-xs) auto;
+	opacity: 0.85;
 	font-family: "Instrument Serif", serif;
-	font-size: calc(var(--h4) * 1.5);
+	font-size: calc(var(--h4) * 1.8);
 	font-style: italic;
 	line-height: 1;
 }
@@ -783,7 +782,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: calc(var(--space-xs) * 0.75);
-	padding: calc(var(--space-s) * 1.2) calc(var(--space-m) * 0.85) calc(var(--space-xs) * 0.6);
+	padding: calc(2.25rem + var(--space-s)) var(--space-m) var(--space-s);
 }
 
 .ms-then__title {
@@ -800,46 +799,51 @@
 	line-height: 1.55;
 }
 
+/* What it became: a tinted panel at the foot of the card */
 .ms-then__now {
+	position: relative;
+	isolation: isolate;
 	display: grid;
-	grid-template-columns: 2rem auto;
+	grid-template-columns: 2.25rem auto;
 	align-items: center;
 	column-gap: var(--space-xs);
-	margin-block-start: auto !important;
-	padding: calc(var(--space-xs) * 1.2) calc(var(--space-m) * 0.85) var(--space-s);
-	border-block-start: 1px dashed var(--base-light);
-	color: var(--primary);
+	margin: auto var(--space-s) var(--space-s) !important;
+	padding: var(--space-xs) var(--space-s) var(--space-xs) var(--space-xs);
+	border-radius: calc(var(--radius) * 3.5);
+	background: oklch(from var(--primary) l c h / 0.06);
+	box-shadow: inset 0 0 0 1px oklch(from var(--primary) l c h / 0.1);
+	color: var(--base);
 	font-size: calc(var(--text-s) * 1.1);
 	font-weight: 700;
 	line-height: 1.25;
-	position: relative;
-	isolation: isolate;
 
-	/* Arrow (mask) on a round tile */
+	/* White arrow on a solid round tile */
 	&::before {
 		grid-row: 1 / span 2;
 		justify-self: center;
-		inline-size: 0.875rem;
+		inline-size: 0.95rem;
+		background-color: var(--white);
 	}
 
 	&::after {
 		content: "";
 		position: absolute;
 		inset-block-start: 50%;
-		inset-inline-start: calc(var(--space-m) * 0.85);
+		inset-inline-start: var(--space-xs);
 		z-index: -1;
-		inline-size: 2rem;
+		inline-size: 2.25rem;
 		aspect-ratio: 1;
 		border-radius: var(--radius-circle);
-		background: oklch(from var(--primary) l c h / 0.08);
+		background: var(--primary);
+		box-shadow: 0 6px 12px -6px oklch(from var(--primary) l c h / 0.6);
 		translate: 0 -50%;
 	}
 
 	& span {
-		color: var(--base-semi-dark);
+		color: var(--primary);
 		font-family: "JetBrains Mono", monospace;
 		font-size: calc(var(--text-xs) * 0.75);
-		font-weight: 400;
+		font-weight: 600;
 		letter-spacing: 0.08em;
 		line-height: 1.2;
 		text-transform: uppercase;
@@ -1246,7 +1250,7 @@ body .ms-ai__link {
 
 .ms-l4 {
 	display: grid;
-	grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
 	gap: calc(var(--space-m) * 1.2);
 	padding: calc(var(--space-xs) * 1.2) calc(var(--space-m) * 1.2) calc(var(--space-xs) * 1.2) calc(var(--space-xs) * 1.2);
 	border-radius: calc(var(--radius) * 6.5);
@@ -1258,6 +1262,8 @@ body .ms-ai__link {
 }
 
 .ms-l4__art {
+	position: relative;
+	isolation: isolate;
 	display: grid;
 	place-items: center;
 	overflow: clip;
@@ -1267,31 +1273,48 @@ body .ms-ai__link {
 		radial-gradient(80% 60% at 50% 0%, oklch(1 0 0 / 0.22), transparent 70%),
 		radial-gradient(circle, oklch(1 0 0 / 0.12) 1px, transparent 1.2px) 0 0 / 18px 18px,
 		var(--primary);
+
+	/* Two loose sheets behind the certificate */
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 50% auto auto 50%;
+		z-index: -1;
+		inline-size: 14rem;
+		block-size: 17.5rem;
+		border-radius: calc(var(--radius) * 2.5);
+		background: oklch(1 0 0 / 0.14);
+		box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.22);
+		translate: -50% -50%;
+		rotate: 7deg;
+	}
+
+	&::after {
+		background: oklch(1 0 0 / 0.08);
+		rotate: -11deg;
+		scale: 0.96;
+	}
 }
 
 .ms-cert {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: calc(var(--space-xs) * 0.75);
-	inline-size: 11.5rem;
-	padding: var(--space-s) calc(var(--space-xs) * 1.2) var(--space-s);
+	gap: var(--space-xs);
+	inline-size: 14rem;
+	padding: var(--space-m) var(--space-s);
 	border-radius: calc(var(--radius) * 2.5);
-	background: var(--white);
-	box-shadow: 0 24px 40px -16px oklch(from var(--base) l c h / 0.45), 0 0 0 1px oklch(1 0 0 / 0.6);
-	rotate: -4deg;
+	background:
+		linear-gradient(var(--white), var(--white)) padding-box,
+		linear-gradient(160deg, oklch(0.9 0.04 85), oklch(0.98 0.01 85), oklch(0.88 0.05 85)) border-box;
+	border: 3px solid transparent;
+	box-shadow: 0 30px 50px -20px oklch(from var(--base) l c h / 0.5);
+	rotate: -3deg;
 	text-align: center;
-	transition: rotate 0.8s cubic-bezier(0.22, 1, 0.36, 1), scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 
 	& p {
 		margin: 0;
-	}
-}
-
-@media (hover: hover) {
-	.ms-l4:hover .ms-cert {
-		rotate: 0deg;
-		scale: 1.04;
 	}
 }
 
@@ -1300,7 +1323,7 @@ body .ms-ai__link {
 	border-block-end: 1px solid var(--base-light);
 	color: var(--base-semi-dark);
 	font-family: "JetBrains Mono", monospace;
-	font-size: calc(var(--text-xs) * 0.6);
+	font-size: calc(var(--text-xs) * 0.65);
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
 }
@@ -1308,7 +1331,7 @@ body .ms-ai__link {
 .ms-cert__name {
 	color: var(--base);
 	font-family: "Instrument Serif", serif;
-	font-size: calc(var(--text-m) * 1.2);
+	font-size: calc(var(--text-m) * 1.5);
 	font-style: italic;
 	line-height: 1.1;
 }
@@ -1322,7 +1345,8 @@ body .ms-ai__link {
 .ms-cert__seal {
 	display: grid;
 	place-items: center;
-	inline-size: 3.5rem;
+	margin-block-start: calc(var(--space-xs) * 0.5);
+	inline-size: 4rem;
 	aspect-ratio: 1;
 	border-radius: var(--radius-circle);
 	background: var(--accent-ultra-light);
@@ -1379,19 +1403,26 @@ body .ms-ai__link {
 .ms-grade {
 	display: flex;
 	align-items: center;
-	gap: var(--space-xs);
-	padding: var(--space-xs) calc(var(--space-xs) * 1.2);
-	border-radius: calc(var(--radius) * 3);
-	background: var(--accent-ultra-light);
-	box-shadow: inset 0 0 0 1px oklch(from var(--accent) l c h / 0.35);
+	gap: calc(var(--space-xs) * 1.1);
+	padding: calc(var(--space-xs) * 0.9) var(--space-s) calc(var(--space-xs) * 0.9) calc(var(--space-xs) * 0.9);
+	border-radius: calc(var(--radius) * 3.5);
+	background: linear-gradient(90deg, oklch(from var(--accent) l c h / 0.1), oklch(from var(--accent) l c h / 0) 70%), var(--white);
+	box-shadow: inset 0 0 0 1px var(--base-light);
 }
 
 .ms-grade__icon {
+	display: grid;
+	place-items: center;
 	flex-shrink: 0;
+	inline-size: 2.75rem;
+	aspect-ratio: 1;
+	border-radius: var(--radius-circle);
+	background: var(--white);
+	box-shadow: 0 0 0 1px oklch(from var(--accent) l c h / 0.3), 0 6px 12px -6px oklch(from var(--accent) l c h / 0.6);
 	color: var(--accent);
 
 	&::before {
-		inline-size: 1.625rem;
+		inline-size: 1.5rem;
 	}
 }
 
@@ -1415,20 +1446,6 @@ body .ms-ai__link {
 	line-height: 1.35;
 }
 
-.ms-grade__badge {
-	flex-shrink: 0;
-	padding: calc(var(--space-xs) * 0.45) calc(var(--space-xs) * 0.85);
-	border-radius: var(--radius-circle);
-	background: var(--accent-semi-dark);
-	color: var(--white);
-	font-family: "JetBrains Mono", monospace;
-	font-size: calc(var(--text-xs) * 0.75);
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	white-space: nowrap;
-}
-
 .ms-assess {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1450,15 +1467,6 @@ body .ms-ai__link {
 	background: var(--white);
 	box-shadow: 0 0 0 1px var(--base-light), 0 14px 24px -18px oklch(from var(--base) l c h / 0.25);
 	counter-increment: ms-assess;
-
-	&::after {
-		content: counter(ms-assess, decimal-leading-zero);
-		position: absolute;
-		inset: calc(var(--space-m) * 0.85) calc(var(--space-xs) * 1.2) auto auto;
-		color: var(--base-semi-dark);
-		font-family: "JetBrains Mono", monospace;
-		font-size: calc(var(--text-xs) * 0.75);
-	}
 }
 
 .ms-assess__icon {
@@ -1489,21 +1497,20 @@ body .ms-ai__link {
 	line-height: 1.45;
 }
 
+/* Result: a quiet tick in the corner; the grade is read out, not repeated on screen */
 .ms-assess__result {
-	display: inline-flex;
-	align-items: center;
-	align-self: flex-start;
-	gap: calc(var(--space-xs) * 0.4);
-	padding: calc(var(--space-xs) * 0.3) calc(var(--space-xs) * 0.7) calc(var(--space-xs) * 0.3) calc(var(--space-xs) * 0.4);
+	position: absolute;
+	inset: calc(var(--space-xs) * 1.2) calc(var(--space-xs) * 1.2) auto auto;
+	display: grid;
+	place-items: center;
+	inline-size: 1.75rem;
+	aspect-ratio: 1;
 	border-radius: var(--radius-circle);
 	background: var(--accent-ultra-light);
-	color: var(--accent-semi-dark);
-	font-size: calc(var(--text-xs) * 0.9);
-	font-weight: 700;
+	color: var(--accent);
 
 	&::before {
-		inline-size: 0.875rem;
-		color: var(--accent);
+		inline-size: 1.05rem;
 	}
 }
 
@@ -1647,7 +1654,9 @@ body .ms-download {
 	gap: var(--space-xs);
 	padding: var(--space-m);
 	border-radius: calc(var(--radius) * 5.5);
-	background: var(--white);
+	background:
+		radial-gradient(60% 40% at 100% 0%, oklch(from var(--primary) l c h / 0.06), transparent 70%),
+		var(--white);
 	box-shadow:
 		inset 0 2px 2px var(--white),
 		0 0 0 1px var(--base-light),
@@ -1681,6 +1690,9 @@ body .ms-download {
 }
 
 .ms-fac__meta {
+	padding: calc(var(--space-xs) * 0.35) calc(var(--space-xs) * 0.8);
+	border-radius: var(--radius-circle);
+	background: oklch(from var(--base) l c h / 0.04);
 	color: var(--base-semi-dark);
 	font-family: "JetBrains Mono", monospace;
 	font-size: calc(var(--text-xs) * 0.8);
@@ -1705,41 +1717,61 @@ body .ms-download {
 }
 
 .ms-fac__projects {
+	position: relative;
 	display: flex;
 	flex-direction: column;
-	gap: calc(var(--space-xs) * 0.6);
+	gap: calc(var(--space-xs) * 0.4);
 	margin: calc(var(--space-xs) * 0.6) 0 0;
-	padding: 0;
+	padding: var(--space-xs) 0;
 	list-style: none;
+
+	/* The line that joins the three projects */
+	&::before {
+		content: "";
+		position: absolute;
+		inset: calc(var(--space-xs) + 1rem) auto calc(var(--space-xs) + 1.5rem) calc(var(--space-xs) + 0.875rem - 1px);
+		inline-size: 2px;
+		border-radius: 2px;
+		background: linear-gradient(var(--primary), var(--base) 50%, var(--accent-semi-dark));
+		opacity: 0.35;
+	}
 }
 
 .ms-fac__project {
-	display: flex;
+	display: grid;
+	grid-template-columns: 1.75rem minmax(0, 1fr);
 	align-items: center;
-	gap: var(--space-xs);
+	column-gap: var(--space-xs);
+	row-gap: 0.125rem;
 	margin: 0;
-	padding: calc(var(--space-xs) * 0.75) var(--space-xs);
-	border-radius: calc(var(--radius) * 3);
-	background: oklch(0.975 0.003 260);
+	padding: calc(var(--space-xs) * 0.6) var(--space-xs);
+	border-radius: calc(var(--radius) * 2.5);
 	font-size: calc(var(--text-s) * 1.05);
 
 	& strong {
-		flex: 1;
 		color: var(--base);
+		line-height: 1.3;
+	}
+
+	&:nth-child(odd) {
+		background: oklch(0.975 0.003 260);
 	}
 }
 
 .ms-fac__num {
+	position: relative;
+	z-index: 1;
 	display: grid;
+	grid-row: 1 / span 2;
 	place-items: center;
-	flex-shrink: 0;
 	inline-size: 1.75rem;
 	aspect-ratio: 1;
-	border-radius: calc(var(--radius) * 1.5);
+	border-radius: var(--radius-circle);
 	background: var(--primary);
+	box-shadow: 0 0 0 3px var(--white);
 	color: var(--white);
 	font-family: "JetBrains Mono", monospace;
-	font-size: calc(var(--text-xs) * 0.8);
+	font-size: calc(var(--text-xs) * 0.75);
 	font-weight: 600;
 }
 
@@ -1747,10 +1779,10 @@ body .ms-download {
 .ms-fac__project--3 .ms-fac__num { background: var(--accent-semi-dark); }
 
 .ms-fac__tech {
+	grid-column: 2;
 	color: var(--base-semi-dark);
 	font-family: "JetBrains Mono", monospace;
 	font-size: calc(var(--text-xs) * 0.8);
-	text-align: end;
 }
 
 .ms-courses__head {
@@ -1761,11 +1793,41 @@ body .ms-download {
 }
 
 .ms-courses__count {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: calc(var(--space-xs) * 0.5) calc(var(--space-xs) * 0.9);
+	border-radius: calc(var(--radius) * 3);
+	background: oklch(from var(--primary) l c h / 0.07);
 	color: var(--primary);
-	font-size: calc(var(--h4) * 2.4);
+	font-size: calc(var(--h4) * 2);
 	font-weight: 700;
 	letter-spacing: -0.03em;
-	line-height: 0.9;
+	line-height: 1;
+
+	&::after {
+		content: "courses" / "";
+		font-family: "JetBrains Mono", monospace;
+		font-size: calc(var(--text-xs) * 0.6);
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+}
+
+/* One segment per course, coloured by topic: 1 Udemy, 4 JS, 3 TS, 1 SQL */
+.ms-courses__text::after {
+	content: "";
+	display: block;
+	block-size: 0.5rem;
+	margin-block-start: var(--space-xs);
+	border-radius: var(--radius-circle);
+	background: linear-gradient(90deg,
+		oklch(0.55 0.15 300) 0 11.11%,
+		oklch(0.72 0.13 85) 0 55.55%,
+		var(--primary) 0 88.88%,
+		oklch(0.55 0.12 160) 0);
+	mask: repeating-linear-gradient(90deg, #000 0 calc(100% / 9 - 3px), transparent 0 calc(100% / 9));
 }
 
 .ms-courses__label {
@@ -1790,6 +1852,9 @@ body .ms-download {
 
 .ms-courses__chip {
 	--_c: oklch(0.55 0.15 300);
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--space-xs) * 0.45);
 	margin: 0;
 	padding: calc(var(--space-xs) * 0.4) calc(var(--space-xs) * 0.75);
 	border-radius: calc(var(--radius) * 1.5);
@@ -1798,6 +1863,14 @@ body .ms-download {
 	font-size: calc(var(--text-xs) * 0.95);
 	font-weight: 700;
 	line-height: 1.3;
+}
+
+.ms-courses__chip::before {
+	content: "";
+	inline-size: 0.4rem;
+	aspect-ratio: 1;
+	border-radius: var(--radius-circle);
+	background: oklch(from var(--_c) 0.6 c h);
 }
 
 .ms-courses__chip--js { --_c: oklch(0.6 0.12 85); }
@@ -1937,7 +2010,8 @@ body .ms-download {
 	}
 
 	.ms-l4__art {
-		min-block-size: 16rem;
+		min-block-size: 0;
+		padding-block: var(--space-l);
 	}
 
 	.ms-l4__body {
@@ -2161,20 +2235,9 @@ body .ms-download {
 		padding: var(--space-m);
 	}
 
-	.ms-fac__project {
-		flex-wrap: wrap;
-
-		& .ms-fac__tech {
-			flex-basis: 100%;
-			padding-inline-start: calc(var(--space-l) * 1.15);
-			text-align: start;
-		}
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.ms-then__icon,
-	.ms-cert,
 	.ms-off__ball,
 	.ms-ai__link,
 	.ms-download {

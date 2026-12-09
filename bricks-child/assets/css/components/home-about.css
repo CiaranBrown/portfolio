@@ -394,7 +394,6 @@
 	background: var(--white);
 	position: relative;
 	isolation: isolate;
-	transition: border-color 0.2s ease-out, translate 0.2s ease-out, box-shadow 0.2s ease-out;
 
 	/* Icon (mask, see icons.css) centred in its column... */
 	/* Icon and tile at the top of the card, so they line up with the first line on taller cards */
@@ -477,14 +476,6 @@
 @keyframes journey-dot {
 	from { scale: 0.2; }
 	70% { scale: 1.3; }
-}
-
-@media (hover: hover) {
-	.journey__card:hover {
-		border-color: oklch(from var(--primary) l c h / 0.35);
-		box-shadow: 0 12px 24px -16px oklch(from var(--primary) l c h / 0.4);
-		translate: 4px 0;
-	}
 }
 
 /* Current role: highlighted */

@@ -200,3 +200,22 @@
 		animation: none !important; /* overrides the hover animation */
 	}
 }
+
+/* Legal links in the bottom bar */
+.site-footer__legal .site-footer__policies {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--space-xs) * 0.4) var(--space-s);
+	margin: 0;
+
+	& a {
+		color: oklch(1 0 0 / 0.7);
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--white);
+			text-decoration: underline;
+		}
+	}
+}
