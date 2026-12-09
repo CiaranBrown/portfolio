@@ -81,10 +81,10 @@
 
 /*
  * Motion on hover and keyboard focus, for links and buttons only.
- * Arrows travel the way they point, fade out and come back in from the other
- * side (--_gx / --_gy give the direction). Other icons lift a little; download
- * dips. The new-tab arrow Automatic.css adds after external links does the same
- * as an up-right arrow.
+ * Only arrows move: they travel the way they point, fade out and come back in
+ * from the other side (--_gx / --_gy give the direction). The new-tab arrow
+ * Automatic.css adds after external links does the same as an up-right arrow.
+ * Other icons (email, download, copy...) stay still.
  */
 [data-glyph="arrow-right"] { --_gx: 1; --_gy: 0; }
 [data-glyph="arrow-down"] { --_gx: 0; --_gy: 1; }
@@ -99,19 +99,6 @@ a[target="_blank"]:is(:hover, :focus-visible)::after {
 a[target="_blank"]::after {
 	--_gx: 1;
 	--_gy: -1;
-}
-
-:is(a, button)[data-glyph]:not([data-glyph^="arrow-"])::before {
-	transition: translate 0.3s var(--ease-snappy, ease-out);
-}
-
-:is(a, button)[data-glyph]:not([data-glyph^="arrow-"]):is(:hover, :focus-visible)::before {
-	translate: 0 -0.15em;
-}
-
-/* doubled attribute: outranks the lift rule above */
-:is(a, button)[data-glyph="download"][data-glyph]:not([data-glyph^="arrow-"]):is(:hover, :focus-visible)::before {
-	translate: 0 0.15em;
 }
 
 @keyframes glyph-through {
@@ -130,7 +117,5 @@ a[target="_blank"]::after {
 	:is(a, button)[data-glyph]::before,
 	a[target="_blank"]::after {
 		animation: none !important;
-		transition: none;
-		translate: none;
 	}
 }
