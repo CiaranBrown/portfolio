@@ -22,6 +22,11 @@
 	&[data-glyph]::before {
 		inline-size: 1.125em;
 	}
+
+	/* The logo leaves more empty space in its box than the other icons. */
+	&[data-glyph="github-logo"]::before {
+		inline-size: 1.35em;
+	}
 }
 
 .cta-primary {
