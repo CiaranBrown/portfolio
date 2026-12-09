@@ -168,7 +168,7 @@
 
 /* ---------------------------------------------------------- where next */
 .nf-next {
-	padding: var(--space-l) var(--gutter) var(--space-xxl);
+	padding: var(--space-l) var(--gutter) 0; /* the contact panel below brings its own top spacing */
 }
 
 .nf-next > .nf-next__inner {
