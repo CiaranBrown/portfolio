@@ -411,7 +411,7 @@
 
 @media (width < 992px) {
 	.legal > .legal__inner {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 		gap: var(--space-m);
 	}
 

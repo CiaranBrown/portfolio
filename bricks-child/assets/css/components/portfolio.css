@@ -613,7 +613,7 @@
 /* One panel split into three, like the results strip above */
 .pf-also__nums {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: var(--grid-3);
 	margin: auto 0 0;
 	padding: 0;
 	overflow: hidden;
@@ -741,7 +741,7 @@
 @media (width < 1100px) {
 	.pf-row,
 	.pf-row:nth-child(even) {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 		gap: 0;
 		padding: var(--space-xs) var(--space-xs) calc(var(--space-s) * 0.85);
 
@@ -758,7 +758,7 @@
 @media (width < 992px) {
 	.pf-hero > .pf-hero__inner,
 	.pf-more > .pf-more__inner {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.pf-hero > .pf-hero__inner {
@@ -769,7 +769,7 @@
 @media (width < 768px) {
 	/* Simply Cake Co numbers: one row each, number then label */
 	.pf-also__nums {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.pf-also__num {

@@ -29,7 +29,7 @@
 		gap: var(--space-xl) var(--space-xxl);
 
 		@media (width < 768px) {
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: var(--grid-2);
 
 			& > :first-child {
 				grid-column: 1 / -1;
@@ -174,7 +174,7 @@
 		}
 
 		@media (width < 768px) {
-			grid-template-columns: minmax(0, 1fr);
+			grid-template-columns: var(--grid-1);
 			justify-items: center;
 			text-align: center;
 

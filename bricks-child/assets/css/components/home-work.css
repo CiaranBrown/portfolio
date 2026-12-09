@@ -395,18 +395,18 @@
 
 @media (width < 1100px) {
 	.home-work__grid {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.home-work__stack {
 		grid-template-rows: none;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: var(--grid-2);
 	}
 }
 
 @media (width < 768px) {
 	.home-work__stack {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.ba-compare {

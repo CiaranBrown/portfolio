@@ -4,8 +4,11 @@
  * Each .bn-step has a toggle button (aria-expanded, aria-controls) for one
  * .bn-panel in the stage. One step is always open.
  * - Desktop (992px and up): while the section is in view the steps advance on
- *   their own as the progress bar fills. The bar pauses on hover or focus, and
- *   the pause button stops the auto-advance altogether (WCAG 2.2.2).
+ *   their own as the progress bar fills (10 seconds each). Choosing a step
+ *   restarts the bar from that step; the pause button stops the auto-advance
+ *   altogether (WCAG 2.2.2).
+ * The stage gets --bn-dir (1 forward, -1 back) so the new picture slides in
+ * from the side it comes from.
  * - Smaller screens: the toggles become a row of chips, with previous and next
  *   buttons under the picture. No auto-advance.
  * Reduced motion: no auto-advance.
@@ -33,7 +36,8 @@
 			step.classList.add( 'is-playing' );
 		};
 
-		const open = ( index, focus = false ) => {
+		const open = ( index, focus = false, dir = Math.sign( index - current ) || 1 ) => {
+			body.style.setProperty( '--bn-dir', dir );
 			current = ( index + steps.length ) % steps.length;
 			steps.forEach( ( step, i ) => {
 				const on = i === current;
@@ -56,12 +60,12 @@
 
 		steps.forEach( ( step, i ) => {
 			step.querySelector( '.bn-step__progress' )?.addEventListener( 'animationend', () => {
-				if ( step.classList.contains( 'is-playing' ) ) open( i + 1 );
+				if ( step.classList.contains( 'is-playing' ) ) open( i + 1, false, 1 );
 			} );
 		} );
 
-		body.querySelector( '.bn-stage__prev' )?.addEventListener( 'click', () => open( current - 1 ) );
-		body.querySelector( '.bn-stage__next' )?.addEventListener( 'click', () => open( current + 1 ) );
+		body.querySelector( '.bn-stage__prev' )?.addEventListener( 'click', () => open( current - 1, false, -1 ) );
+		body.querySelector( '.bn-stage__next' )?.addEventListener( 'click', () => open( current + 1, false, 1 ) );
 
 		const setPaused = ( value ) => {
 			paused = value;

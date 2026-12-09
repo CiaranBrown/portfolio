@@ -552,7 +552,7 @@
 
 .demo-acf__thumbs {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: var(--grid-3);
 	gap: calc(var(--space-xs) * 0.75);
 }
 
@@ -1204,7 +1204,7 @@
 	--_avg: oklch(0.55 0.12 65);
 	--_avg-light: oklch(0.96 0.05 85);
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: var(--grid-2);
 	gap: calc(var(--space-xs) * 1.2);
 }
 
@@ -1982,7 +1982,7 @@
 	}
 
 	.demo-acf__thumbs {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: var(--grid-2);
 	}
 
 	.demo-acf__thumb {
@@ -1994,7 +1994,7 @@
 	}
 
 	.demo-code {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.demo-code__preview {
@@ -2003,12 +2003,12 @@
 
 	.demo-a11y,
 	.demo-goal {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.demo-a11y__list {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: var(--grid-2);
 		gap: calc(var(--space-xs) * 0.75) var(--space-xs);
 	}
 
@@ -2017,7 +2017,7 @@
 	}
 
 	.demo-vs {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.proof-item__caption {
@@ -2124,7 +2124,7 @@
 	}
 
 	.demo-a11y__list {
-		grid-template-columns: 1fr;
+		grid-template-columns: var(--grid-1);
 	}
 
 }

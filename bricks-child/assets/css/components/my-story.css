@@ -196,7 +196,7 @@
 .ms-traits {
 	counter-reset: ms-trait;
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: var(--grid-3);
 	gap: var(--space-s);
 	margin: 0;
 	padding: 0;
@@ -681,7 +681,7 @@
 
 .ms-then-grid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: var(--grid-3);
 	gap: var(--space-s);
 	margin: 0;
 	padding: 0;
@@ -855,7 +855,7 @@
 
 .ms-journey__lead {
 	position: sticky;
-	inset-block-start: calc(var(--header-h) + 1.5rem);
+	inset-block-start: calc(var(--header-h) + var(--space-m));
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -1442,7 +1442,7 @@ body .ms-ai__link {
 
 .ms-assess {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: var(--grid-3);
 	gap: var(--space-xs);
 	margin: 0;
 	padding: 0;
@@ -1972,7 +1972,7 @@ body .ms-download {
 	}
 
 	.ms-quals__row {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: var(--grid-2);
 	}
 
 	.ms-off {
@@ -1983,12 +1983,12 @@ body .ms-download {
 @media (width < 1100px) {
 	.ms-traits,
 	.ms-then-grid {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 		max-inline-size: 36rem;
 	}
 
 	.ms-journey > .ms-journey__inner {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 		gap: var(--space-l);
 	}
 
@@ -1997,11 +1997,11 @@ body .ms-download {
 	}
 
 	.ms-tools {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.ms-l4 {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 		padding: calc(var(--space-s) * 0.85) calc(var(--space-s) * 0.85) calc(var(--space-xs) * 0.6);
 	}
 
@@ -2154,7 +2154,7 @@ body .ms-download {
 		}
 
 		& .journey__card {
-			grid-template-columns: minmax(0, 1fr);
+			grid-template-columns: var(--grid-1);
 			padding: calc(var(--space-s) * 0.85);
 
 			&::before {
@@ -2183,7 +2183,7 @@ body .ms-download {
 		}
 
 		& .journey__item--now .journey__card {
-			grid-template-columns: minmax(0, 1fr);
+			grid-template-columns: var(--grid-1);
 		}
 
 		& .journey__cta {
@@ -2210,7 +2210,7 @@ body .ms-download {
 	}
 
 	.ms-assess {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.ms-l4__quote {
@@ -2223,7 +2223,7 @@ body .ms-download {
 	}
 
 	.ms-quals__row {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.ms-fac,

@@ -5,13 +5,14 @@
  *
  * The header is fixed and sits over the page, so the first section's
  * background runs up behind it. That section adds --header-h to its top
- * padding (see home-hero.css). The bar uses the same glass treatment as
+ * padding (see home-hero.css). --header-h comes from Automatic.css
+ * (Layout > Header height: 101.61 desktop, 102.55 mobile), which also sets
+ * the anchor scroll offset on every [id] through --offset. The bar uses the same glass treatment as
  * Polypane's sticky header: translucent white, blur and saturate. The CV
  * button is solid white so it stays readable over dark sections.
  */
 :root {
-	--header-h: 6.5rem;
-	scroll-padding-block-start: var(--header-h);
+	--header-h: var(--header-height, 6.5rem);
 }
 
 #brx-header {
@@ -179,12 +180,6 @@
 		.site-header__email {
 			display: none;
 		}
-	}
-}
-
-@media (width < 992px) {
-	:root {
-		--header-h: 6rem;
 	}
 }
 

@@ -500,7 +500,7 @@
 /* Tablet: lead card stacks its list under the quote */
 @media (width < 1100px) {
 	.quote-card--lead {
-		grid-template-columns: 1fr;
+		grid-template-columns: var(--grid-1);
 		gap: calc(var(--space-l) * 0.85);
 	}
 }
@@ -508,7 +508,7 @@
 /* Mobile */
 @media (width < 768px) {
 	.testimonials__grid {
-		grid-template-columns: 1fr;
+		grid-template-columns: var(--grid-1);
 		grid-template-areas:
 			"feature"
 			"lead"
@@ -517,7 +517,7 @@
 	}
 
 	.testimonials__side {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 		grid-template-rows: auto;
 		gap: var(--space-xs);
 	}

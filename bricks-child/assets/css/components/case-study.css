@@ -507,7 +507,7 @@
 .cs-pair {
 	position: relative;
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: var(--grid-2);
 	gap: calc(var(--space-xs) * 1.2);
 }
 
@@ -981,7 +981,7 @@
 
 .cs-model__skeleton {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: var(--grid-2);
 	gap: calc(var(--space-xs) * 0.6);
 }
 
@@ -1372,7 +1372,7 @@
 
 /* Without a next project the quote takes the full width */
 .cs-closing__inner:not(:has(.cs-next)) {
-	grid-template-columns: minmax(0, 1fr);
+	grid-template-columns: var(--grid-1);
 }
 
 /*
@@ -1381,7 +1381,7 @@
  * right. It keeps the light card styling, as the sections around it are dark.
  */
 .cs-closing > .cs-closing__inner:not(:has(.cs-quote)) {
-	grid-template-columns: minmax(0, 1fr);
+	grid-template-columns: var(--grid-1);
 
 	& .cs-next {
 		display: grid;
@@ -1433,7 +1433,7 @@
 
 /* Without a before figure (no chart) the headline number gets the full width */
 .cs-results__top:not(:has(.cs-chart)) {
-	grid-template-columns: minmax(0, 1fr);
+	grid-template-columns: var(--grid-1);
 
 	& .cs-results__lead {
 		max-inline-size: 40rem;
@@ -1444,7 +1444,7 @@
 
 @media (width < 1100px) {
 	.cs-model {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.cs-model__arrow {
@@ -1458,7 +1458,7 @@
 	.cs-results__top,
 	.cs-dev__panel,
 	.cs-closing > .cs-closing__inner {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.cs-results__cell + .cs-results__cell {
@@ -1470,7 +1470,7 @@
 @media (width < 768px) {
 	.cs-pair,
 	.cs-closing > .cs-closing__inner:not(:has(.cs-quote)) .cs-next {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.cs-closing > .cs-closing__inner:not(:has(.cs-quote)) .cs-next {

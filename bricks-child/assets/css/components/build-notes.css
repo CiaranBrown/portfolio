@@ -394,10 +394,6 @@
 
 /* ---------- 01 Process ---------- */
 
-.bn-process {
-	scroll-margin-block-start: var(--header-h);
-}
-
 .bn-process__body {
 	display: grid;
 	grid-template-columns: minmax(0, 31rem) minmax(0, 1fr);
@@ -529,12 +525,22 @@
 	}
 }
 
+/* One step every 10 seconds. Only the pause button stops it (build-notes.js). */
 .bn-step.is-playing .bn-step__progress::after {
-	animation: bn-progress 7s linear forwards;
+	animation: bn-progress 10s linear forwards;
 }
 
-.bn-process__body:is(:hover, :focus-within) .bn-step.is-playing .bn-step__progress::after {
-	animation-play-state: paused;
+/* The open step's text settles in, the file chip just after */
+.bn-step.is-active .bn-step__detail > * {
+	animation: bn-rise 0.5s var(--ease-snappy) both;
+}
+
+.bn-step.is-active .bn-step__chip {
+	animation-delay: 0.08s;
+}
+
+@keyframes bn-rise {
+	from { opacity: 0; translate: 0 calc(var(--space-xs) * 0.8); }
 }
 
 @keyframes bn-progress {
@@ -550,11 +556,20 @@
 	box-shadow: inset 0 0 0 1px oklch(from var(--primary) l c h / 0.12);
 }
 
+/*
+ * A new picture slides in from the side it comes from (--bn-dir is 1 going
+ * forward and -1 going back, set by build-notes.js), sharpening as it lands,
+ * while the image settles from a slight zoom.
+ */
 .bn-panel {
 	position: absolute;
 	inset: 0;
 	margin: 0;
-	animation: bn-panel-in 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+	animation: bn-panel-in 0.7s var(--ease-snappy) both;
+
+	& .bn-panel__media {
+		animation: bn-media-in 1.4s var(--ease-snappy) both;
+	}
 
 	&[hidden] {
 		display: none;
@@ -573,7 +588,15 @@
 }
 
 @keyframes bn-panel-in {
-	from { opacity: 0; scale: 0.98; }
+	from {
+		opacity: 0;
+		translate: calc(var(--bn-dir, 1) * var(--space-l)) 0;
+		filter: blur(6px);
+	}
+}
+
+@keyframes bn-media-in {
+	from { scale: 1.04; }
 }
 
 .bn-stage__controls {
@@ -1390,7 +1413,7 @@ body .bn-css__code {
 .bn-weight__seg {
 	flex-basis: 0;
 	transform-origin: left;
-	animation: bn-grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation: bn-grow 1.2s var(--ease-snappy) both;
 }
 
 @keyframes bn-grow {
@@ -1495,7 +1518,7 @@ body .bn-css__code {
 
 .bn-motion {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: var(--grid-2);
 	gap: var(--space-s);
 }
 
@@ -1550,7 +1573,7 @@ body .bn-css__code {
 		aspect-ratio: 1;
 		border-radius: var(--radius-circle);
 		background: oklch(from var(--primary) 0.78 0.12 h);
-		animation: bn-glide 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+		animation: bn-glide 2.4s var(--ease-snappy) infinite;
 	}
 
 	& span:nth-child(2) { opacity: 0.65; animation-delay: 0.08s; }
@@ -1737,7 +1760,7 @@ body .bn-css__code {
 	.bn-content > .bn-content__inner,
 	.bn-css__panel,
 	.bn-repo__panel {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.bn-board {
@@ -1750,7 +1773,7 @@ body .bn-css__code {
 	}
 
 	.bn-q--motion {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.bn-repo__card {
@@ -1760,7 +1783,7 @@ body .bn-css__code {
 
 @media (width < 992px) {
 	.bn-process__body {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 		gap: var(--space-s);
 	}
 
@@ -1849,6 +1872,13 @@ body .bn-css__code {
 		border-block-start: 3px solid var(--primary);
 	}
 
+	.bn-panel__caption > * {
+		animation: bn-rise 0.5s var(--ease-snappy) both;
+	}
+
+	.bn-panel__caption > :nth-child(2) { animation-delay: 0.06s; }
+	.bn-panel__caption > :nth-child(3) { animation-delay: 0.12s; }
+
 	.bn-panel__count {
 		color: oklch(from var(--primary) 0.45 c h);
 		font-family: "JetBrains Mono", monospace;
@@ -1905,7 +1935,7 @@ body .bn-css__code {
 	}
 
 	.bn-quality__grid {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 }
 
@@ -1958,7 +1988,7 @@ body .bn-css__code {
 	}
 
 	.bn-schema {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.bn-type__row {
@@ -1975,7 +2005,7 @@ body .bn-css__code {
 	}
 
 	.bn-motion {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: var(--grid-1);
 	}
 
 	.bn-repo__file span {
@@ -1987,6 +2017,9 @@ body .bn-css__code {
 	.bn-card,
 	.bn-cursor,
 	.bn-panel,
+	.bn-panel .bn-panel__media,
+	.bn-step.is-active .bn-step__detail > *,
+	.bn-panel__caption > *,
 	.bn-weight__seg,
 	.bn-a11y__buttons .is-focus,
 	.bn-motion__dots span {
