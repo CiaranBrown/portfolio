@@ -48,6 +48,10 @@ add_action(
 		wp_enqueue_script( 'portfolio-before-after', PORTFOLIO_URI . '/assets/js/before-after.js', array(), $ver( '/assets/js/before-after.js' ), array( 'strategy' => 'defer' ) );
 		wp_enqueue_script( 'portfolio-proof-tabs', PORTFOLIO_URI . '/assets/js/proof-tabs.js', array(), $ver( '/assets/js/proof-tabs.js' ), array( 'strategy' => 'defer' ) );
 		wp_enqueue_script( 'portfolio-copy-email', PORTFOLIO_URI . '/assets/js/copy-email.js', array(), $ver( '/assets/js/copy-email.js' ), array( 'strategy' => 'defer' ) );
+
+		if ( is_page( 'build-notes' ) ) {
+			wp_enqueue_script( 'portfolio-build-notes', PORTFOLIO_URI . '/assets/js/build-notes.js', array(), $ver( '/assets/js/build-notes.js' ), array( 'strategy' => 'defer' ) );
+		}
 	}
 );
 

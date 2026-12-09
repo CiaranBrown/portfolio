@@ -4,3 +4,6 @@ node_modules/
 .env
 *.zip
 bricks-child/assets/fonts/
+
+# Local content backups from staging (kept on disk, not part of the code sample)
+backups/
