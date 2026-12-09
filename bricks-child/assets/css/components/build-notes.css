@@ -547,9 +547,11 @@
 	to { transform: scaleX(1); }
 }
 
+/* The stage takes the pictures' own shape (1200 x 769), so nothing is cropped */
 .bn-stage {
 	position: relative;
-	min-block-size: 30rem;
+	align-self: center;
+	aspect-ratio: 1200 / 769;
 	overflow: hidden;
 	border-radius: calc(var(--radius) * 5);
 	background: oklch(from var(--primary) 0.97 0.02 h);
@@ -579,7 +581,7 @@
 .bn-panel__media {
 	inline-size: 100%;
 	block-size: 100%;
-	object-fit: cover;
+	object-fit: contain;
 }
 
 /* The caption repeats the step text for phones, where the list is a row of chips */
@@ -1845,7 +1847,7 @@ body .bn-css__code {
 		display: flex;
 		flex-direction: column;
 		gap: 0;
-		min-block-size: 0;
+		aspect-ratio: auto;
 		background: var(--white);
 		box-shadow: 0 0 0 1px var(--base-light);
 	}
@@ -1858,7 +1860,7 @@ body .bn-css__code {
 	}
 
 	.bn-panel__media {
-		aspect-ratio: 1600 / 1026;
+		aspect-ratio: 1200 / 769;
 		block-size: auto;
 		background: oklch(from var(--primary) 0.97 0.02 h);
 	}
