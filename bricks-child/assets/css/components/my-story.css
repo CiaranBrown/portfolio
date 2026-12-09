@@ -2261,3 +2261,15 @@ body .ms-download {
 		}
 	}
 }
+
+/* Phones: hero intro reads left-aligned */
+@media (width < 768px) {
+	.ms-hero__intro {
+		align-items: flex-start;
+		text-align: start;
+	}
+
+	.ms-hero__actions {
+		justify-content: flex-start;
+	}
+}

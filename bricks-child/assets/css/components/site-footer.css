@@ -139,7 +139,7 @@
 		}
 	}
 
-	/* Hovering a link list: the hovered link stays at full strength, the rest fade (as in the header). */
+	/* Hovering a link list: the hovered link stays at full strength, the rest fade. */
 	.site-footer__links:hover a:not(:hover) {
 		opacity: 0.4;
 	}
@@ -162,11 +162,26 @@
 		}
 	}
 
+	/* ©, legal menu in the middle, back to top */
 	.site-footer__legal {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 		align-items: center;
 		justify-content: space-between;
+
+		& > :last-child {
+			justify-self: end;
+		}
+
+		@media (width < 768px) {
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: center;
+			text-align: center;
+
+			& > :last-child {
+				justify-self: center;
+			}
+		}
 		gap: var(--space-s);
 		padding-block-start: var(--space-m);
 		border-block-start: 1px solid oklch(from var(--white) l c h / 0.1);
@@ -208,14 +223,22 @@
 	gap: calc(var(--space-xs) * 0.4) var(--space-s);
 	margin: 0;
 
+	justify-content: center;
+
 	& a {
 		color: oklch(1 0 0 / 0.7);
 		text-decoration: none;
+		transition: color 0.2s ease-out, opacity 0.2s ease-out;
 
 		&:hover,
 		&:focus-visible {
 			color: var(--white);
 			text-decoration: underline;
 		}
+	}
+
+	/* Same fade as the other footer menus */
+	&:hover a:not(:hover) {
+		opacity: 0.4;
 	}
 }

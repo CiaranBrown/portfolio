@@ -88,7 +88,7 @@
 		font-size: var(--text-s);
 		font-weight: 500;
 		text-decoration: none;
-		transition: background-color 0.2s ease-out, opacity 0.2s ease-out;
+		transition: background-color 0.2s ease-out;
 
 		&[aria-current="page"] {
 			background: color-mix(in oklch, var(--base-light) 45%, var(--white));
@@ -98,11 +98,6 @@
 		&:focus-visible {
 			background: color-mix(in oklch, var(--base-light) 60%, var(--white));
 		}
-	}
-
-	/* Hovering the nav: the hovered link stays at full strength, the rest fade. */
-	.site-header__nav:hover .site-header__link:not(:hover) {
-		opacity: 0.4;
 	}
 
 	/* Header buttons (Automatic.css sizes them; colours follow the UI design). */

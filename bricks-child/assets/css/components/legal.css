@@ -443,3 +443,15 @@
 		transition: none;
 	}
 }
+
+/* Phones: hero intro reads left-aligned */
+@media (width < 768px) {
+	.legal-hero > .legal-hero__inner {
+		align-items: flex-start;
+		text-align: start;
+	}
+
+	.legal-nav {
+		justify-content: flex-start;
+	}
+}
