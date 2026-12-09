@@ -55,7 +55,8 @@ add_action(
 			'home-work'    => $is_front || $is_case,
 			'case-study'   => $is_archive || $is_case || $is_build,
 			'portfolio'    => $is_archive,
-			'section-head' => $is_front || $is_case || $is_archive || $is_build || $is_story,
+			'section-head' => $is_front || $is_case || $is_archive || $is_build || $is_story || is_404(),
+			'error-page'   => is_404(),
 		);
 
 		foreach ( glob( PORTFOLIO_DIR . '/assets/css/components/*.css' ) as $file ) {
@@ -81,6 +82,10 @@ add_action(
 			wp_enqueue_script( 'portfolio-proof-tabs', PORTFOLIO_URI . '/assets/js/proof-tabs.js', array(), $ver( '/assets/js/proof-tabs.js' ), array( 'strategy' => 'defer' ) );
 		}
 		wp_enqueue_script( 'portfolio-copy-email', PORTFOLIO_URI . '/assets/js/copy-email.js', array(), $ver( '/assets/js/copy-email.js' ), array( 'strategy' => 'defer' ) );
+
+		if ( is_404() ) {
+			wp_enqueue_script( 'portfolio-error-page', PORTFOLIO_URI . '/assets/js/error-page.js', array(), $ver( '/assets/js/error-page.js' ), array( 'strategy' => 'defer' ) );
+		}
 
 		if ( is_page( 'build-notes' ) ) {
 			wp_enqueue_script( 'portfolio-build-notes', PORTFOLIO_URI . '/assets/js/build-notes.js', array(), $ver( '/assets/js/build-notes.js' ), array( 'strategy' => 'defer' ) );
