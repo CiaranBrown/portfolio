@@ -27,6 +27,17 @@
 	&[data-glyph="github-logo"]::before {
 		inline-size: 1.35em;
 	}
+
+	/* No new-tab arrow beside the GitHub logo. Visually hidden rather than
+	   removed, so screen readers still hear "Link to external site". */
+	&[data-glyph="github-logo"][target="_blank"]::after {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
 }
 
 .cta-primary {
