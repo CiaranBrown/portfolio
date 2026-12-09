@@ -814,7 +814,7 @@
 	padding: calc(var(--space-xs) * 0.45) calc(var(--space-xs) * 0.75);
 	border-radius: calc(var(--radius) * 1.5);
 	background: oklch(from var(--primary) l c h / 0.08);
-	color: var(--primary);
+	color: oklch(from var(--primary) 0.45 c h);
 	font-size: calc(var(--text-xs) * 0.95);
 	font-weight: 700;
 	line-height: 1.35;
@@ -1186,6 +1186,11 @@
 	font-size: calc(var(--text-xs) * 0.75);
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
+}
+
+/* Dark code window: the status chip needs a light text colour to stay readable */
+.cs-code .code-window__status-text.cs-code__status {
+	color: oklch(from var(--primary) 0.82 calc(c * 0.6) h);
 }
 
 .cs-code__status::before {

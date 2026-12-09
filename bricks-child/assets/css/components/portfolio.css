@@ -720,7 +720,7 @@
 
 .pf-soon__status--build {
 	background: oklch(from var(--primary) 0.95 0.04 h);
-	color: var(--primary);
+	color: oklch(from var(--primary) 0.45 c h);
 }
 
 .pf-soon__note {

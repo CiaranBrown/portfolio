@@ -97,7 +97,7 @@
 	& b {
 		flex-shrink: 0;
 		inline-size: 1.375rem;
-		color: oklch(0.65 0.015 264);
+		color: oklch(0.52 0.015 264); /* 4.5:1+ on the light panel */
 		font-family: "JetBrains Mono", monospace;
 		font-size: calc(var(--text-xs) * 0.9);
 		font-weight: 600;
@@ -698,7 +698,7 @@
 	padding: calc(var(--space-xs) * 0.3) calc(var(--space-xs) * 0.75);
 	border-radius: var(--radius-circle);
 	background: oklch(from var(--primary) l c h / 0.1);
-	color: var(--primary);
+	color: oklch(from var(--primary) 0.45 c h); /* darker than primary for small text */
 	font-family: Satoshi, sans-serif;
 	font-size: calc(var(--text-xs) * 0.9);
 	font-weight: 700;

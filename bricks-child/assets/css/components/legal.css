@@ -209,7 +209,7 @@
 
 	& .legal__summary-title {
 		margin: 0 0 var(--space-xs);
-		color: var(--primary);
+		color: oklch(from var(--primary) 0.45 c h);
 		font-family: "JetBrains Mono", monospace;
 		font-size: calc(var(--text-xs) * 0.8);
 		font-weight: 600;

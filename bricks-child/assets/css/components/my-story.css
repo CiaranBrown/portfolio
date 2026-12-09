@@ -72,16 +72,10 @@
 	}
 }
 
-.ms-hero__avatar {
-	inline-size: 1.75rem;
-	aspect-ratio: 1;
-	border-radius: var(--radius-circle);
-	object-fit: cover;
-}
-
 .ms-hero__label {
 	margin: 0;
-	padding-inline-end: calc(var(--space-xs) * 0.75);
+	/* no avatar now: the label leads the pill, so give it the same room as the divider side */
+	padding-inline: calc(var(--space-xs) * 0.6) calc(var(--space-xs) * 0.75);
 	border-inline-end: 1px solid var(--base-light);
 	color: var(--base);
 	font-family: "JetBrains Mono", monospace;
@@ -503,7 +497,7 @@
 		padding: 0.1875rem calc(var(--space-xs) * 0.6);
 		border-radius: var(--radius);
 		background: oklch(from var(--primary) l c h / 0.08);
-		color: var(--primary);
+		color: oklch(from var(--primary) 0.45 c h);
 		font-weight: 600;
 	}
 }
@@ -1632,6 +1626,8 @@ body .ms-download {
 
 .ms-download__meta {
 	grid-column: 2;
+	justify-content: flex-start;
+	text-align: start;
 	color: oklch(1 0 0 / 0.6);
 	font-family: "JetBrains Mono", monospace;
 	font-size: calc(var(--text-xs) * 0.75);
@@ -2164,7 +2160,7 @@ body .ms-download {
 			&::before {
 				grid-row: auto;
 				justify-self: start;
-				margin: calc(var(--space-xs) * 0.6) 0 calc(var(--space-xs) * 0.3) calc(var(--space-xs) * 0.6);
+				margin: calc(var(--space-xs) * 0.6) 0 calc(var(--space-xs) * 1.4) calc(var(--space-xs) * 0.6);
 			}
 
 			&::after {
@@ -2210,6 +2206,7 @@ body .ms-download {
 
 	.ms-grade {
 		flex-wrap: wrap;
+		align-items: flex-start;
 	}
 
 	.ms-assess {
