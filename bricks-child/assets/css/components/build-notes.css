@@ -332,7 +332,7 @@
 	& .bn-card__label span {
 		padding: 0.2em 0.7em;
 		border-radius: var(--radius-circle);
-		background: oklch(0.55 0.13 160);
+		background: oklch(0.51 0.13 160); /* 4.5:1+ with white text */
 		color: var(--white);
 		font-family: Satoshi, sans-serif;
 		font-weight: 700;
