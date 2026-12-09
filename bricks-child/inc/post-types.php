@@ -14,7 +14,7 @@ add_action(
 			'case_study',
 			array(
 				'labels'       => array(
-					'name'          => __( 'Case studies', 'portfolio' ),
+					'name'          => __( 'Portfolio', 'portfolio' ), // also the breadcrumb and archive label
 					'singular_name' => __( 'Case study', 'portfolio' ),
 					'add_new_item'  => __( 'Add case study', 'portfolio' ),
 					'edit_item'     => __( 'Edit case study', 'portfolio' ),
